@@ -1,58 +1,23 @@
 // KenLuxe Hair Extensions — Shared E-Commerce State & UI Engine
 
 (function () {
-  const CART_KEY = "kenluxe_cart_v1";
-  const CART_INIT_KEY = "kenluxe_cart_init_v1";
+  const CART_KEY = "kenluxe_cart_v2";
   const WISHLIST_KEY = "kenluxe_wishlist_v1";
   const ORDERS_KEY = "kenluxe_orders_v1";
-
-  const DEFAULT_CART = [
-    {
-      cartKey: "signature-body-wave-bundles|22\"|Body Wave",
-      productId: "signature-body-wave-bundles",
-      name: "Signature Luxe Body Wave Bundles",
-      price: 195,
-      length: '22"',
-      texture: "Body Wave",
-      color: "Natural Black 1B",
-      tag: "10A Raw",
-      image: "assets/images/prod-bodywave-hero.jpg",
-      qty: 1
-    },
-    {
-      cartKey: "hd-swiss-frontal-13x4|18\"|Body Wave",
-      productId: "hd-swiss-frontal-13x4",
-      name: "High-Definition Swiss Lace Frontal (13x4)",
-      price: 175,
-      length: '18"',
-      texture: "Ultra Thin HD",
-      color: "150% Density",
-      tag: "Real HD",
-      image: "assets/images/prod-frontal-13x4.jpg",
-      qty: 1
-    }
-  ];
 
   // --- State Helpers ---
   function getCart() {
     try {
-      const initialized = localStorage.getItem(CART_INIT_KEY);
-      if (!initialized) {
-        localStorage.setItem(CART_KEY, JSON.stringify(DEFAULT_CART));
-        localStorage.setItem(CART_INIT_KEY, "1");
-        return [...DEFAULT_CART];
-      }
       const raw = localStorage.getItem(CART_KEY);
       return raw ? JSON.parse(raw) : [];
     } catch {
-      return [...DEFAULT_CART];
+      return [];
     }
   }
 
   function saveCart(cart) {
     try {
       localStorage.setItem(CART_KEY, JSON.stringify(cart));
-      localStorage.setItem(CART_INIT_KEY, "1");
     } catch {}
     updateAllCartBadges();
     renderCartDrawer();
