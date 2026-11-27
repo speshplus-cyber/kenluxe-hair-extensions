@@ -1,0 +1,21 @@
+{
+  "name": "KenLuxe Hair Extensions",
+  "short_name": "KenLuxe",
+  "description": "100% raw virgin hair bundles, invisible Swiss HD lace closures & frontals, and ready-to-wear boutique wigs.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#fdf7ff",
+  "theme_color": "#0c0a0f",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "assets/images/kenluxe-logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
