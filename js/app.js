@@ -245,20 +245,25 @@
             </div>
 
             <!-- Center: Desktop Navigation -->
-            <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7">
+            <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6">
               ${navLink("index.html", "Home", "home")}
               ${navLink("shop.html", "Shop All", "shop")}
-              ${navLink("shop.html?category=wigs", "Boutique Wigs", "wigs")}
-              ${navLink("shop.html?category=hd-lace", "HD Lace", "lace")}
-              ${navLink("about.html", "Our Boutique", "about")}
-              ${navLink("contact.html", "VIP Concierge", "contact")}
+              ${navLink("shop.html?category=crochet", "Crochet Hair", "crochet")}
+              ${navLink("shop.html?category=wigs", "Wigs", "wigs")}
+              ${navLink("about.html", "Boutique", "about")}
+              ${navLink("book.html", "Book Now", "book")}
+              ${navLink("contact.html", "Concierge", "contact")}
             </nav>
 
             <!-- Right: Utility Icons -->
             <div class="flex items-center gap-1 sm:gap-2">
+              <a href="book.html" class="hidden md:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full btn-gold text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
+                <span class="material-symbols-outlined text-[15px]">calendar_month</span>
+                <span>Book</span>
+              </a>
               <a href="${getWhatsAppUrl('Hello KenLuxe Hair Extensions! I would love assistance choosing my luxury hair.')}" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" class="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[#25D366]/12 hover:bg-[#25D366] text-[#128C7E] hover:text-white border border-[#25D366]/35 text-[11px] font-bold tracking-wide transition-all">
                 <svg viewBox="0 0 32 32" class="w-4 h-4 fill-current shrink-0" aria-hidden="true"><path d="M16.002 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.1 28.9l6.67-1.75a12.75 12.75 0 0 0 6.23 1.62h.01c7.06 0 12.8-5.74 12.8-12.8 0-3.42-1.33-6.64-3.75-9.05A12.72 12.72 0 0 0 16.002 3.2zm0 23.4h-.01a10.6 10.6 0 0 1-5.41-1.48l-.39-.23-3.96 1.04 1.06-3.86-.25-.4a10.58 10.58 0 0 1-1.63-5.67c0-5.85 4.76-10.61 10.61-10.61 2.83 0 5.5 1.1 7.5 3.1a10.54 10.54 0 0 1 3.1 7.51c0 5.85-4.76 10.6-10.62 10.6zm5.82-7.95c-.32-.16-1.88-.93-2.18-1.03-.29-.11-.5-.16-.72.16-.21.32-.82 1.03-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.14 3.09 1.3 3.3.16.21 2.25 3.44 5.45 4.82.76.33 1.36.53 1.82.67.76.24 1.46.21 2.01.13.61-.09 1.88-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/></svg>
-                <span class="hidden md:inline">WhatsApp</span>
+                <span class="hidden xl:inline">WhatsApp</span>
               </a>
               <button type="button" onclick="KenLuxe.openSearchModal()" aria-label="Search Products" class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container hover:text-primary transition-colors">
                 <span class="material-symbols-outlined text-[22px]">search</span>
@@ -309,11 +314,11 @@
               <div class="lg:col-span-2 flex flex-col gap-2.5 text-xs">
                 <h4 class="font-bold uppercase tracking-[0.18em] text-tertiary-fixed text-[11px] mb-1">Shop</h4>
                 <a href="shop.html" class="text-white/75 hover:text-tertiary-fixed transition-colors">Shop All Hair</a>
+                <a href="shop.html?category=crochet" class="text-white/75 hover:text-tertiary-fixed transition-colors">Crochet Human Hair</a>
                 <a href="shop.html?category=bundles" class="text-white/75 hover:text-tertiary-fixed transition-colors">Raw Virgin Bundles</a>
                 <a href="shop.html?category=hd-lace" class="text-white/75 hover:text-tertiary-fixed transition-colors">HD Lace Closures</a>
-                <a href="shop.html?category=frontals" class="text-white/75 hover:text-tertiary-fixed transition-colors">Swiss HD Frontals</a>
                 <a href="shop.html?category=wigs" class="text-white/75 hover:text-tertiary-fixed transition-colors">Boutique Glueless Wigs</a>
-                <a href="shop.html?category=tape-ins" class="text-white/75 hover:text-tertiary-fixed transition-colors">Skin Weft Tape-Ins</a>
+                <a href="book.html" class="text-tertiary-fixed hover:underline font-semibold transition-colors">Book Appointment →</a>
               </div>
 
               <!-- Atelier & Care -->
@@ -386,7 +391,7 @@
           <div class="flex items-center justify-around h-16 px-1">
             ${mLink("index.html", "home", "Home", "home")}
             ${mLink("shop.html", "storefront", "Shop", "shop")}
-            ${mLink("about.html", "diamond", "Boutique", "about")}
+            ${mLink("book.html", "calendar_month", "Book", "book")}
             ${mLink("contact.html", "support_agent", "Concierge", "contact")}
             ${mLink("bag.html", "shopping_bag", "Bag", "bag", true)}
           </div>
@@ -418,8 +423,15 @@
             <a href="index.html" class="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-surface-container font-semibold text-sm text-on-surface">
               <span>Home</span><span class="material-symbols-outlined text-[18px] text-outline">chevron_right</span>
             </a>
+            <a href="book.html" class="flex items-center justify-between py-3 px-3 rounded-xl bg-tertiary-fixed/40 hover:bg-tertiary-fixed/70 font-bold text-sm text-on-tertiary-fixed">
+              <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">calendar_month</span> Book Appointment</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
             <a href="shop.html" class="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-surface-container font-semibold text-sm text-on-surface">
               <span>Shop All Extensions</span><span class="material-symbols-outlined text-[18px] text-outline">chevron_right</span>
+            </a>
+            <a href="shop.html?category=crochet" class="flex items-center justify-between py-2.5 pl-6 pr-3 rounded-xl hover:bg-surface-container text-xs font-semibold text-tertiary">
+              <span>New: Crochet Human Hair</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span>
             </a>
             <a href="shop.html?category=bundles" class="flex items-center justify-between py-2.5 pl-6 pr-3 rounded-xl hover:bg-surface-container text-xs font-medium text-on-surface-variant">
               <span>Raw Virgin Bundles</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span>

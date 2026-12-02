@@ -189,10 +189,10 @@
               <span id="cta-label">ADD TO BAG — $180.00</span>
             </button>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <button type="button" onclick="handleExpressBuy()" class="py-3.5 px-4 rounded-xl btn-gold font-extrabold tracking-wider text-xs uppercase flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98]">
-                <span class="material-symbols-outlined text-[17px]">bolt</span>
-                <span>Express Checkout</span>
-              </button>
+              <a id="pdp-book-btn" href="book.html" class="py-3.5 px-4 rounded-xl btn-gold font-extrabold tracking-wider text-xs uppercase flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98]">
+                <span class="material-symbols-outlined text-[17px]">calendar_month</span>
+                <span>Book Install / Fitting</span>
+              </a>
               <a id="pdp-whatsapp-btn" href="#" target="_blank" rel="noopener" class="py-3.5 px-4 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-bold tracking-wider text-xs uppercase flex items-center justify-center gap-1.5 border border-outline-variant/40 transition-colors">
                 <span class="material-symbols-outlined text-[17px] text-tertiary">chat</span>
                 <span>Ask Stylist on WhatsApp</span>
@@ -593,6 +593,8 @@
       document.getElementById("pdp-whatsapp-btn").href = KenLuxe.getWhatsAppUrl(
         `Hello KenLuxe Concierge! I'm interested in ${currentProduct.name} (${selectedTexture}, ${selectedLengthObj.size}, Qty: ${qty}). Could you help me confirm the best match?`
       );
+      const bookEl = document.getElementById("pdp-book-btn");
+      if (bookEl) bookEl.href = `book.html?hair=${encodeURIComponent(currentProduct.shortName || currentProduct.name)}`;
     }
 
     function handleAddToBag() {

@@ -47,8 +47,22 @@
   transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
 }
 .btn-gold:hover {
-  filter: brightness(1.05);
-  box-shadow: 0 8px 24px -4px rgba(201, 167, 77, 0.45);
+  filter: brightness(1.06);
+  box-shadow: 0 10px 28px -4px rgba(201, 167, 77, 0.48);
+}
+
+/* Soft luxury gradient surface */
+.luxe-mesh {
+  background-image:
+    radial-gradient(at 12% 18%, rgba(201, 167, 77, 0.14) 0px, transparent 50%),
+    radial-gradient(at 88% 82%, rgba(79, 55, 138, 0.12) 0px, transparent 52%);
+}
+
+/* Booking service card selection */
+.booking-card-active {
+  border-color: #4f378a !important;
+  background-color: #f8f2fa !important;
+  box-shadow: 0 10px 24px -8px rgba(79, 55, 138, 0.22);
 }
 
 /* Smooth drawer and modal transitions */

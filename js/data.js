@@ -86,6 +86,15 @@ window.KENLUXE_COLLECTIONS = [
     badge: "In Studio",
     badgeStyle: "bg-primary text-on-primary",
     filterKey: "wigs"
+  },
+  {
+    id: "crochet",
+    name: "Crochet Human Hair",
+    subtitle: "Pre-separated • No knots",
+    image: "assets/images/crochet-master.jpg",
+    badge: "New Drop",
+    badgeStyle: "bg-tertiary text-on-tertiary",
+    filterKey: "crochet"
   }
 ];
 
@@ -758,6 +767,406 @@ window.KENLUXE_PRODUCTS = [
       shedding: "Hand-tied, cuticle-aligned"
     },
     texturesAvailable: ["Deep Wave", "Body Wave", "Silky Straight", "Water Wave"]
+  },
+  {
+    id: "crochet-body-wave-nc",
+    name: "Crochet Human Hair BW #NC (Body Wave 16\"–24\")",
+    shortName: "Crochet Human Hair — Body Wave (BW)",
+    category: "crochet",
+    texture: "body-wave",
+    textureLabel: "Body Wave",
+    origin: "Pre-Separated Crochet Human Hair",
+    price: 95,
+    defaultLength: '18"',
+    lengthRange: '16" - 24"',
+    lengths: [
+      { size: '16"', desc: "Shoulder Length • Pre-Separated", price: 85 },
+      { size: '18"', desc: "Collarbone • Pre-Separated", price: 95 },
+      { size: '20"', desc: "Mid-Back • Pre-Separated", price: 110 },
+      { size: '22"', desc: "Waist Length • Pre-Separated", price: 125 },
+      { size: '24"', desc: "Hip Length • Pre-Separated", price: 140 }
+    ],
+    rating: 5.0,
+    reviews: 68,
+    badge: "New Drop",
+    badgeColor: "bg-tertiary text-on-tertiary",
+    tag: "No Knots",
+    metaNote: "Easy Install",
+    featured: true,
+    image: "assets/images/crochet-bw.jpg",
+    gallery: [
+      "assets/images/crochet-bw.jpg",
+      "assets/images/crochet-master.jpg"
+    ],
+    description: "100% Virgin Human Hair Body Wave Crochet (BW #NC) with pre-separated, pre-made strands on micro-loops. Delivers effortless volume, zero bulky knots, and zero slippage.",
+    longevity: "Reusable 100% human hair strands; washes, curls, and blends seamlessly with leave-out or knotless braids.",
+    specs: {
+      weight: "100g per bundle pack (Pre-separated)",
+      weft: "Pre-looped Micro Ring Crochet Strands",
+      color: "Natural Color (#NC)",
+      shedding: "Easy install, no knots, no slippage"
+    },
+    texturesAvailable: ["Body Wave (BW)", "Loose Wave (LW)", "Deep Wave (DW)"]
+  },
+  {
+    id: "crochet-deep-wave-nc",
+    name: "Crochet Human Hair DW #NC (Deep Wave 16\"–24\")",
+    shortName: "Crochet Human Hair — Deep Wave (DW)",
+    category: "crochet",
+    texture: "deep-wave",
+    textureLabel: "Deep Wave",
+    origin: "Pre-Separated Crochet Human Hair",
+    price: 95,
+    defaultLength: '18"',
+    lengthRange: '16" - 24"',
+    lengths: [
+      { size: '16"', desc: "Shoulder Length • Pre-Separated", price: 85 },
+      { size: '18"', desc: "Collarbone • Pre-Separated", price: 95 },
+      { size: '20"', desc: "Mid-Back • Pre-Separated", price: 110 },
+      { size: '22"', desc: "Waist Length • Pre-Separated", price: 125 },
+      { size: '24"', desc: "Hip Length • Pre-Separated", price: 140 }
+    ],
+    rating: 5.0,
+    reviews: 54,
+    badge: "New Drop",
+    badgeColor: "bg-tertiary text-on-tertiary",
+    tag: "No Knots",
+    metaNote: "Easy Install",
+    featured: false,
+    image: "assets/images/crochet-dw.jpg",
+    gallery: [
+      "assets/images/crochet-dw.jpg",
+      "assets/images/crochet-master.jpg"
+    ],
+    description: "Sculpted Deep Wave (#NC) pre-separated human hair crochet strands. Cuts install time in half with invisible loops, zero tangling, and lush bouncy waves.",
+    longevity: "100% real human hair — refresh waves with water and mousse for months of wear.",
+    specs: {
+      weight: "100g per bundle pack (Pre-separated)",
+      weft: "Pre-looped Micro Ring Crochet Strands",
+      color: "Natural Color (#NC)",
+      shedding: "No knots, no slippage"
+    },
+    texturesAvailable: ["Deep Wave (DW)", "Water Wave (WW)", "Deep Curl (DC)"]
+  },
+  {
+    id: "crochet-water-wave-nc",
+    name: "Crochet Human Hair WW #NC (Water Wave 16\"–24\")",
+    shortName: "Crochet Human Hair — Water Wave (WW)",
+    category: "crochet",
+    texture: "water-wave",
+    textureLabel: "Water Wave",
+    origin: "Pre-Separated Crochet Human Hair",
+    price: 95,
+    defaultLength: '18"',
+    lengthRange: '16" - 24"',
+    lengths: [
+      { size: '16"', desc: "Shoulder Length", price: 85 },
+      { size: '18"', desc: "Collarbone", price: 95 },
+      { size: '20"', desc: "Mid-Back", price: 110 },
+      { size: '22"', desc: "Waist Length", price: 125 },
+      { size: '24"', desc: "Hip Length", price: 140 }
+    ],
+    rating: 4.9,
+    reviews: 49,
+    badge: "Vacation Fav",
+    badgeColor: "bg-primary text-on-primary",
+    tag: "No Knots",
+    metaNote: "Easy Install",
+    featured: false,
+    image: "assets/images/crochet-ww.jpg",
+    gallery: [
+      "assets/images/crochet-ww.jpg",
+      "assets/images/crochet-master.jpg"
+    ],
+    description: "Juicy, airy Water Wave (#NC) pre-separated crochet human hair strands built for effortless bohemian braids, quick crochet installs, and vacation glam.",
+    longevity: "100% unprocessed human hair strands that stay soft and defined wet or dry.",
+    specs: {
+      weight: "100g per pack",
+      weft: "Pre-separated Crochet Strands",
+      color: "Natural Color (#NC)",
+      shedding: "No knots, no slippage"
+    },
+    texturesAvailable: ["Water Wave (WW)", "Natural Wave (NW)", "Deep Curl (DC)"]
+  },
+  {
+    id: "crochet-silky-straight-nc",
+    name: "Crochet Human Hair ST #NC (Silky Straight 16\"–24\")",
+    shortName: "Crochet Human Hair — Silky Straight (ST)",
+    category: "crochet",
+    texture: "straight",
+    textureLabel: "Straight",
+    origin: "Pre-Separated Crochet Human Hair",
+    price: 95,
+    defaultLength: '18"',
+    lengthRange: '16" - 24"',
+    lengths: [
+      { size: '16"', desc: "Shoulder Length", price: 85 },
+      { size: '18"', desc: "Collarbone", price: 95 },
+      { size: '20"', desc: "Mid-Back", price: 110 },
+      { size: '22"', desc: "Waist Length", price: 125 },
+      { size: '24"', desc: "Hip Length", price: 140 }
+    ],
+    rating: 5.0,
+    reviews: 41,
+    badge: "Sleek",
+    badgeColor: "bg-on-surface text-surface",
+    tag: "No Knots",
+    metaNote: "Pre-Separated",
+    featured: false,
+    image: "assets/images/crochet-st.jpg",
+    gallery: [
+      "assets/images/crochet-st.jpg",
+      "assets/images/crochet-master.jpg"
+    ],
+    description: "Glass-sleek Silky Straight (ST #NC) pre-separated crochet human hair for flat, seamless, undetectable straight styles without leave-out or glue.",
+    longevity: "Flat-irons up to 450°F and can be curled or colored cleanly.",
+    specs: {
+      weight: "100g per pack",
+      weft: "Pre-separated Crochet Strands",
+      color: "Natural Color (#NC)",
+      shedding: "No knots, no slippage"
+    },
+    texturesAvailable: ["Silky Straight (ST)", "Yaki Straight (YK)", "Kinky Straight (KS)"]
+  },
+  {
+    id: "crochet-yaki-straight-nc",
+    name: "Crochet Human Hair YK #NC (Yaki Straight 16\"–24\")",
+    shortName: "Crochet Human Hair — Yaki Straight (YK)",
+    category: "crochet",
+    texture: "straight",
+    textureLabel: "Straight",
+    origin: "Pre-Separated Crochet Human Hair",
+    price: 95,
+    defaultLength: '18"',
+    lengthRange: '16" - 24"',
+    lengths: [
+      { size: '16"', desc: "Shoulder Length", price: 85 },
+      { size: '18"', desc: "Collarbone", price: 95 },
+      { size: '20"', desc: "Mid-Back", price: 110 },
+      { size: '22"', desc: "Waist Length", price: 125 },
+      { size: '24"', desc: "Hip Length", price: 140 }
+    ],
+    rating: 5.0,
+    reviews: 37,
+    badge: "Natural Match",
+    badgeColor: "bg-secondary-container text-on-secondary-container",
+    tag: "No Knots",
+    metaNote: "Silk Press Look",
+    featured: false,
+    image: "assets/images/crochet-yk.jpg",
+    gallery: [
+      "assets/images/crochet-yk.jpg",
+      "assets/images/crochet-master.jpg"
+    ],
+    description: "Realistic silk-press Yaki Straight (YK #NC) crochet strands crafted to mirror freshly pressed natural textured hair with zero bulk at the roots.",
+    longevity: "Heat-safe 100% human hair that holds movement and body.",
+    specs: {
+      weight: "100g per pack",
+      weft: "Pre-separated Crochet Strands",
+      color: "Natural Color (#NC)",
+      shedding: "No knots, no slippage"
+    },
+    texturesAvailable: ["Yaki Straight (YK)", "Kinky Straight (KS)", "Silky Straight (ST)"]
+  },
+  {
+    id: "crochet-kinky-straight-nc",
+    name: "Crochet Human Hair KS #NC (Kinky Straight 16\"–24\")",
+    shortName: "Crochet Human Hair — Kinky Straight (KS)",
+    category: "crochet",
+    texture: "straight",
+    textureLabel: "Straight",
+    origin: "Pre-Separated Crochet Human Hair",
+    price: 95,
+    defaultLength: '18"',
+    lengthRange: '16" - 24"',
+    lengths: [
+      { size: '16"', desc: "Shoulder Length", price: 85 },
+      { size: '18"', desc: "Collarbone", price: 95 },
+      { size: '20"', desc: "Mid-Back", price: 110 },
+      { size: '22"', desc: "Waist Length", price: 125 },
+      { size: '24"', desc: "Hip Length", price: 140 }
+    ],
+    rating: 4.9,
+    reviews: 44,
+    badge: "Blowout Texture",
+    badgeColor: "bg-tertiary text-on-tertiary",
+    tag: "No Knots",
+    metaNote: "Pre-Separated",
+    featured: false,
+    image: "assets/images/crochet-ks.jpg",
+    gallery: [
+      "assets/images/crochet-ks.jpg",
+      "assets/images/crochet-master.jpg"
+    ],
+    description: "Plush coarse-blowout Kinky Straight (KS #NC) pre-separated crochet human hair for authentic natural density, seamless edges, and effortless fullness.",
+    longevity: "100% virgin human hair strands; washes and silk-presses cleanly.",
+    specs: {
+      weight: "100g per pack",
+      weft: "Pre-separated Crochet Strands",
+      color: "Natural Color (#NC)",
+      shedding: "No knots, no slippage"
+    },
+    texturesAvailable: ["Kinky Straight (KS)", "Yaki Straight (YK)"]
+  },
+  {
+    id: "crochet-loose-wave-nc",
+    name: "Crochet Human Hair LW #NC (Loose Wave 16\"–24\")",
+    shortName: "Crochet Human Hair — Loose Wave (LW)",
+    category: "crochet",
+    texture: "body-wave",
+    textureLabel: "Body Wave",
+    origin: "Pre-Separated Crochet Human Hair",
+    price: 95,
+    defaultLength: '18"',
+    lengthRange: '16" - 24"',
+    lengths: [
+      { size: '16"', desc: "Shoulder Length", price: 85 },
+      { size: '18"', desc: "Collarbone", price: 95 },
+      { size: '20"', desc: "Mid-Back", price: 110 },
+      { size: '22"', desc: "Waist Length", price: 125 },
+      { size: '24"', desc: "Hip Length", price: 140 }
+    ],
+    rating: 5.0,
+    reviews: 33,
+    badge: "Soft Glam",
+    badgeColor: "bg-primary text-on-primary",
+    tag: "No Knots",
+    metaNote: "Pre-Separated",
+    featured: false,
+    image: "assets/images/crochet-lw.jpg",
+    gallery: [
+      "assets/images/crochet-lw.jpg",
+      "assets/images/crochet-master.jpg"
+    ],
+    description: "Voluptuous Loose Wave (LW #NC) pre-separated crochet human hair strands with soft spiral ends and effortless glamorous bounce.",
+    longevity: "100% virgin human hair that holds barrel curls and natural wave movement.",
+    specs: {
+      weight: "100g per pack",
+      weft: "Pre-separated Crochet Strands",
+      color: "Natural Color (#NC)",
+      shedding: "No knots, no slippage"
+    },
+    texturesAvailable: ["Loose Wave (LW)", "Body Wave (BW)"]
+  },
+  {
+    id: "crochet-deep-curl-nc",
+    name: "Crochet Human Hair DC #NC (Deep Curl 16\"–24\")",
+    shortName: "Crochet Human Hair — Deep Curl (DC)",
+    category: "crochet",
+    texture: "curly",
+    textureLabel: "Curly",
+    origin: "Pre-Separated Crochet Human Hair",
+    price: 95,
+    defaultLength: '18"',
+    lengthRange: '16" - 24"',
+    lengths: [
+      { size: '16"', desc: "Shoulder Length", price: 85 },
+      { size: '18"', desc: "Collarbone", price: 95 },
+      { size: '20"', desc: "Mid-Back", price: 110 },
+      { size: '22"', desc: "Waist Length", price: 125 },
+      { size: '24"', desc: "Hip Length", price: 140 }
+    ],
+    rating: 4.9,
+    reviews: 46,
+    badge: "Defined Curls",
+    badgeColor: "bg-tertiary text-on-tertiary",
+    tag: "No Knots",
+    metaNote: "Pre-Separated",
+    featured: false,
+    image: "assets/images/crochet-dc.jpg",
+    gallery: [
+      "assets/images/crochet-dc.jpg",
+      "assets/images/crochet-master.jpg"
+    ],
+    description: "Tight, springy Deep Curl (DC #NC) pre-separated human hair crochet strands—ideal for goddess braids, boho knotless looks, and full curly installs.",
+    longevity: "100% human hair curls that spring back cleanly with water and leave-in conditioner.",
+    specs: {
+      weight: "100g per pack",
+      weft: "Pre-separated Crochet Strands",
+      color: "Natural Color (#NC)",
+      shedding: "No knots, no slippage"
+    },
+    texturesAvailable: ["Deep Curl (DC)", "Pixie Curl (PC)", "Water Wave (WW)"]
+  },
+  {
+    id: "crochet-natural-wave-nc",
+    name: "Crochet Human Hair NW #NC (Natural Wave 16\"–24\")",
+    shortName: "Crochet Human Hair — Natural Wave (NW)",
+    category: "crochet",
+    texture: "water-wave",
+    textureLabel: "Water Wave",
+    origin: "Pre-Separated Crochet Human Hair",
+    price: 95,
+    defaultLength: '18"',
+    lengthRange: '16" - 24"',
+    lengths: [
+      { size: '16"', desc: "Shoulder Length", price: 85 },
+      { size: '18"', desc: "Collarbone", price: 95 },
+      { size: '20"', desc: "Mid-Back", price: 110 },
+      { size: '22"', desc: "Waist Length", price: 125 },
+      { size: '24"', desc: "Hip Length", price: 140 }
+    ],
+    rating: 4.9,
+    reviews: 29,
+    badge: "Soft Ripple",
+    badgeColor: "bg-secondary-container text-on-secondary-container",
+    tag: "No Knots",
+    metaNote: "Pre-Separated",
+    featured: false,
+    image: "assets/images/crochet-nw.jpg",
+    gallery: [
+      "assets/images/crochet-nw.jpg",
+      "assets/images/crochet-master.jpg"
+    ],
+    description: "Effortless beachy Natural Wave (NW #NC) pre-separated crochet human hair strands for lightweight, romantic everyday volume.",
+    longevity: "100% human hair strands, soft and tangle-free.",
+    specs: {
+      weight: "100g per pack",
+      weft: "Pre-separated Crochet Strands",
+      color: "Natural Color (#NC)",
+      shedding: "No knots, no slippage"
+    },
+    texturesAvailable: ["Natural Wave (NW)", "Water Wave (WW)"]
+  },
+  {
+    id: "crochet-pixie-curl-nc",
+    name: "Crochet Human Hair PC #NC (Pixie Curl 16\"–24\")",
+    shortName: "Crochet Human Hair — Pixie Curl (PC)",
+    category: "crochet",
+    texture: "curly",
+    textureLabel: "Curly",
+    origin: "Pre-Separated Crochet Human Hair",
+    price: 95,
+    defaultLength: '18"',
+    lengthRange: '16" - 24"',
+    lengths: [
+      { size: '16"', desc: "Shoulder Length", price: 85 },
+      { size: '18"', desc: "Collarbone", price: 95 },
+      { size: '20"', desc: "Mid-Back", price: 110 },
+      { size: '22"', desc: "Waist Length", price: 125 },
+      { size: '24"', desc: "Hip Length", price: 140 }
+    ],
+    rating: 5.0,
+    reviews: 38,
+    badge: "Boho Favorite",
+    badgeColor: "bg-tertiary text-on-tertiary",
+    tag: "No Knots",
+    metaNote: "Pre-Separated",
+    featured: false,
+    image: "assets/images/crochet-pc.jpg",
+    gallery: [
+      "assets/images/crochet-pc.jpg",
+      "assets/images/crochet-master.jpg"
+    ],
+    description: "Rich, luminous Pixie Curl (PC #NC) pre-separated human hair crochet strands—crafted for boho knotless braids, full curly crochet looks, and vibrant definition.",
+    longevity: "100% virgin human hair strands built for long-lasting curl retention.",
+    specs: {
+      weight: "100g per pack",
+      weft: "Pre-separated Crochet Strands",
+      color: "Natural Color (#NC)",
+      shedding: "No knots, no slippage"
+    },
+    texturesAvailable: ["Pixie Curl (PC)", "Deep Curl (DC)"]
   }
 ];
 
@@ -939,7 +1348,10 @@ window.KENLUXE_SEED_ORDERS = [
     if (savedProducts) {
       const parsed = JSON.parse(savedProducts);
       if (Array.isArray(parsed)) {
-        window.KENLUXE_PRODUCTS = parsed;
+        // Ensure any newly released default catalog items (e.g. Crochet Human Hair) are also merged in
+        const existingIds = new Set(parsed.map((p) => p.id));
+        const newDefaults = window.KENLUXE_PRODUCTS.filter((p) => !existingIds.has(p.id));
+        window.KENLUXE_PRODUCTS = [...parsed, ...newDefaults];
       }
     }
     // Seed orders once if empty

@@ -6,6 +6,17 @@
   const DEFAULT_CREDS = { email: "admin@kenluxehair.com", password: "KenLuxe2026!" };
 
   const STUDIO_GALLERY = [
+    "assets/images/crochet-master.jpg",
+    "assets/images/crochet-bw.jpg",
+    "assets/images/crochet-dw.jpg",
+    "assets/images/crochet-ww.jpg",
+    "assets/images/crochet-st.jpg",
+    "assets/images/crochet-yk.jpg",
+    "assets/images/crochet-ks.jpg",
+    "assets/images/crochet-lw.jpg",
+    "assets/images/crochet-dc.jpg",
+    "assets/images/crochet-nw.jpg",
+    "assets/images/crochet-pc.jpg",
     "assets/images/prod-bodywave-hero.jpg",
     "assets/images/prod-cambodian-straight.jpg",
     "assets/images/prod-deepwave.jpg",

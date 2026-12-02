@@ -135,8 +135,9 @@
                   <span>Shop Collection</span>
                   <span class="material-symbols-outlined text-[17px] text-tertiary-fixed">arrow_forward</span>
                 </a>
-                <a href="about.html" class="h-12 sm:h-13 px-7 bg-surface-container hover:bg-surface-container-high text-on-surface flex items-center justify-center gap-2 rounded-xl font-semibold text-xs tracking-[0.16em] uppercase transition-colors border border-outline-variant/40">
-                  <span>Explore KenLuxe</span>
+                <a href="book.html" class="h-12 sm:h-13 px-7 btn-gold flex items-center justify-center gap-2 rounded-xl font-extrabold text-xs tracking-[0.14em] uppercase shadow-sm active:scale-[0.98]">
+                  <span class="material-symbols-outlined text-[17px]">calendar_month</span>
+                  <span>Book Appointment</span>
                 </a>
               </div>
 
@@ -215,7 +216,72 @@
             <span class="material-symbols-outlined text-[16px]">chevron_right</span>
           </a>
         </div>
-        <div id="home-collections" class="flex overflow-x-auto lg:grid lg:grid-cols-7 gap-3.5 px-5 lg:px-8 pb-2 no-scrollbar snap-x snap-mandatory"></div>
+        <div id="home-collections" class="flex overflow-x-auto lg:grid lg:grid-cols-8 gap-3 px-5 lg:px-8 pb-2 no-scrollbar snap-x snap-mandatory"></div>
+      </div>
+    </section>
+
+    <!-- NEW ARRIVAL SPOTLIGHT: PRE-SEPARATED CROCHET HUMAN HAIR (11 NEW PHOTOS) -->
+    <section class="py-14 lg:py-20 luxe-mesh border-y border-outline-variant/25">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Left: Interactive Texture Preview Sheet -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-3xl overflow-hidden bg-surface-container-lowest p-3 shadow-luxe-lg border border-tertiary-container/35">
+              <div class="relative aspect-[3/4] sm:aspect-[4/4] rounded-2xl overflow-hidden bg-surface-container">
+                <img id="crochet-spotlight-img" src="assets/images/crochet-master.jpg" alt="Crochet Human Hair Pre-Separated Texture Chart" class="w-full h-full object-contain bg-[#f7ebee] transition-opacity duration-300" />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-obsidian/90 text-tertiary-fixed text-[10px] font-bold uppercase tracking-widest shadow-md">
+                  Pre-Separated • No Knots • No Slippage
+                </span>
+              </div>
+              <div class="pt-3 px-1 flex items-center justify-between gap-2 text-xs">
+                <span id="crochet-spotlight-name" class="font-bold text-on-surface">All 11 Crochet Textures (#NC 16"–24")</span>
+                <span class="font-black text-primary">From $85.00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Texture Selector + Booking CTA -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="space-y-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tertiary-fixed/70 text-on-tertiary-fixed text-[10px] font-bold uppercase tracking-[0.2em]">
+                <span class="material-symbols-outlined text-[14px]">new_releases</span>
+                <span>Just Landed • Easy Install</span>
+              </div>
+              <h2 class="text-3xl sm:text-4xl lg:text-5xl font-headline font-semibold text-on-surface leading-tight">
+                Pre-Separated <span class="italic text-primary font-normal">Crochet Human Hair</span>
+              </h2>
+              <p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                100% real human hair pre-separated into neat micro-ring strands across 10 natural textures in <strong>16", 18", 20", 22" &amp; 24"</strong>. Cuts install time in half with zero bulky knots and zero slippage. Tap any texture below to inspect its chart:
+              </p>
+            </div>
+
+            <!-- Interactive Texture Pills -->
+            <div class="flex flex-wrap gap-2" id="crochet-texture-pills">
+              <button type="button" onclick="previewCrochet('all', this)" class="cr-pill px-3.5 py-2 rounded-xl bg-obsidian text-tertiary-fixed text-xs font-bold shadow-sm">All Textures Chart</button>
+              <button type="button" onclick="previewCrochet('crochet-body-wave-nc', this)" class="cr-pill px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant/40 text-xs font-semibold hover:border-primary">BW • Body Wave</button>
+              <button type="button" onclick="previewCrochet('crochet-deep-wave-nc', this)" class="cr-pill px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant/40 text-xs font-semibold hover:border-primary">DW • Deep Wave</button>
+              <button type="button" onclick="previewCrochet('crochet-water-wave-nc', this)" class="cr-pill px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant/40 text-xs font-semibold hover:border-primary">WW • Water Wave</button>
+              <button type="button" onclick="previewCrochet('crochet-silky-straight-nc', this)" class="cr-pill px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant/40 text-xs font-semibold hover:border-primary">ST • Silky Straight</button>
+              <button type="button" onclick="previewCrochet('crochet-yaki-straight-nc', this)" class="cr-pill px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant/40 text-xs font-semibold hover:border-primary">YK • Yaki Straight</button>
+              <button type="button" onclick="previewCrochet('crochet-kinky-straight-nc', this)" class="cr-pill px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant/40 text-xs font-semibold hover:border-primary">KS • Kinky Straight</button>
+              <button type="button" onclick="previewCrochet('crochet-loose-wave-nc', this)" class="cr-pill px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant/40 text-xs font-semibold hover:border-primary">LW • Loose Wave</button>
+              <button type="button" onclick="previewCrochet('crochet-deep-curl-nc', this)" class="cr-pill px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant/40 text-xs font-semibold hover:border-primary">DC • Deep Curl</button>
+              <button type="button" onclick="previewCrochet('crochet-natural-wave-nc', this)" class="cr-pill px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant/40 text-xs font-semibold hover:border-primary">NW • Natural Wave</button>
+              <button type="button" onclick="previewCrochet('crochet-pixie-curl-nc', this)" class="cr-pill px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant/40 text-xs font-semibold hover:border-primary">PC • Pixie Curl</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <a id="crochet-shop-cta" href="shop.html?category=crochet" class="h-12 px-5 rounded-xl bg-primary hover:bg-on-primary-fixed-variant text-on-primary text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 shadow-md transition-colors">
+                <span>Shop Crochet Collection</span>
+                <span class="material-symbols-outlined text-[17px]">arrow_forward</span>
+              </a>
+              <a id="crochet-book-cta" href="book.html?hair=Crochet" class="h-12 px-5 rounded-xl btn-gold text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm">
+                <span class="material-symbols-outlined text-[17px]">calendar_month</span>
+                <span>Book Crochet Install</span>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -352,8 +418,8 @@
       </div>
     </section>
 
-    <!-- Brand Campaign Spotlight Banner -->
-    <section class="max-w-7xl mx-auto px-5 lg:px-8 py-12">
+    <!-- Brand Campaign & Easy Booking Spotlight Banner -->
+    <section class="max-w-7xl mx-auto px-5 lg:px-8 py-12 space-y-6">
       <div class="relative w-full h-[360px] sm:h-[420px] lg:h-[460px] rounded-3xl overflow-hidden shadow-luxe-lg">
         <img src="assets/images/campaign-banner.jpg" alt="The KenLuxe Experience Campaign" class="w-full h-full object-cover object-center" />
         <div class="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-obsidian/90 via-obsidian/45 to-transparent"></div>
@@ -365,12 +431,51 @@
           <p class="text-xs sm:text-sm text-white/85 leading-relaxed">
             Elevate every room you walk into with salon-grade hair that turns heads, holds its luster, and commands grace from morning to midnight.
           </p>
-          <div class="pt-2">
+          <div class="flex flex-wrap gap-3 pt-2">
             <a href="shop.html" class="inline-flex items-center gap-2 px-6 py-3 btn-gold rounded-xl font-bold text-xs tracking-wider uppercase shadow-md active:scale-95">
               <span>Shop Now</span>
               <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
             </a>
+            <a href="book.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md text-white border border-white/25 font-bold text-xs tracking-wider uppercase transition-colors">
+              <span class="material-symbols-outlined text-[16px] text-tertiary-fixed">calendar_month</span>
+              <span>Book Your Chair</span>
+            </a>
           </div>
+        </div>
+      </div>
+
+      <!-- 60-Second Booking Bar -->
+      <div class="rounded-3xl bg-surface-container-lowest p-6 sm:p-8 shadow-luxe border border-outline-variant/25 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5 space-y-1.5">
+          <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-tertiary">60-Second Reservations</span>
+          <h3 class="text-2xl sm:text-3xl font-headline font-semibold text-on-surface">Easy Online &amp; WhatsApp Booking</h3>
+          <p class="text-xs text-on-surface-variant leading-relaxed">Pick your install, crochet texture, date, and time slot in under a minute — instant confirmation &amp; studio prep.</p>
+        </div>
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <a href="book.html?hair=Crochet" class="p-4 rounded-2xl bg-surface-container-low hover:bg-secondary-container/50 border border-outline-variant/25 transition-colors flex flex-col justify-between gap-2">
+            <span class="material-symbols-outlined text-primary text-[22px]">auto_awesome</span>
+            <div>
+              <p class="text-xs font-bold text-on-surface">Crochet Install</p>
+              <p class="text-[10px] text-on-surface-variant">90 mins • Pre-separated</p>
+            </div>
+            <span class="text-[11px] font-bold text-tertiary">Reserve →</span>
+          </a>
+          <a href="book.html?hair=Wig" class="p-4 rounded-2xl bg-surface-container-low hover:bg-secondary-container/50 border border-outline-variant/25 transition-colors flex flex-col justify-between gap-2">
+            <span class="material-symbols-outlined text-primary text-[22px]">face_retouching_natural</span>
+            <div>
+              <p class="text-xs font-bold text-on-surface">Glueless Wig Fit</p>
+              <p class="text-[10px] text-on-surface-variant">60 mins • Custom melt</p>
+            </div>
+            <span class="text-[11px] font-bold text-tertiary">Reserve →</span>
+          </a>
+          <a href="book.html" class="p-4 rounded-2xl bg-obsidian text-white hover:bg-primary transition-colors flex flex-col justify-between gap-2">
+            <span class="material-symbols-outlined text-tertiary-fixed text-[22px]">calendar_month</span>
+            <div>
+              <p class="text-xs font-bold">Full Booking Page</p>
+              <p class="text-[10px] text-white/70">Pick date &amp; time slot</p>
+            </div>
+            <span class="text-[11px] font-bold text-tertiary-fixed">Book Now →</span>
+          </a>
         </div>
       </div>
     </section>
@@ -467,7 +572,7 @@
       const colWrap = document.getElementById("home-collections");
       if (colWrap && window.KENLUXE_COLLECTIONS) {
         colWrap.innerHTML = window.KENLUXE_COLLECTIONS.map((c) => {
-          const href = c.filterKey === "wigs" || c.filterKey === "hd-lace"
+          const href = (c.filterKey === "wigs" || c.filterKey === "hd-lace" || c.filterKey === "crochet")
             ? `shop.html?category=${encodeURIComponent(c.filterKey)}`
             : `shop.html?texture=${encodeURIComponent(c.filterKey)}`;
           return `
@@ -542,6 +647,33 @@
         KenLuxe.showToast("Welcome! Use code LUXE10 for 10% off.");
       });
     });
+
+    function previewCrochet(prodId, btn) {
+      document.querySelectorAll(".cr-pill").forEach((b) => {
+        b.className = "cr-pill px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant/40 text-xs font-semibold hover:border-primary";
+      });
+      btn.className = "cr-pill px-3.5 py-2 rounded-xl bg-obsidian text-tertiary-fixed text-xs font-bold shadow-sm";
+
+      const imgEl = document.getElementById("crochet-spotlight-img");
+      const nameEl = document.getElementById("crochet-spotlight-name");
+      const shopCta = document.getElementById("crochet-shop-cta");
+      const bookCta = document.getElementById("crochet-book-cta");
+
+      if (prodId === "all") {
+        imgEl.src = "assets/images/crochet-master.jpg";
+        nameEl.textContent = 'All 11 Crochet Textures (#NC 16"–24")';
+        shopCta.href = "shop.html?category=crochet";
+        bookCta.href = "book.html?hair=Crochet";
+      } else {
+        const p = KenLuxe.getProductById(prodId);
+        if (p) {
+          imgEl.src = p.image;
+          nameEl.textContent = p.shortName || p.name;
+          shopCta.href = `product.html?id=${encodeURIComponent(p.id)}`;
+          bookCta.href = `book.html?hair=${encodeURIComponent(p.textureLabel)}`;
+        }
+      }
+    }
   </script>
 </body>
 </html>

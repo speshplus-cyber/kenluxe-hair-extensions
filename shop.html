@@ -110,6 +110,7 @@
       <!-- Quick Category Horizontal Pills -->
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-0.5 pb-1" id="category-chips">
         <button type="button" data-category="all" class="category-chip shrink-0 px-4 py-2 text-xs font-bold rounded-full bg-secondary-container text-on-secondary-container transition-all">All</button>
+        <button type="button" data-category="crochet" class="category-chip shrink-0 px-4 py-2 text-xs font-medium rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface transition-all">Crochet Human Hair</button>
         <button type="button" data-category="bundles" class="category-chip shrink-0 px-4 py-2 text-xs font-medium rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface transition-all">Bundles</button>
         <button type="button" data-category="hd-lace" class="category-chip shrink-0 px-4 py-2 text-xs font-medium rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface transition-all">HD Lace Closures</button>
         <button type="button" data-category="frontals" class="category-chip shrink-0 px-4 py-2 text-xs font-medium rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface transition-all">Frontals</button>
@@ -295,7 +296,7 @@
         document.getElementById("shop-clear-search")?.classList.remove("hidden");
       }
 
-      const activeNav = state.category === "wigs" ? "wigs" : state.category === "hd-lace" ? "lace" : "shop";
+      const activeNav = state.category === "wigs" ? "wigs" : state.category === "crochet" ? "crochet" : state.category === "hd-lace" ? "lace" : "shop";
       KenLuxe.renderSharedChrome(activeNav);
 
       // Sync UI controls with URL params

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Book Appointment &amp; Hair Match | KenLuxe Hair Extensions</title>
+  <meta name="description" content="Book your KenLuxe Crochet Human Hair install, glueless wig fitting, luxury sew-in, or 1-on-1 hair match consultation in 60 seconds with instant WhatsApp confirmation." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0c0a0f" />
+  <link rel="canonical" href="https://kenluxehair.com/book.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/images/kenluxe-logo.jpg" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KenLuxe Hair Extensions" />
+  <meta property="og:title" content="Book Your Luxury Crown in 60 Seconds — KenLuxe Hair Extensions" />
+  <meta property="og:description" content="Reserve your studio install, crochet human hair appointment, wig fitting, or bundle pickup online or via WhatsApp." />
+  <meta property="og:image" content="https://kenluxehair.com/assets/images/crochet-master.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Public+Sans:wght@300;400;500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-surface font-body text-on-surface antialiased flex flex-col min-h-screen">
+  <div id="site-header"></div>
+
+  <main class="flex-1 w-full pt-[94px] lg:pt-[102px] pb-24 lg:pb-14">
+    <!-- Top Luxury Hero Banner -->
+    <section class="bg-obsidian text-white relative overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(201,167,77,0.22),transparent_55%)]"></div>
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-10 lg:py-14 relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="space-y-2.5 max-w-2xl">
+          <nav class="flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-white/60">
+            <a href="index.html" class="hover:text-tertiary-fixed">Home</a>
+            <span>/</span>
+            <span class="text-tertiary-fixed font-semibold">Book Appointment</span>
+          </nav>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-tertiary-container/40">
+            <span class="w-2 h-2 rounded-full bg-[#25D366] animate-pulse"></span>
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-tertiary-fixed">60-Second Instant Booking</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-headline font-semibold leading-tight">
+            Reserve Your <span class="italic font-normal text-tertiary-fixed">KenLuxe</span> Experience
+          </h1>
+          <p class="text-xs sm:text-sm text-white/75 leading-relaxed">
+            Book a Crochet Human Hair install, glueless wig fitting, raw bundle sew-in, or private hair-match consultation in three effortless steps — with instant confirmation &amp; direct WhatsApp stylist sync.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <div class="px-4 py-3 rounded-2xl bg-white/10 border border-white/15 text-xs">
+            <span class="block text-[10px] uppercase tracking-wider text-tertiary-fixed font-bold">Studio Hours</span>
+            <span class="font-semibold">Mon–Sat • 9AM – 8PM EST</span>
+          </div>
+          <a href="https://wa.me/14439851800?text=Hello%20KenLuxe!%20I%20would%20like%20to%20book%20an%20appointment%20today." target="_blank" rel="noopener" class="px-5 py-3 rounded-2xl btn-gold text-xs font-extrabold uppercase tracking-wider flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px]">chat</span>
+            <span>Quick Book via WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-Column Booking Builder + Live Summary -->
+    <section class="max-w-7xl mx-auto px-4 lg:px-8 pt-8">
+      <form id="booking-form" class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <!-- Left Column: Step 1, 2, 3 -->
+        <div class="lg:col-span-8 space-y-6">
+
+          <!-- STEP 1: CHOOSE SERVICE -->
+          <div class="bg-surface-container-lowest rounded-3xl p-5 sm:p-7 shadow-sm border border-outline-variant/25 space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full bg-primary text-on-primary text-xs font-bold flex items-center justify-center">1</span>
+                <h2 class="text-lg sm:text-xl font-headline font-semibold text-on-surface">Choose Your Service</h2>
+              </div>
+              <span class="text-[11px] font-bold text-tertiary uppercase tracking-wider">Required</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="service-cards">
+              <button type="button" data-service="Crochet Human Hair Install" data-duration="90 mins" data-deposit="40" onclick="selectService(this)" class="service-card booking-card-active text-left p-4 rounded-2xl border-2 border-outline-variant/30 transition-all flex flex-col justify-between gap-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="inline-block px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[9px] font-bold uppercase tracking-wider mb-1">Most Popular</span>
+                    <h3 class="text-sm font-bold text-on-surface">Crochet Human Hair Install</h3>
+                  </div>
+                  <span class="material-symbols-outlined text-primary text-[22px]">auto_awesome</span>
+                </div>
+                <p class="text-[11px] text-on-surface-variant leading-relaxed">Pre-separated human hair strands (YK, BW, DW, WW, PC &amp; more) — zero knots, zero slippage.</p>
+                <div class="flex items-center justify-between pt-1 text-[11px] font-bold">
+                  <span class="text-primary">90 mins</span>
+                  <span class="text-tertiary">$40 Booking Deposit</span>
+                </div>
+              </button>
+
+              <button type="button" data-service="Glueless Wig Fitting & Lace Melt" data-duration="60 mins" data-deposit="30" onclick="selectService(this)" class="service-card text-left p-4 rounded-2xl border-2 border-outline-variant/30 bg-surface-container-low/50 hover:bg-surface-container-low transition-all flex flex-col justify-between gap-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="inline-block px-2 py-0.5 rounded-full bg-secondary-container text-primary text-[9px] font-bold uppercase tracking-wider mb-1">Studio Fit</span>
+                    <h3 class="text-sm font-bold text-on-surface">Glueless Wig Fitting &amp; Lace Melt</h3>
+                  </div>
+                  <span class="material-symbols-outlined text-primary text-[22px]">face_retouching_natural</span>
+                </div>
+                <p class="text-[11px] text-on-surface-variant leading-relaxed">Try on our boutique blunt bobs, headband units, or 5x5 HD wigs with custom baby hair &amp; band adjustment.</p>
+                <div class="flex items-center justify-between pt-1 text-[11px] font-bold">
+                  <span class="text-primary">60 mins</span>
+                  <span class="text-tertiary">$30 Fitting Fee</span>
+                </div>
+              </button>
+
+              <button type="button" data-service="Luxury Raw Bundle Sew-In" data-duration="150 mins" data-deposit="50" onclick="selectService(this)" class="service-card text-left p-4 rounded-2xl border-2 border-outline-variant/30 bg-surface-container-low/50 hover:bg-surface-container-low transition-all flex flex-col justify-between gap-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="inline-block px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface text-[9px] font-bold uppercase tracking-wider mb-1">Full Glam</span>
+                    <h3 class="text-sm font-bold text-on-surface">Luxury Raw Bundle Sew-In</h3>
+                  </div>
+                  <span class="material-symbols-outlined text-primary text-[22px]">workspace_premium</span>
+                </div>
+                <p class="text-[11px] text-on-surface-variant leading-relaxed">Full flat-foundation sew-in using KenLuxe Raw Cambodian Straight or Body Wave bundles + Swiss HD Frontal.</p>
+                <div class="flex items-center justify-between pt-1 text-[11px] font-bold">
+                  <span class="text-primary">2.5 hrs</span>
+                  <span class="text-tertiary">$50 Booking Deposit</span>
+                </div>
+              </button>
+
+              <button type="button" data-service="1-on-1 Texture Match & Pickup" data-duration="30 mins" data-deposit="0" onclick="selectService(this)" class="service-card text-left p-4 rounded-2xl border-2 border-outline-variant/30 bg-surface-container-low/50 hover:bg-surface-container-low transition-all flex flex-col justify-between gap-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="inline-block px-2 py-0.5 rounded-full bg-[#25D366]/15 text-[#128C7E] text-[9px] font-bold uppercase tracking-wider mb-1">Complimentary</span>
+                    <h3 class="text-sm font-bold text-on-surface">1-on-1 Hair Match &amp; Studio Pickup</h3>
+                  </div>
+                  <span class="material-symbols-outlined text-tertiary text-[22px]">photo_camera</span>
+                </div>
+                <p class="text-[11px] text-on-surface-variant leading-relaxed">Meet our stylist in person or via WhatsApp Video to compare lengths, curl patterns, and reserve stock.</p>
+                <div class="flex items-center justify-between pt-1 text-[11px] font-bold">
+                  <span class="text-primary">30 mins</span>
+                  <span class="text-[#128C7E]">FREE</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2: OPTIONAL HAIR TEXTURE & LENGTH SELECTION -->
+          <div class="bg-surface-container-lowest rounded-3xl p-5 sm:p-7 shadow-sm border border-outline-variant/25 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full bg-primary text-on-primary text-xs font-bold flex items-center justify-center">2</span>
+                <h2 class="text-lg sm:text-xl font-headline font-semibold text-on-surface">Select Preferred Hair &amp; Length</h2>
+              </div>
+              <span class="text-[11px] font-semibold text-on-surface-variant">So we prep your hair before arrival</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+              <div class="md:col-span-5">
+                <div class="rounded-2xl overflow-hidden bg-surface-container border border-outline-variant/30 aspect-[4/3] relative">
+                  <img id="booking-hair-preview" src="assets/images/crochet-master.jpg" alt="Selected Hair Texture Preview" class="w-full h-full object-cover" />
+                  <span id="booking-hair-badge" class="absolute bottom-2 left-2 px-2.5 py-1 rounded-full bg-obsidian/85 text-tertiary-fixed text-[10px] font-bold">All Crochet Textures #NC</span>
+                </div>
+              </div>
+              <div class="md:col-span-7 space-y-3">
+                <div>
+                  <label for="bk-hair-select" class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Hair Texture / Unit</label>
+                  <select id="bk-hair-select" onchange="updateHairPreview()" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs font-semibold text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30">
+                    <option value="Crochet Body Wave (BW #NC)" data-img="assets/images/crochet-bw.jpg">Crochet Human Hair — Body Wave (BW #NC)</option>
+                    <option value="Crochet Deep Wave (DW #NC)" data-img="assets/images/crochet-dw.jpg">Crochet Human Hair — Deep Wave (DW #NC)</option>
+                    <option value="Crochet Water Wave (WW #NC)" data-img="assets/images/crochet-ww.jpg">Crochet Human Hair — Water Wave (WW #NC)</option>
+                    <option value="Crochet Silky Straight (ST #NC)" data-img="assets/images/crochet-st.jpg">Crochet Human Hair — Silky Straight (ST #NC)</option>
+                    <option value="Crochet Yaki Straight (YK #NC)" data-img="assets/images/crochet-yk.jpg">Crochet Human Hair — Yaki Straight (YK #NC)</option>
+                    <option value="Crochet Kinky Straight (KS #NC)" data-img="assets/images/crochet-ks.jpg">Crochet Human Hair — Kinky Straight (KS #NC)</option>
+                    <option value="Crochet Loose Wave (LW #NC)" data-img="assets/images/crochet-lw.jpg">Crochet Human Hair — Loose Wave (LW #NC)</option>
+                    <option value="Crochet Deep Curl (DC #NC)" data-img="assets/images/crochet-dc.jpg">Crochet Human Hair — Deep Curl (DC #NC)</option>
+                    <option value="Crochet Natural Wave (NW #NC)" data-img="assets/images/crochet-nw.jpg">Crochet Human Hair — Natural Wave (NW #NC)</option>
+                    <option value="Crochet Pixie Curl (PC #NC)" data-img="assets/images/crochet-pc.jpg">Crochet Human Hair — Pixie Curl (PC #NC)</option>
+                    <option value="Raw Cambodian Straight Bundles" data-img="assets/images/prod-cambodian-straight.jpg">Raw Virgin Cambodian Straight Bundles</option>
+                    <option value="Signature Body Wave Bundles" data-img="assets/images/prod-bodywave-hero.jpg">Signature Luxe Body Wave Bundles</option>
+                    <option value="Boutique Sleek Bob / Headband Wig" data-img="assets/images/shop-boutique-2.jpg">Boutique Sleek Bob / Headband Wig</option>
+                    <option value="I'll decide with stylist in person" data-img="assets/images/crochet-master.jpg">Help me choose at my appointment</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1.5">Preferred Length</label>
+                  <div class="flex flex-wrap gap-2" id="bk-length-pills">
+                    <button type="button" onclick="selectBkLength('16&quot;', this)" class="bk-len-pill px-3.5 py-2 rounded-xl bg-surface-container text-xs font-bold text-on-surface">16"</button>
+                    <button type="button" onclick="selectBkLength('18&quot;', this)" class="bk-len-pill px-3.5 py-2 rounded-xl bg-primary text-on-primary text-xs font-bold shadow-sm">18"</button>
+                    <button type="button" onclick="selectBkLength('20&quot;', this)" class="bk-len-pill px-3.5 py-2 rounded-xl bg-surface-container text-xs font-bold text-on-surface">20"</button>
+                    <button type="button" onclick="selectBkLength('22&quot;', this)" class="bk-len-pill px-3.5 py-2 rounded-xl bg-surface-container text-xs font-bold text-on-surface">22"</button>
+                    <button type="button" onclick="selectBkLength('24&quot;', this)" class="bk-len-pill px-3.5 py-2 rounded-xl bg-surface-container text-xs font-bold text-on-surface">24"</button>
+                    <button type="button" onclick="selectBkLength('26&quot;+', this)" class="bk-len-pill px-3.5 py-2 rounded-xl bg-surface-container text-xs font-bold text-on-surface">26"+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3: DATE, TIME & YOUR DETAILS -->
+          <div class="bg-surface-container-lowest rounded-3xl p-5 sm:p-7 shadow-sm border border-outline-variant/25 space-y-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary text-xs font-bold flex items-center justify-center">3</span>
+              <h2 class="text-lg sm:text-xl font-headline font-semibold text-on-surface">Pick Date, Time &amp; Your Info</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="bk-date" class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Appointment Date *</label>
+                <input id="bk-date" type="date" required onchange="syncBookingSummary()" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs font-semibold text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Appointment Mode</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="selectMode('In-Studio (Baltimore)', this)" class="bk-mode-btn h-11 rounded-xl bg-primary text-on-primary text-xs font-bold">In-Studio</button>
+                  <button type="button" onclick="selectMode('WhatsApp Video / Pickup', this)" class="bk-mode-btn h-11 rounded-xl bg-surface-container text-on-surface text-xs font-semibold">Video / Pickup</button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-2">Available Time Slots (EST)</label>
+              <div class="grid grid-cols-3 sm:grid-cols-6 gap-2" id="bk-time-slots">
+                <button type="button" onclick="selectTime('10:00 AM', this)" class="bk-time-btn py-2.5 rounded-xl bg-primary text-on-primary text-xs font-bold shadow-sm">10:00 AM</button>
+                <button type="button" onclick="selectTime('11:30 AM', this)" class="bk-time-btn py-2.5 rounded-xl bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high">11:30 AM</button>
+                <button type="button" onclick="selectTime('1:00 PM', this)" class="bk-time-btn py-2.5 rounded-xl bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high">1:00 PM</button>
+                <button type="button" onclick="selectTime('2:30 PM', this)" class="bk-time-btn py-2.5 rounded-xl bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high">2:30 PM</button>
+                <button type="button" onclick="selectTime('4:00 PM', this)" class="bk-time-btn py-2.5 rounded-xl bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high">4:00 PM</button>
+                <button type="button" onclick="selectTime('5:30 PM', this)" class="bk-time-btn py-2.5 rounded-xl bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high">5:30 PM</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div>
+                <label for="bk-name" class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Full Name *</label>
+                <input id="bk-name" type="text" required placeholder="e.g. Ashley Carter" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
+              </div>
+              <div>
+                <label for="bk-phone" class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Phone / WhatsApp *</label>
+                <input id="bk-phone" type="tel" required placeholder="+1 (443) 000-0000" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="bk-email" class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Email (For Confirmation)</label>
+                <input id="bk-email" type="email" placeholder="you@example.com" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
+              </div>
+              <div>
+                <label for="bk-notes" class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Styling Notes (Optional)</label>
+                <input id="bk-notes" type="text" placeholder="e.g. Boho goddess braids, side part..." class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Sticky Booking Summary Card -->
+        <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+          <div class="bg-surface-container-lowest rounded-3xl p-6 shadow-luxe border border-outline-variant/25 space-y-4">
+            <div class="flex items-center justify-between border-b border-outline-variant/30 pb-3">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-tertiary">Your Reservation</span>
+                <h3 class="text-xl font-headline font-semibold text-on-surface">Booking Summary</h3>
+              </div>
+              <span class="material-symbols-outlined text-primary text-[24px]">event_available</span>
+            </div>
+
+            <div class="space-y-2.5 text-xs">
+              <div class="flex justify-between gap-2">
+                <span class="text-on-surface-variant">Service</span>
+                <span id="sum-service" class="font-bold text-on-surface text-right">Crochet Human Hair Install</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-on-surface-variant">Hair / Texture</span>
+                <span id="sum-hair" class="font-semibold text-primary text-right">Crochet Body Wave (BW #NC)</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-on-surface-variant">Length</span>
+                <span id="sum-length" class="font-bold text-on-surface">18"</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-on-surface-variant">Date &amp; Time</span>
+                <span id="sum-datetime" class="font-bold text-on-surface text-right">Select Date • 10:00 AM</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-on-surface-variant">Mode</span>
+                <span id="sum-mode" class="font-semibold text-on-surface">In-Studio (Baltimore)</span>
+              </div>
+              <div class="h-px bg-outline-variant/40 my-1"></div>
+              <div class="flex justify-between items-baseline">
+                <span class="font-bold text-on-surface">Deposit Due Today</span>
+                <span id="sum-deposit" class="text-xl font-black text-primary">$40.00</span>
+              </div>
+              <p class="text-[10px] text-on-surface-variant">Deposit goes 100% toward your hair or installation total. Free reschedule up to 24 hrs prior.</p>
+            </div>
+
+            <div class="space-y-2.5 pt-1">
+              <button type="submit" class="w-full py-4 px-5 rounded-xl bg-obsidian hover:bg-primary text-tertiary-fixed hover:text-white text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 shadow-md transition-colors active:scale-[0.98]">
+                <span class="material-symbols-outlined text-[18px]">check_circle</span>
+                <span>Confirm Appointment</span>
+              </button>
+              <button type="button" onclick="bookViaWhatsApp()" class="w-full py-3.5 px-4 rounded-xl bg-[#25D366] hover:brightness-95 text-white text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition-all">
+                <span class="material-symbols-outlined text-[18px]">chat</span>
+                <span>Send Booking to WhatsApp</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/25 flex items-center gap-3 text-xs">
+            <span class="material-symbols-outlined text-tertiary text-[22px]">verified_user</span>
+            <p class="text-on-surface-variant leading-snug"><strong class="text-on-surface">Zero-Stress Policy:</strong> Need help before booking? Call <a href="tel:+14439851800" class="text-primary font-bold hover:underline">+1 (443) 985-1800</a>.</p>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Booking Confirmation Modal -->
+  <div id="bookingSuccessModal" class="fixed inset-0 z-[85] bg-obsidian/75 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="w-full max-w-md bg-surface-container-lowest rounded-3xl overflow-hidden shadow-2xl text-center">
+      <div class="bg-obsidian p-6 flex flex-col items-center gap-3">
+        <img src="assets/images/kenluxe-logo.jpg" alt="KenLuxe" class="h-14 w-auto object-contain logo-blend-dark" />
+        <div class="w-12 h-12 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg">
+          <span class="material-symbols-outlined text-[26px]">event_available</span>
+        </div>
+        <h2 class="text-2xl font-headline font-semibold text-white">Appointment Reserved!</h2>
+        <p id="bk-conf-code" class="text-xs font-mono text-tertiary-fixed tracking-widest">REF #BK-40291</p>
+      </div>
+      <div class="p-6 space-y-4">
+        <p id="bk-conf-msg" class="text-xs sm:text-sm text-on-surface-variant leading-relaxed"></p>
+        <div id="bk-conf-details" class="p-3.5 rounded-xl bg-surface-container-low text-xs text-left space-y-1.5"></div>
+        <div class="flex flex-col gap-2.5 pt-1">
+          <a id="bk-conf-wa" href="#" target="_blank" rel="noopener" class="w-full py-3 rounded-xl bg-[#25D366] text-white text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-[17px]">chat</span>
+            <span>Confirm Directly on WhatsApp</span>
+          </a>
+          <a href="shop.html" class="w-full py-3 rounded-xl bg-surface-container text-on-surface text-xs font-bold uppercase tracking-wider">Browse More Styles</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+  <div id="mobile-bottom-nav"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const bkState = {
+      service: "Crochet Human Hair Install",
+      duration: "90 mins",
+      deposit: 40,
+      hair: "Crochet Body Wave (BW #NC)",
+      length: '18"',
+      date: "",
+      time: "10:00 AM",
+      mode: "In-Studio (Baltimore)"
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      KenLuxe.renderSharedChrome("book");
+
+      // Default date to tomorrow
+      const tomorrow = new Date(Date.now() + 86400000);
+      const iso = tomorrow.toISOString().slice(0, 10);
+      const dateInput = document.getElementById("bk-date");
+      if (dateInput) {
+        dateInput.min = new Date().toISOString().slice(0, 10);
+        dateInput.value = iso;
+        bkState.date = iso;
+      }
+
+      // Check URL params for pre-selected texture or service
+      const params = new URLSearchParams(window.location.search);
+      const preHair = params.get("hair");
+      if (preHair) {
+        const sel = document.getElementById("bk-hair-select");
+        for (const opt of sel.options) {
+          if (opt.value.toLowerCase().includes(preHair.toLowerCase()) || opt.textContent.toLowerCase().includes(preHair.toLowerCase())) {
+            sel.value = opt.value;
+            break;
+          }
+        }
+      }
+      updateHairPreview();
+      syncBookingSummary();
+
+      document.getElementById("booking-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("bk-name").value.trim();
+        const phone = document.getElementById("bk-phone").value.trim();
+        const email = document.getElementById("bk-email").value.trim() || "Not provided";
+        const notes = document.getElementById("bk-notes").value.trim();
+        const ref = "BK-" + Math.floor(10000 + Math.random() * 89999);
+
+        const bookingRecord = {
+          id: ref,
+          name,
+          phone,
+          email,
+          topic: `Booking: ${bkState.service}`,
+          message: `Hair: ${bkState.hair} (${bkState.length}) • Date: ${bkState.date} at ${bkState.time} • Mode: ${bkState.mode}${notes ? " • Notes: " + notes : ""}`,
+          date: `${bkState.date} ${bkState.time}`,
+          status: "Confirmed"
+        };
+
+        try {
+          const bookings = JSON.parse(localStorage.getItem("kenluxe_bookings_v1") || "[]");
+          bookings.unshift(bookingRecord);
+          localStorage.setItem("kenluxe_bookings_v1", JSON.stringify(bookings));
+
+          // Also push into inquiries list so admin sees all bookings immediately
+          const inqs = JSON.parse(localStorage.getItem("kenluxe_inquiries_v1") || "[]");
+          inqs.unshift(bookingRecord);
+          localStorage.setItem("kenluxe_inquiries_v1", JSON.stringify(inqs));
+        } catch {}
+
+        document.getElementById("bk-conf-code").textContent = `REF #${ref}`;
+        document.getElementById("bk-conf-msg").textContent = `Thank you, ${name}! Your ${bkState.service} slot is reserved for ${bkState.date} at ${bkState.time}.`;
+        document.getElementById("bk-conf-details").innerHTML = `
+          <div class="flex justify-between"><span class="text-on-surface-variant">Service</span><span class="font-bold">${bkState.service}</span></div>
+          <div class="flex justify-between"><span class="text-on-surface-variant">Hair / Length</span><span class="font-bold">${bkState.hair} (${bkState.length})</span></div>
+          <div class="flex justify-between"><span class="text-on-surface-variant">When</span><span class="font-bold">${bkState.date} • ${bkState.time}</span></div>
+          <div class="flex justify-between"><span class="text-on-surface-variant">Mode</span><span class="font-bold">${bkState.mode}</span></div>
+        `;
+        document.getElementById("bk-conf-wa").href = buildBookingWhatsAppUrl(name, phone, notes, ref);
+
+        const modal = document.getElementById("bookingSuccessModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        KenLuxe.showToast("Appointment reserved!");
+      });
+    });
+
+    function selectService(btn) {
+      document.querySelectorAll(".service-card").forEach((c) => c.classList.remove("booking-card-active"));
+      btn.classList.add("booking-card-active");
+      bkState.service = btn.getAttribute("data-service");
+      bkState.duration = btn.getAttribute("data-duration");
+      bkState.deposit = Number(btn.getAttribute("data-deposit") || 0);
+      syncBookingSummary();
+    }
+
+    function updateHairPreview() {
+      const sel = document.getElementById("bk-hair-select");
+      const opt = sel.options[sel.selectedIndex];
+      bkState.hair = sel.value;
+      const img = opt?.getAttribute("data-img") || "assets/images/crochet-master.jpg";
+      document.getElementById("booking-hair-preview").src = img;
+      document.getElementById("booking-hair-badge").textContent = sel.value;
+      syncBookingSummary();
+    }
+
+    function selectBkLength(len, btn) {
+      bkState.length = len;
+      document.querySelectorAll(".bk-len-pill").forEach((b) => {
+        b.className = "bk-len-pill px-3.5 py-2 rounded-xl bg-surface-container text-xs font-bold text-on-surface";
+      });
+      btn.className = "bk-len-pill px-3.5 py-2 rounded-xl bg-primary text-on-primary text-xs font-bold shadow-sm";
+      syncBookingSummary();
+    }
+
+    function selectTime(t, btn) {
+      bkState.time = t;
+      document.querySelectorAll(".bk-time-btn").forEach((b) => {
+        b.className = "bk-time-btn py-2.5 rounded-xl bg-surface-container text-on-surface text-xs font-semibold hover:bg-surface-container-high";
+      });
+      btn.className = "bk-time-btn py-2.5 rounded-xl bg-primary text-on-primary text-xs font-bold shadow-sm";
+      syncBookingSummary();
+    }
+
+    function selectMode(mode, btn) {
+      bkState.mode = mode;
+      document.querySelectorAll(".bk-mode-btn").forEach((b) => {
+        b.className = "bk-mode-btn h-11 rounded-xl bg-surface-container text-on-surface text-xs font-semibold";
+      });
+      btn.className = "bk-mode-btn h-11 rounded-xl bg-primary text-on-primary text-xs font-bold";
+      syncBookingSummary();
+    }
+
+    function syncBookingSummary() {
+      const dateVal = document.getElementById("bk-date")?.value || bkState.date || "Select Date";
+      bkState.date = dateVal;
+      document.getElementById("sum-service").textContent = bkState.service;
+      document.getElementById("sum-hair").textContent = bkState.hair;
+      document.getElementById("sum-length").textContent = bkState.length;
+      document.getElementById("sum-datetime").textContent = `${dateVal} • ${bkState.time}`;
+      document.getElementById("sum-mode").textContent = bkState.mode;
+      document.getElementById("sum-deposit").textContent = bkState.deposit > 0 ? `$${bkState.deposit.toFixed(2)}` : "FREE";
+    }
+
+    function buildBookingWhatsAppUrl(name, phone, notes, ref = "") {
+      const msg = [
+        `Hello KenLuxe! I'd like to book an appointment${ref ? ` (Ref #${ref})` : ""}:`,
+        `• Service: ${bkState.service}`,
+        `• Hair / Texture: ${bkState.hair} (${bkState.length})`,
+        `• Date & Time: ${bkState.date} at ${bkState.time} EST`,
+        `• Mode: ${bkState.mode}`,
+        `• Client: ${name || "Guest"} (${phone || "No phone"})`,
+        notes ? `• Notes: ${notes}` : ""
+      ].filter(Boolean).join("\n");
+      return KenLuxe.getWhatsAppUrl(msg);
+    }
+
+    function bookViaWhatsApp() {
+      const name = document.getElementById("bk-name").value.trim() || "KenLuxe Client";
+      const phone = document.getElementById("bk-phone").value.trim() || "WhatsApp";
+      const notes = document.getElementById("bk-notes").value.trim();
+      window.open(buildBookingWhatsAppUrl(name, phone, notes), "_blank", "noopener");
+    }
+  </script>
+</body>
+</html>
