@@ -789,7 +789,7 @@
     document.getElementById("website-editor-form")?.addEventListener("submit", (e) => {
       e.preventDefault();
       const phone = document.getElementById("ed-phone").value.trim();
-      const digits = phone.replace(/\D/g, "") || "14439851800";
+      const digits = phone.replace(/\D/g, "") || "14435444482";
       const updated = {
         ...window.KENLUXE_BRAND,
         announcement: document.getElementById("ed-announcement").value.trim(),

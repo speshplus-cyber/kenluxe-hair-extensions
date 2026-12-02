@@ -298,7 +298,7 @@
                   <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 hover:bg-tertiary-container hover:text-obsidian flex items-center justify-center transition-colors">
                     <span class="material-symbols-outlined text-[18px]">photo_camera</span>
                   </a>
-                  <a href="https://wa.me/14439851800" target="_blank" rel="noopener" aria-label="WhatsApp Concierge" class="w-9 h-9 rounded-full bg-white/10 hover:bg-tertiary-container hover:text-obsidian flex items-center justify-center transition-colors">
+                  <a href="${getWhatsAppUrl('Hello KenLuxe Hair Extensions!')}" target="_blank" rel="noopener" aria-label="WhatsApp Concierge" class="w-9 h-9 rounded-full bg-white/10 hover:bg-tertiary-container hover:text-obsidian flex items-center justify-center transition-colors">
                     <span class="material-symbols-outlined text-[18px]">chat</span>
                   </a>
                   <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok" class="w-9 h-9 rounded-full bg-white/10 hover:bg-tertiary-container hover:text-obsidian flex items-center justify-center transition-colors">
@@ -457,7 +457,7 @@
               <span class="material-symbols-outlined text-[18px] text-tertiary-fixed">chat</span>
               <span>Chat With Stylist</span>
             </a>
-            <p class="text-[11px] text-center text-on-surface-variant">+1 (443) 985-1800 • Baltimore, MD</p>
+            <p class="text-[11px] text-center text-on-surface-variant">${window.KENLUXE_BRAND.phoneDisplay} • Baltimore, MD</p>
           </div>
         </aside>
       </div>

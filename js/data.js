@@ -9,9 +9,9 @@ window.KENLUXE_BRAND = {
   heroHighlight: "Limitless",
   heroHeadlineEnd: "Confidence.",
   heroSubtitle: "Discover 100% raw virgin hair extensions, invisible Swiss HD lace frontals, and ready-to-wear boutique wig units crafted to elevate your look and make every moment unforgettable.",
-  phoneDisplay: "+1 (443) 985-1800",
-  phoneHref: "tel:+14439851800",
-  whatsappNumber: "14439851800",
+  phoneDisplay: "+1 (443) 544-4482",
+  phoneHref: "tel:+14435444482",
+  whatsappNumber: "14435444482",
   email: "info@kenluxehair.com",
   instagram: "@KenLuxeHair",
   location: "Baltimore, MD, United States",
@@ -1333,11 +1333,17 @@ window.KENLUXE_SEED_ORDERS = [
   try {
     const savedBrand = localStorage.getItem("kenluxe_admin_brand_v1");
     if (savedBrand) {
-      Object.assign(window.KENLUXE_BRAND, JSON.parse(savedBrand));
+      const parsedBrand = JSON.parse(savedBrand);
+      // Upgrade old placeholder phone if unchanged by user
+      if (parsedBrand.phoneDisplay && parsedBrand.phoneDisplay.includes("985-1800")) {
+        parsedBrand.phoneDisplay = "+1 (443) 544-4482";
+        parsedBrand.whatsappNumber = "14435444482";
+      }
+      Object.assign(window.KENLUXE_BRAND, parsedBrand);
       if (window.KENLUXE_BRAND.phoneDisplay) {
         const digits = window.KENLUXE_BRAND.phoneDisplay.replace(/\D/g, "");
         window.KENLUXE_BRAND.phoneHref = `tel:+${digits}`;
-        if (!window.KENLUXE_BRAND.whatsappNumber) window.KENLUXE_BRAND.whatsappNumber = digits;
+        window.KENLUXE_BRAND.whatsappNumber = digits.length === 10 ? `1${digits}` : digits;
       }
     }
     const savedPromos = localStorage.getItem("kenluxe_admin_promos_v1");
