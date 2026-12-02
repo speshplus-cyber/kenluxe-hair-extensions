@@ -6,6 +6,13 @@
   const DEFAULT_CREDS = { email: "admin@kenluxehair.com", password: "KenLuxe2026!" };
 
   const STUDIO_GALLERY = [
+    "assets/images/kenluxe-crown-banner.jpg",
+    "assets/images/bob-400-5x5-colors.jpg",
+    "assets/images/bundles-3sets-chart.jpg",
+    "assets/images/bundles-8textures.jpg",
+    "assets/images/straight-8shades.jpg",
+    "assets/images/raw-bundle-warehouse-1.jpg",
+    "assets/images/raw-bundle-ruler-26.jpg",
     "assets/images/crochet-master.jpg",
     "assets/images/crochet-bw.jpg",
     "assets/images/crochet-dw.jpg",

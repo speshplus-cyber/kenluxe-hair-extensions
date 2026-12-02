@@ -8,7 +8,7 @@ window.KENLUXE_BRAND = {
   heroHeadline: "Luxury Hair.",
   heroHighlight: "Limitless",
   heroHeadlineEnd: "Confidence.",
-  heroSubtitle: "Discover 100% raw virgin hair extensions, invisible Swiss HD lace frontals, and ready-to-wear boutique wig units crafted to elevate your look and make every moment unforgettable.",
+  heroSubtitle: "Step into luxury with premium-quality extensions that bring your beauty to life. From silky textures to gorgeous volume and effortless elegance — it's your luxury, your crown, your beauty.",
   phoneDisplay: "+1 (443) 544-4482",
   phoneHref: "tel:+14435444482",
   whatsappNumber: "14435444482",
@@ -176,9 +176,10 @@ window.KENLUXE_PRODUCTS = [
     image: "assets/images/prod-cambodian-straight.jpg",
     gallery: [
       "assets/images/prod-cambodian-straight.jpg",
-      "assets/images/prod-straight-model.jpg",
-      "assets/images/col-straight.jpg",
-      "assets/images/pdp-thumb-4.jpg"
+      "assets/images/raw-bundle-warehouse-1.jpg",
+      "assets/images/raw-bundle-ruler-26.jpg",
+      "assets/images/straight-8shades.jpg",
+      "assets/images/bundles-8textures.jpg"
     ],
     description: "Pure, single-donor Raw Cambodian straight bundles celebrated for natural luster, fluid movement, and glass-like sleekness with a single flat-iron pass.",
     longevity: "Lasts 3+ years with routine hydration. Unprocessed raw cuticles preserve strength through color and heat styling up to 450°F.",
@@ -301,12 +302,12 @@ window.KENLUXE_PRODUCTS = [
     tag: "Save $60",
     metaNote: "3 Full Bundles",
     featured: false,
-    image: "assets/images/prod-bodywave-3bundle.jpg",
+    image: "assets/images/bundles-3sets-chart.jpg",
     gallery: [
+      "assets/images/bundles-3sets-chart.jpg",
       "assets/images/prod-bodywave-3bundle.jpg",
-      "assets/images/prod-bodywave.jpg",
-      "assets/images/pdp-thumb-2.jpg",
-      "assets/images/pdp-thumb-1.jpg"
+      "assets/images/bundles-8textures.jpg",
+      "assets/images/pdp-thumb-2.jpg"
     ],
     description: "Our most coveted 3-bundle graduated set tied in signature KenLuxe gold satin ribbon. Everything needed for a lush, full-volume sew-in or custom unit.",
     longevity: "300g total pure virgin hair guaranteed to stay voluminous from weft to tip for 2+ years.",
@@ -588,16 +589,17 @@ window.KENLUXE_PRODUCTS = [
     reviews: 64,
     badge: "In-Shop Fav",
     badgeColor: "bg-tertiary text-on-tertiary",
-    tag: "Boutique Unit",
-    metaNote: "Ready in Studio",
-    featured: false,
-    image: "assets/images/shop-boutique-2.jpg",
+    tag: "400% Density",
+    metaNote: "9 Shades • 5x5",
+    featured: true,
+    image: "assets/images/bob-400-5x5-colors.jpg",
     gallery: [
+      "assets/images/bob-400-5x5-colors.jpg",
       "assets/images/shop-boutique-2.jpg",
       "assets/images/shop-boutique-1.jpg",
       "assets/images/shop-boutique-3.jpg"
     ],
-    description: "Direct from our boutique display wall! Precision razor-cut sleek bob unit available in Natural 1B, Burgundy Wine, Chestnut Brown, and Honey Blonde highlights. Ready to ship or pick up in studio.",
+    description: "400% Density 5x5 SDD Sleek Blunt-Cut Bob Wig (10\"–16\") available in 9 luxury shades: Natural NC, #33, 99J Burgundy, #4 Chocolate, #350 Ginger, P4/27 Honey Piano, P1B/4 & more. Pre-plucked glueless strap cap ready to wear.",
     longevity: "100% virgin cuticle-aligned bob wig with crisp weighted ends that swing effortlessly.",
     specs: {
       weight: "180g (180% Full Bob Density)",
@@ -711,11 +713,12 @@ window.KENLUXE_PRODUCTS = [
     tag: "Save $75",
     metaNote: "Free Express Ship",
     featured: false,
-    image: "assets/images/prod-straight-model.jpg",
+    image: "assets/images/straight-8shades.jpg",
     gallery: [
-      "assets/images/prod-straight-model.jpg",
-      "assets/images/prod-cambodian-straight.jpg",
-      "assets/images/prod-closure-5x5.jpg"
+      "assets/images/straight-8shades.jpg",
+      "assets/images/raw-bundle-warehouse-2.jpg",
+      "assets/images/raw-bundle-ruler-16.jpg",
+      "assets/images/prod-cambodian-straight.jpg"
     ],
     description: "The ultimate seamless install package: 3 double-drawn Raw Straight bundles paired with a matched 5x5 Swiss HD Lace Closure. Automatically qualifies for Free Express Luxury Shipping.",
     longevity: "3+ years of glass-hair sheen, bone-straight finish, and effortless versatility.",

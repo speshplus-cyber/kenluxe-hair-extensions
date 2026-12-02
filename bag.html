@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -11,9 +11,8 @@
   <link rel="apple-touch-icon" href="assets/images/kenluxe-logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Public+Sans:wght@300;400;500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="js/tailwind-config.js"></script>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Public+Sans:wght@300;400;500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" onload="this.onload=null;this.rel='stylesheet'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Public+Sans:wght@300;400;500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" /></noscript>
+  <link rel="stylesheet" href="css/tailwind-compiled.css" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body class="bg-surface font-body text-on-surface antialiased flex flex-col min-h-screen">
@@ -69,7 +68,7 @@
             <div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden p-0.5">
               <div id="shipping-progress-bar" class="h-full rounded-full bg-gradient-to-r from-tertiary via-tertiary-container to-tertiary-fixed-dim transition-all duration-700" style="width: 84%;"></div>
             </div>
-            <p class="text-[10px] text-on-surface-variant mt-1.5 text-right font-medium">Free Standard Shipping over $250 • Free Express Courier over $440</p>
+            <p class="text-[10px] text-on-surface-variant mt-1.5 text-right font-medium">Free Standard Shipping over $250 â€¢ Free Express Courier over $440</p>
           </div>
 
           <!-- Dynamic Cart Items List -->
@@ -187,8 +186,8 @@
                   <div class="flex items-center gap-2.5">
                     <input type="radio" name="shipping-method" value="standard" checked onchange="setShippingMethod('standard')" class="w-4 h-4 accent-primary" />
                     <div>
-                      <p class="text-xs font-bold text-on-surface">Standard Insured Delivery (3–5 Days)</p>
-                      <p class="text-[11px] text-on-surface-variant">Signature required • Free on orders $250+</p>
+                      <p class="text-xs font-bold text-on-surface">Standard Insured Delivery (3â€“5 Days)</p>
+                      <p class="text-[11px] text-on-surface-variant">Signature required â€¢ Free on orders $250+</p>
                     </div>
                   </div>
                   <span id="ship-opt-standard-price" class="text-xs font-bold text-primary">FREE</span>
@@ -202,7 +201,7 @@
                         Express Priority Overnight
                         <span class="px-1.5 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed text-[9px] font-bold uppercase">Fastest</span>
                       </p>
-                      <p class="text-[11px] text-on-surface-variant">Guaranteed next business day • Free at $440+</p>
+                      <p class="text-[11px] text-on-surface-variant">Guaranteed next business day â€¢ Free at $440+</p>
                     </div>
                   </div>
                   <span id="ship-opt-express-price" class="text-xs font-bold text-on-surface">$28.00</span>
@@ -213,7 +212,7 @@
                     <input type="radio" name="shipping-method" value="pickup" onchange="setShippingMethod('pickup')" class="w-4 h-4 accent-primary" />
                     <div>
                       <p class="text-xs font-bold text-on-surface">Baltimore Boutique Studio Pickup</p>
-                      <p class="text-[11px] text-on-surface-variant">Ready same day • Inspect &amp; match in person</p>
+                      <p class="text-[11px] text-on-surface-variant">Ready same day â€¢ Inspect &amp; match in person</p>
                     </div>
                   </div>
                   <span class="text-xs font-bold text-primary">FREE</span>
@@ -236,10 +235,10 @@
                 </button>
                 <button type="button" data-pay="Klarna (4 Interest-Free)" onclick="selectPayment(this)" class="pay-opt flex flex-col items-center justify-center py-3 px-2 rounded-xl bg-surface-container-high text-on-surface border-2 border-transparent hover:bg-secondary-container/50 transition-all">
                   <span class="text-xs font-black italic tracking-tighter text-on-surface">klarna.</span>
-                  <span id="klarna-split" class="text-[10px] font-semibold mt-1 text-on-surface-variant">4 × $92.50</span>
+                  <span id="klarna-split" class="text-[10px] font-semibold mt-1 text-on-surface-variant">4 Ã— $92.50</span>
                 </button>
                 <button type="button" data-pay="Afterpay (4 Interest-Free)" onclick="selectPayment(this)" class="pay-opt flex flex-col items-center justify-center py-3 px-2 rounded-xl bg-surface-container-high text-on-surface border-2 border-transparent hover:bg-secondary-container/50 transition-all">
-                  <span class="text-xs font-extrabold tracking-tight text-on-surface">afterpay<span class="text-tertiary">✦</span></span>
+                  <span class="text-xs font-extrabold tracking-tight text-on-surface">afterpay<span class="text-tertiary">âœ¦</span></span>
                   <span class="text-[10px] font-semibold mt-1 text-on-surface-variant">Interest-free</span>
                 </button>
               </div>
@@ -425,7 +424,7 @@
       if (window.KENLUXE_PROMOS[code]) {
         appliedPromo = { code, ...window.KENLUXE_PROMOS[code] };
         fb.className = "text-[11px] font-semibold mt-2 flex items-center gap-1 text-tertiary";
-        fb.innerHTML = `<span class="material-symbols-outlined text-[15px]">check_circle</span><span>Code <strong>${code}</strong> applied — ${appliedPromo.label}!</span>`;
+        fb.innerHTML = `<span class="material-symbols-outlined text-[15px]">check_circle</span><span>Code <strong>${code}</strong> applied â€” ${appliedPromo.label}!</span>`;
         KenLuxe.showToast(`VIP Code ${code} applied!`);
       } else {
         appliedPromo = null;
@@ -504,16 +503,16 @@
                   </div>
                   <div class="flex flex-wrap gap-x-2 gap-y-0.5 mt-1 text-[11px] text-on-surface-variant">
                     <span>Length: <strong class="text-on-surface">${item.length}</strong></span>
-                    <span>•</span>
+                    <span>â€¢</span>
                     <span>Style: <strong class="text-on-surface">${item.texture}</strong></span>
-                    <span>•</span>
+                    <span>â€¢</span>
                     <span>Color: <strong class="text-on-surface">${item.color}</strong></span>
                   </div>
                 </div>
                 <div class="flex items-center justify-between pt-3">
                   <span class="text-sm font-black text-primary">${KenLuxe.formatMoney(item.price * item.qty)}</span>
                   <div class="flex items-center rounded-xl bg-surface-container px-1.5 py-1 gap-2.5 shadow-inner">
-                    <button type="button" onclick="KenLuxe.updateCartQty('${item.cartKey.replace(/'/g, "\\'")}', -1)" class="w-6 h-6 flex items-center justify-center font-bold text-on-surface hover:text-primary">−</button>
+                    <button type="button" onclick="KenLuxe.updateCartQty('${item.cartKey.replace(/'/g, "\\'")}', -1)" class="w-6 h-6 flex items-center justify-center font-bold text-on-surface hover:text-primary">âˆ’</button>
                     <span class="text-xs font-bold min-w-[16px] text-center">${item.qty}</span>
                     <button type="button" onclick="KenLuxe.updateCartQty('${item.cartKey.replace(/'/g, "\\'")}', 1)" class="w-6 h-6 flex items-center justify-center font-bold text-on-surface hover:text-primary">+</button>
                   </div>
@@ -548,10 +547,10 @@
       document.getElementById("shipping-display").textContent = totals.shippingCost === 0 ? "FREE" : KenLuxe.formatMoney(totals.shippingCost);
       document.getElementById("total-display").textContent = KenLuxe.formatMoney(totals.total);
       document.getElementById("cta-total").textContent = KenLuxe.formatMoney(totals.total);
-      document.getElementById("klarna-split").textContent = `4 × ${KenLuxe.formatMoney(totals.total / 4)}`;
+      document.getElementById("klarna-split").textContent = `4 Ã— ${KenLuxe.formatMoney(totals.total / 4)}`;
 
       // WhatsApp Order Link
-      const waSummary = cart.map((i) => `• ${i.qty}x ${i.name} (${i.length}, ${i.texture})`).join("\n");
+      const waSummary = cart.map((i) => `â€¢ ${i.qty}x ${i.name} (${i.length}, ${i.texture})`).join("\n");
       document.getElementById("bag-whatsapp-order-btn").href = KenLuxe.getWhatsAppUrl(
         `Hello KenLuxe Concierge! I would like to place my order:\n${waSummary}\nEstimated Total: ${KenLuxe.formatMoney(totals.total)}`
       );
@@ -615,3 +614,4 @@
   </script>
 </body>
 </html>
+
