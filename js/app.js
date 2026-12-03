@@ -1,9 +1,19 @@
 // KenLuxe Hair Extensions — Shared E-Commerce State & UI Engine
 
 (function () {
-  const CART_KEY = "kenluxe_cart_v2";
+  const CART_KEY = "kenluxe_cart_v3";
   const WISHLIST_KEY = "kenluxe_wishlist_v1";
   const ORDERS_KEY = "kenluxe_orders_v1";
+
+  // Ensure new/returning visitors start fresh when upgrading cart storage
+  try {
+    if (!localStorage.getItem("kenluxe_cart_v3_clean")) {
+      localStorage.removeItem("kenluxe_cart_v1");
+      localStorage.removeItem("kenluxe_cart_init_v1");
+      localStorage.removeItem("kenluxe_cart_v2");
+      localStorage.setItem("kenluxe_cart_v3_clean", "1");
+    }
+  } catch {}
 
   // --- State Helpers ---
   function getCart() {
