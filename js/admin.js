@@ -7,6 +7,8 @@
 
   const STUDIO_GALLERY = [
     "assets/images/kenluxe-crown-banner.jpg",
+    "assets/images/boutique-long-straight-wigs.jpg",
+    "assets/images/straight-color-chart-24.jpg",
     "assets/images/bob-400-5x5-colors.jpg",
     "assets/images/bundles-3sets-chart.jpg",
     "assets/images/bundles-8textures.jpg",

@@ -176,6 +176,8 @@ window.KENLUXE_PRODUCTS = [
     image: "assets/images/prod-cambodian-straight.jpg",
     gallery: [
       "assets/images/prod-cambodian-straight.jpg",
+      "assets/images/straight-color-chart-24.jpg",
+      "assets/images/boutique-long-straight-wigs.jpg",
       "assets/images/raw-bundle-warehouse-1.jpg",
       "assets/images/raw-bundle-ruler-26.jpg",
       "assets/images/straight-8shades.jpg",
@@ -770,6 +772,46 @@ window.KENLUXE_PRODUCTS = [
       shedding: "Hand-tied, cuticle-aligned"
     },
     texturesAvailable: ["Deep Wave", "Body Wave", "Silky Straight", "Water Wave"]
+  },
+  {
+    id: "bone-straight-30-32-wig",
+    name: "KenLuxe Bone Straight 30\" & 32\" HD Lace Wig (Custom Color Collection)",
+    shortName: "Bone Straight 30\" & 32\" HD Wig",
+    category: "wigs",
+    texture: "straight",
+    textureLabel: "Straight",
+    origin: "Raw Cambodian",
+    price: 650,
+    defaultLength: '30"',
+    lengthRange: '28" - 32"',
+    lengths: [
+      { size: '28"', desc: "Extra-Long Bone Straight • 200% Density", price: 590 },
+      { size: '30"', desc: "Signature Bone Straight • 200% Density", price: 650 },
+      { size: '32"', desc: "Floor-Length Bone Straight • 220% Density", price: 695 }
+    ],
+    rating: 5.0,
+    reviews: 94,
+    badge: "Bone Straight",
+    badgeColor: "bg-obsidian text-tertiary-fixed",
+    tag: "26 Shades • HD Lace",
+    metaNote: "30\" = $650",
+    featured: true,
+    image: "assets/images/boutique-long-straight-wigs.jpg",
+    gallery: [
+      "assets/images/boutique-long-straight-wigs.jpg",
+      "assets/images/straight-color-chart-24.jpg",
+      "assets/images/prod-cambodian-straight.jpg",
+      "assets/images/straight-8shades.jpg"
+    ],
+    description: "In-studio signature Bone Straight 30\" & 32\" Swiss HD Lace Wigs crafted from ultra-silky, single-donor straight bundles. Available in Natural 1B Bone Straight, Copper Ombré, Chocolate #4, Burgundy/Red, and any custom shade from our 26-color studio chart.",
+    longevity: "Double-drawn ends with glass-hair shine and tangle-free movement for 3+ years.",
+    specs: {
+      weight: "280g – 340g (200%–220% Full Density)",
+      weft: "13x4 / 5x5 Invisible Swiss HD Lace Glueless Cap",
+      color: "Natural 1B, Copper Ombré, #4, 99J & 26 Custom Chart Shades",
+      shedding: "Bone-straight sleekness, zero tangling"
+    },
+    texturesAvailable: ["Natural 1B Bone Straight", "Burgundy 99J / Red", "Copper Ombré 1B/350", "Chocolate Brown #4", "Custom Chart Shade"]
   },
   {
     id: "crochet-body-wave-nc",
