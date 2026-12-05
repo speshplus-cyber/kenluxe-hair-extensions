@@ -199,6 +199,14 @@ details > summary::-webkit-details-marker {
 .marquee-track:hover {
   animation-play-state: paused;
 }
+.announcement-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: luxeMarquee 26s linear infinite;
+}
+.announcement-marquee-track:hover {
+  animation-play-state: paused;
+}
 
 /* Top scroll progress hairline */
 #kl-scroll-progress {
@@ -220,7 +228,8 @@ details > summary::-webkit-details-marker {
     transition: none !important;
   }
   .slide-active img,
-  .marquee-track {
+  .marquee-track,
+  .announcement-marquee-track {
     animation: none !important;
   }
 }

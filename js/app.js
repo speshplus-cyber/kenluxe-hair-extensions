@@ -230,16 +230,27 @@
       }">${label}</a>`;
     };
 
+    const topAnnouncement =
+      window.KENLUXE_BRAND.announcement ||
+      "Welcome to KenLuxe — Free Luxury Shipping Over $250 • Code LUXE10 for 10% Off";
+    const announcementChunk = `
+      <span class="inline-flex items-center gap-6 px-4 whitespace-nowrap">
+        <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed shrink-0"></span><span>${topAnnouncement}</span></span>
+        <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-container shrink-0"></span><span>30&quot; Bone Straight Wigs • $650</span></span>
+        <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed shrink-0"></span><span>Pre-Separated Crochet &amp; Swiss HD Lace</span></span>
+        <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-container shrink-0"></span><span>24/7 WhatsApp Stylist Concierge: ${window.KENLUXE_BRAND.phoneDisplay}</span></span>
+      </span>
+    `;
+
     if (headerSlot) {
       headerSlot.innerHTML = `
         <header class="fixed top-0 inset-x-0 z-50 pt-safe bg-surface border-b border-outline-variant/40 shadow-[0_2px_16px_rgba(29,27,32,0.07)] overflow-hidden">
-          <!-- Announcement Bar -->
-          <div class="bg-obsidian px-4 py-1.5 flex items-center justify-center gap-3 text-center overflow-hidden">
-            <span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed hidden sm:inline-block shrink-0"></span>
-            <p class="min-w-0 text-[10px] sm:text-[11px] font-medium tracking-[0.12em] sm:tracking-[0.18em] text-tertiary-fixed uppercase truncate">
-              ${window.KENLUXE_BRAND.announcement || "Welcome to KenLuxe — Free Luxury Shipping Over $250 • Code LUXE10 for 10% Off"}
-            </p>
-            <span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed hidden sm:inline-block shrink-0"></span>
+          <!-- Rotating Horizontal Announcement Bar -->
+          <div class="bg-obsidian py-1.5 overflow-hidden">
+            <div class="announcement-marquee-track text-[10px] sm:text-[11px] font-medium tracking-[0.18em] text-tertiary-fixed uppercase">
+              ${announcementChunk}
+              ${announcementChunk}
+            </div>
           </div>
           <!-- Main Header Row -->
           <div class="max-w-7xl mx-auto h-16 lg:h-[72px] px-4 lg:px-8 flex items-center justify-between gap-4">
