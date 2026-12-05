@@ -363,7 +363,7 @@
               </div>
             </div>
 
-            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-white/50">
+            <div class="pt-6 pb-8 lg:pb-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-white/50">
               <p>© 2026 ${window.KENLUXE_BRAND.name}. All Rights Reserved.</p>
               <div class="flex items-center gap-4">
                 <a href="contact.html#faq" class="hover:text-tertiary-fixed transition-colors">Privacy Policy</a>
@@ -412,6 +412,87 @@
     injectGlobalOverlays();
     updateAllCartBadges();
     syncWishlistButtons();
+    initScrollMotionEngine();
+  }
+
+  // --- Shared Scroll-Reveal & Progress Indicator Engine ---
+  let klObserver = null;
+  function initScrollMotionEngine() {
+    if (!document.getElementById("kl-scroll-progress")) {
+      const bar = document.createElement("div");
+      bar.id = "kl-scroll-progress";
+      document.body.appendChild(bar);
+      const updateBar = () => {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        bar.style.width = `${pct.toFixed(1)}%`;
+      };
+      window.addEventListener("scroll", updateBar, { passive: true });
+      updateBar();
+    }
+
+    if ("IntersectionObserver" in window) {
+      if (!klObserver) {
+        klObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-revealed");
+                klObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+        );
+      }
+      refreshReveals();
+    } else {
+      document.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-revealed"));
+    }
+  }
+
+  function refreshReveals() {
+    document.querySelectorAll("[data-reveal]:not(.is-revealed)").forEach((el) => {
+      const delay = el.getAttribute("data-delay");
+      if (delay) el.style.transitionDelay = `${delay}ms`;
+      if (klObserver) {
+        klObserver.observe(el);
+      } else {
+        el.classList.add("is-revealed");
+      }
+    });
+  }
+
+  function openImageLightbox(src, caption = "") {
+    let lb = document.getElementById("kl-global-lightbox");
+    if (!lb) {
+      lb = document.createElement("div");
+      lb.id = "kl-global-lightbox";
+      lb.className = "fixed inset-0 z-[95] hidden items-center justify-center p-4 bg-obsidian/90 backdrop-blur-md";
+      lb.onclick = closeImageLightbox;
+      lb.innerHTML = `
+        <div class="relative max-w-4xl w-full" onclick="event.stopPropagation()">
+          <button type="button" onclick="KenLuxe.closeImageLightbox()" aria-label="Close Zoom Preview" class="absolute -top-11 right-0 w-9 h-9 rounded-full bg-white/15 text-white flex items-center justify-center hover:bg-white/25 transition-colors">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+          <img id="kl-lb-img" src="" alt="KenLuxe Zoom Preview" class="w-full max-h-[82vh] object-contain rounded-2xl shadow-2xl bg-black/30" />
+          <p id="kl-lb-cap" class="text-center text-xs sm:text-sm text-tertiary-fixed font-medium mt-3"></p>
+        </div>
+      `;
+      document.body.appendChild(lb);
+    }
+    document.getElementById("kl-lb-img").src = src;
+    document.getElementById("kl-lb-cap").textContent = caption;
+    lb.classList.remove("hidden");
+    lb.classList.add("flex");
+  }
+
+  function closeImageLightbox() {
+    const lb = document.getElementById("kl-global-lightbox");
+    if (!lb) return;
+    lb.classList.add("hidden");
+    lb.classList.remove("flex");
   }
 
   function injectGlobalOverlays() {
@@ -541,9 +622,9 @@
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with KenLuxe on WhatsApp"
-        class="fixed bottom-[78px] lg:bottom-6 right-4 lg:right-6 z-[60] group flex items-center gap-2.5 rounded-full bg-obsidian text-white pl-2 pr-2 lg:pr-5 py-2 shadow-[0_12px_32px_rgba(0,0,0,0.28)] border border-tertiary-container/45 hover:scale-105 active:scale-95 transition-all duration-300"
+        class="fixed bottom-[74px] lg:bottom-5 right-4 lg:right-5 z-[60] group flex items-center gap-2.5 rounded-full bg-obsidian/95 backdrop-blur-md text-white pl-1.5 pr-1.5 lg:pr-4 py-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.28)] border border-tertiary-container/45 hover:border-tertiary-fixed hover:scale-105 active:scale-95 transition-all duration-300"
       >
-        <span class="relative flex items-center justify-center w-11 h-11 rounded-full bg-[#25D366] text-white shadow-md shrink-0">
+        <span class="relative flex items-center justify-center w-10 h-10 rounded-full bg-[#25D366] text-white shadow-md shrink-0">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#25D366] opacity-35"></span>
           <svg viewBox="0 0 32 32" class="relative w-6 h-6 fill-current" aria-hidden="true">
             <path d="M16.002 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.1 28.9l6.67-1.75a12.75 12.75 0 0 0 6.23 1.62h.01c7.06 0 12.8-5.74 12.8-12.8 0-3.42-1.33-6.64-3.75-9.05A12.72 12.72 0 0 0 16.002 3.2zm0 23.4h-.01a10.6 10.6 0 0 1-5.41-1.48l-.39-.23-3.96 1.04 1.06-3.86-.25-.4a10.58 10.58 0 0 1-1.63-5.67c0-5.85 4.76-10.61 10.61-10.61 2.83 0 5.5 1.1 7.5 3.1a10.54 10.54 0 0 1 3.1 7.51c0 5.85-4.76 10.6-10.62 10.6zm5.82-7.95c-.32-.16-1.88-.93-2.18-1.03-.29-.11-.5-.16-.72.16-.21.32-.82 1.03-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.14 3.09 1.3 3.3.16.21 2.25 3.44 5.45 4.82.76.33 1.36.53 1.82.67.76.24 1.46.21 2.01.13.61-.09 1.88-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/>
@@ -877,6 +958,9 @@
     getWhatsAppUrl,
     showToast,
     buildProductCard,
+    refreshReveals,
+    openImageLightbox,
+    closeImageLightbox,
     openMobileMenu: () => document.getElementById("kl-mobile-menu")?.classList.remove("hidden"),
     closeMobileMenu: () => document.getElementById("kl-mobile-menu")?.classList.add("hidden"),
     openCartDrawer: () => {

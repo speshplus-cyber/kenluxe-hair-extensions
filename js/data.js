@@ -714,7 +714,7 @@ window.KENLUXE_PRODUCTS = [
     badgeColor: "bg-on-surface text-tertiary-fixed",
     tag: "Save $75",
     metaNote: "Free Express Ship",
-    featured: false,
+    featured: true,
     image: "assets/images/straight-8shades.jpg",
     gallery: [
       "assets/images/straight-8shades.jpg",

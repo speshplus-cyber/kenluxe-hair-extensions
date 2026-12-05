@@ -43,13 +43,43 @@
 
 /* Luxury shimmer on primary gold badges/buttons */
 .btn-gold {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(135deg, #c9a74d 0%, #e7c365 50%, #b89235 100%);
   color: #241a00;
   transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
 }
+.btn-gold::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+.btn-gold:hover::after {
+  left: 160%;
+}
 .btn-gold:hover {
   filter: brightness(1.06);
   box-shadow: 0 10px 28px -4px rgba(201, 167, 77, 0.48);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f2ecf4;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #4f378a, #c9a74d);
+  border-radius: 9999px;
 }
 
 /* Soft luxury gradient surface */
@@ -116,4 +146,81 @@ details > summary::-webkit-details-marker {
 }
 .animate-fade-up {
   animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* --- Scroll-Reveal Motion Engine --- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+[data-reveal="left"] {
+  transform: translateX(-32px);
+}
+[data-reveal="right"] {
+  transform: translateX(32px);
+}
+[data-reveal="zoom"] {
+  transform: scale(0.95);
+}
+[data-reveal].is-revealed {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) scale(1) !important;
+}
+
+/* Slow Ken Burns zoom on active slideshow slides */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+.slide-active img {
+  animation: kenBurnsSlow 7s ease-out forwards;
+}
+
+/* Luxury horizontal marquee ribbon */
+@keyframes luxeMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: luxeMarquee 30s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Top scroll progress hairline */
+#kl-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  z-index: 60;
+  background: linear-gradient(90deg, #c9a74d, #ffdf93, #6750a4);
+  transition: width 0.08s linear;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .slide-active img,
+  .marquee-track {
+    animation: none !important;
+  }
 }
