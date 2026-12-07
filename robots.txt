@@ -1,7 +1,8 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html
 Disallow: /admin
+Disallow: /admin.html
+Disallow: /bag
 Disallow: /bag.html
 
-Sitemap: https://kenluxehair.com/sitemap.xml
+Sitemap: https://www.kenluxehair.com/sitemap.xml

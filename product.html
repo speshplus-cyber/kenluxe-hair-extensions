@@ -7,7 +7,7 @@
   <meta name="description" content="Configure your KenLuxe luxury 100% raw virgin hair texture, length, and matching Swiss HD lace closure with 24/7 WhatsApp stylist concierge." />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#140e0d" />
-  <link rel="canonical" href="https://kenluxehair.com/product.html" />
+  <link rel="canonical" href="https://www.kenluxehair.com/product" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="assets/images/kenluxe-logo.jpg" />
   <link rel="manifest" href="site.webmanifest" />
@@ -15,11 +15,11 @@
   <meta property="og:site_name" content="KenLuxe Hair Extensions" />
   <meta property="og:title" content="KenLuxe Luxury Raw Virgin Hair Extensions" />
   <meta property="og:description" content="100% cuticle-aligned virgin hair extensions and invisible Swiss HD lace crafted for 2+ years of flawless wear." />
-  <meta property="og:image" content="https://kenluxehair.com/assets/images/prod-bodywave-hero.jpg" />
+  <meta property="og:image" content="https://www.kenluxehair.com/assets/images/prod-bodywave-hero.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="css/fonts.css" />
-  <link rel="stylesheet" href="css/tailwind-compiled.css" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/fonts.min.css" />
+  <link rel="stylesheet" href="css/tailwind-compiled.min.css" />
+  <link rel="stylesheet" href="css/styles.min.css" />
 </head>
 <body class="bg-surface font-body text-on-surface antialiased flex flex-col min-h-screen">
   <div id="site-header"></div>
@@ -29,9 +29,9 @@
       <!-- Breadcrumb & Utility Strip -->
       <div class="py-4 flex items-center justify-between text-xs text-on-surface-variant font-medium">
         <nav class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
-          <a href="index.html" class="hover:text-primary transition-colors">Home</a>
+          <a href="/" class="hover:text-primary transition-colors">Home</a>
           <span class="text-outline-variant">/</span>
-          <a href="shop.html" class="hover:text-primary transition-colors">Collections</a>
+          <a href="/shop" class="hover:text-primary transition-colors">Collections</a>
           <span class="text-outline-variant">/</span>
           <span id="pdp-breadcrumb-name" class="text-on-surface font-semibold truncate max-w-[200px] sm:max-w-none">Signature Luxe Body Wave</span>
         </nav>
@@ -120,7 +120,7 @@
               <label class="text-xs font-bold uppercase tracking-wider text-on-surface">
                 Texture: <span id="selected-texture-name" class="font-semibold text-primary">Body Wave</span>
               </label>
-              <a href="about.html#length-guide" class="text-[11px] text-primary hover:underline flex items-center gap-1 font-semibold">
+              <a href="/about#length-guide" class="text-[11px] text-primary hover:underline flex items-center gap-1 font-semibold">
                 <span class="material-symbols-outlined text-[14px]">tune</span> Texture Guide
               </a>
             </div>
@@ -191,7 +191,7 @@
               <span id="cta-label">ADD TO BAG — $180.00</span>
             </button>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <a id="pdp-book-btn" href="book.html" class="py-3.5 px-4 rounded-xl btn-gold font-extrabold tracking-wider text-xs uppercase flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98]">
+              <a id="pdp-book-btn" href="/book" class="py-3.5 px-4 rounded-xl btn-gold font-extrabold tracking-wider text-xs uppercase flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98]">
                 <span class="material-symbols-outlined text-[17px]">calendar_month</span>
                 <span>Book Install / Fitting</span>
               </a>
@@ -214,7 +214,7 @@
               <span class="text-[11px] font-bold text-on-surface leading-tight">100% Virgin</span>
               <span class="text-[10px] text-on-surface-variant">Raw unprocessed</span>
             </div>
-            <a href="contact.html" class="p-3 rounded-xl bg-surface-container hover:bg-surface-container-high flex flex-col items-center gap-1 transition-colors">
+            <a href="/contact" class="p-3 rounded-xl bg-surface-container hover:bg-surface-container-high flex flex-col items-center gap-1 transition-colors">
               <span class="material-symbols-outlined text-tertiary text-[22px]">chat</span>
               <span class="text-[11px] font-bold text-on-surface leading-tight">Stylist Help</span>
               <span class="text-[10px] text-on-surface-variant">WhatsApp 24/7</span>
@@ -232,8 +232,8 @@
                 <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-open:rotate-180 transition-transform">expand_more</span>
               </summary>
               <div class="mt-3 text-xs text-on-surface-variant leading-relaxed space-y-2">
-                <p id="pdp-desc"></p>
-                <p><strong class="text-on-surface font-semibold">Longevity:</strong> <span id="pdp-longevity"></span></p>
+                <p id="pdp-desc">Crafted from 100% single-donor raw virgin human hair with intact cuticles for luminous shine, fluid movement, zero synthetic fillers, and 2–3+ years of reusable longevity.</p>
+                <p><strong class="text-on-surface font-semibold">Longevity:</strong> <span id="pdp-longevity">Safely heat styles up to 450°F, holds curls for days, lifts cleanly to #613 blonde, and maintains thick full ends after washing.</span></p>
               </div>
             </details>
 
@@ -322,9 +322,25 @@
             <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-tertiary">Complete Your Crown</span>
             <h2 class="text-2xl sm:text-3xl font-headline font-semibold text-on-surface mt-0.5">Pairs Beautifully With</h2>
           </div>
-          <a href="shop.html" class="text-xs font-bold text-primary hover:underline">View All →</a>
+          <a href="/shop" class="text-xs font-bold text-primary hover:underline">View All →</a>
         </div>
         <div id="pdp-related-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5"></div>
+      </section>
+
+      <!-- Studio Assurance & Internal Guide -->
+      <section class="mt-12 pt-8 border-t border-outline-variant/25 grid grid-cols-1 md:grid-cols-3 gap-5 text-xs text-on-surface-variant leading-relaxed">
+        <div class="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 space-y-1.5">
+          <h3 class="text-sm font-bold text-on-surface">Cuticle-Aligned Raw Quality</h3>
+          <p>Every bundle, closure, crochet pack, and wig is inspected in Owings Mills, MD for uniform weight, softness, and true-to-length accuracy before shipping in a complimentary KenLuxe satin dust bag. Explore more <a href="/shop?category=bundles" class="text-primary font-semibold hover:underline">raw bundles</a> or <a href="/shop?category=wigs" class="text-primary font-semibold hover:underline">glueless wigs</a>.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 space-y-1.5">
+          <h3 class="text-sm font-bold text-on-surface">Invisible Lace Melt &amp; Custom Shades</h3>
+          <p>Need custom coloring from our 26 straight shades or ear-to-ear Swiss HD lace prep? Pair your order with a <a href="/shop?category=hd-lace" class="text-primary font-semibold hover:underline">5x5 / 6x6 closure</a>, <a href="/shop?category=frontals" class="text-primary font-semibold hover:underline">13x4 frontal</a>, or browse <a href="/shop?category=crochet" class="text-primary font-semibold hover:underline">pre-separated crochet human hair</a>.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 space-y-1.5">
+          <h3 class="text-sm font-bold text-on-surface">Owings Mills Studio Fitting &amp; Support</h3>
+          <p>Visit 4604 Runnymeade Rd, Owings Mills, MD 21117 for same-day pickup or reserve a private styling appointment on our <a href="/book" class="text-primary font-semibold hover:underline">booking page</a>. View our <a href="/about#length-guide" class="text-primary font-semibold hover:underline">length guide</a>, reach our <a href="/contact" class="text-primary font-semibold hover:underline">WhatsApp concierge</a>, or browse the <a href="/sitemap" class="text-primary font-semibold hover:underline">catalog index</a>.</p>
+        </div>
       </section>
     </div>
   </main>
@@ -359,8 +375,8 @@
 
   <div id="site-footer"></div>
 
-  <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/data.min.js"></script>
+  <script src="js/app.min.js"></script>
   <script>
     let currentProduct = null;
     let selectedLengthObj = null;
@@ -377,7 +393,7 @@
 
       document.title = `${currentProduct.name} | KenLuxe Hair Extensions`;
       // Dynamic canonical, OG & Product + BreadcrumbList JSON-LD Structured Data
-      const canonUrl = `https://kenluxehair.com/product.html?id=${encodeURIComponent(currentProduct.id)}`;
+      const canonUrl = `https://www.kenluxehair.com/product?id=${encodeURIComponent(currentProduct.id)}`;
       const canonEl = document.querySelector('link[rel="canonical"]');
       if (canonEl) canonEl.href = canonUrl;
       const metaDesc = document.querySelector('meta[name="description"]');
@@ -385,7 +401,7 @@
       const ogTitle = document.querySelector('meta[property="og:title"]');
       if (ogTitle) ogTitle.setAttribute("content", `${currentProduct.name} — KenLuxe Hair Extensions`);
       const ogImg = document.querySelector('meta[property="og:image"]');
-      if (ogImg) ogImg.setAttribute("content", `https://kenluxehair.com/${currentProduct.image}`);
+      if (ogImg) ogImg.setAttribute("content", `https://www.kenluxehair.com/${currentProduct.image}`);
 
       const prices = (currentProduct.lengths || [{ price: currentProduct.price }]).map((l) => Number(l.price));
       const lowPrice = Math.min(...prices);
@@ -398,8 +414,8 @@
           {
             "@type": "BreadcrumbList",
             "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kenluxehair.com/" },
-              { "@type": "ListItem", "position": 2, "name": "Shop Collection", "item": "https://kenluxehair.com/shop.html" },
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.kenluxehair.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Shop Collection", "item": "https://www.kenluxehair.com/shop" },
               { "@type": "ListItem", "position": 3, "name": currentProduct.shortName || currentProduct.name, "item": canonUrl }
             ]
           },
@@ -407,7 +423,7 @@
             "@type": "Product",
             "sku": currentProduct.id,
             "name": currentProduct.name,
-            "image": [`https://kenluxehair.com/${currentProduct.image}`],
+            "image": [`https://www.kenluxehair.com/${currentProduct.image}`],
             "description": currentProduct.description,
             "brand": { "@type": "Brand", "name": "KenLuxe Hair Extensions" },
             "offers": {
@@ -626,7 +642,7 @@
         `Hello KenLuxe Concierge! I'm interested in ${currentProduct.name} (${selectedTexture}, ${selectedLengthObj.size}, Qty: ${qty}). Could you help me confirm the best match?`
       );
       const bookEl = document.getElementById("pdp-book-btn");
-      if (bookEl) bookEl.href = `book.html?hair=${encodeURIComponent(currentProduct.shortName || currentProduct.name)}`;
+      if (bookEl) bookEl.href = `/book?hair=${encodeURIComponent(currentProduct.shortName || currentProduct.name)}`;
     }
 
     function handleAddToBag() {
@@ -651,7 +667,7 @@
     function handleExpressBuy() {
       handleAddToBag();
       setTimeout(() => {
-        window.location.href = "bag.html";
+        window.location.href = "/bag";
       }, 250);
     }
 

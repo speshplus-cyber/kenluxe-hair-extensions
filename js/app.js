@@ -259,7 +259,7 @@
               <button type="button" onclick="KenLuxe.openMobileMenu()" aria-label="Open Navigation Menu" class="lg:hidden w-10 h-10 -ml-1 flex items-center justify-center rounded-lg text-on-surface hover:bg-surface-container transition-colors">
                 <span class="material-symbols-outlined text-[24px]">menu</span>
               </button>
-              <a href="index.html" class="flex flex-col leading-none group">
+              <a href="/" class="flex flex-col leading-none group">
                 <span class="text-base lg:text-lg font-headline font-bold tracking-[0.22em] text-on-surface group-hover:text-primary transition-colors uppercase">KenLuxe</span>
                 <span class="text-[9px] tracking-[0.22em] text-tertiary font-semibold uppercase mt-0.5">Hair Extensions</span>
               </a>
@@ -267,18 +267,18 @@
 
             <!-- Center: Desktop Navigation -->
             <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6">
-              ${navLink("index.html", "Home", "home")}
-              ${navLink("shop.html", "Shop All", "shop")}
-              ${navLink("shop.html?category=crochet", "Crochet Hair", "crochet")}
-              ${navLink("shop.html?category=wigs", "Wigs", "wigs")}
-              ${navLink("about.html", "Boutique", "about")}
-              ${navLink("book.html", "Book Now", "book")}
-              ${navLink("contact.html", "Concierge", "contact")}
+              ${navLink("/", "Home", "home")}
+              ${navLink("/shop", "Shop All", "shop")}
+              ${navLink("/shop?category=crochet", "Crochet Hair", "crochet")}
+              ${navLink("/shop?category=wigs", "Wigs", "wigs")}
+              ${navLink("/about", "Boutique", "about")}
+              ${navLink("/book", "Book Now", "book")}
+              ${navLink("/contact", "Concierge", "contact")}
             </nav>
 
             <!-- Right: Utility Icons -->
             <div class="flex items-center gap-1 sm:gap-2">
-              <a href="book.html" class="hidden md:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full btn-gold text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
+              <a href="/book" class="hidden md:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full btn-gold text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
                 <span class="material-symbols-outlined text-[15px]">calendar_month</span>
                 <span>Book</span>
               </a>
@@ -309,24 +309,19 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
               <!-- Brand Column -->
               <div class="lg:col-span-4 flex flex-col gap-4">
-                <a href="index.html" class="inline-block w-fit">
+                <a href="/" class="inline-block w-fit">
                   <img src="assets/images/kenluxe-logo.jpg" alt="KenLuxe Hair Extensions Logo" class="h-20 w-auto object-contain logo-blend-dark" />
                 </a>
                 <p class="text-xs text-white/70 leading-relaxed max-w-sm">
                   Pure 100% cuticle-aligned virgin hair bundles, invisible Swiss HD lace frontals, and bespoke ready-to-wear boutique wig units crafted to make every woman look luxe and feel confident.
                 </p>
                 <div class="flex items-center gap-3 pt-1">
-                  <a href="${window.KENLUXE_BRAND.instagramUrl || 'https://www.instagram.com/kenluxe_hair/'}" target="_blank" rel="noopener noreferrer" aria-label="Instagram @kenluxe_hair" title="Follow @kenluxe_hair on Instagram" class="w-9 h-9 rounded-full bg-white/10 hover:bg-tertiary-container hover:text-obsidian flex items-center justify-center transition-colors">
-                    <span class="material-symbols-outlined text-[18px]">photo_camera</span>
+                  <a href="${window.KENLUXE_BRAND.instagramUrl || 'https://www.instagram.com/kenluxe_hair/'}" target="_blank" rel="noopener noreferrer" aria-label="Instagram @kenluxe_hair" title="Follow @kenluxe_hair on Instagram" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/10 hover:bg-tertiary-container hover:text-obsidian text-xs font-semibold transition-colors">
+                    <span class="material-symbols-outlined text-[16px]">photo_camera</span>
+                    <span>@kenluxe_hair</span>
                   </a>
                   <a href="${getWhatsAppUrl('Hello KenLuxe Hair Extensions!')}" target="_blank" rel="noopener" aria-label="WhatsApp Concierge" class="w-9 h-9 rounded-full bg-white/10 hover:bg-tertiary-container hover:text-obsidian flex items-center justify-center transition-colors">
                     <span class="material-symbols-outlined text-[18px]">chat</span>
-                  </a>
-                  <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok" class="w-9 h-9 rounded-full bg-white/10 hover:bg-tertiary-container hover:text-obsidian flex items-center justify-center transition-colors">
-                    <span class="material-symbols-outlined text-[18px]">music_note</span>
-                  </a>
-                  <a href="https://pinterest.com" target="_blank" rel="noopener" aria-label="Pinterest" class="w-9 h-9 rounded-full bg-white/10 hover:bg-tertiary-container hover:text-obsidian flex items-center justify-center transition-colors">
-                    <span class="material-symbols-outlined text-[18px]">push_pin</span>
                   </a>
                 </div>
               </div>
@@ -334,22 +329,25 @@
               <!-- Quick Links -->
               <div class="lg:col-span-2 flex flex-col gap-2.5 text-xs">
                 <h4 class="font-bold uppercase tracking-[0.18em] text-tertiary-fixed text-[11px] mb-1">Shop</h4>
-                <a href="shop.html" class="text-white/75 hover:text-tertiary-fixed transition-colors">Shop All Hair</a>
-                <a href="shop.html?category=crochet" class="text-white/75 hover:text-tertiary-fixed transition-colors">Crochet Human Hair</a>
-                <a href="shop.html?category=bundles" class="text-white/75 hover:text-tertiary-fixed transition-colors">Raw Virgin Bundles</a>
-                <a href="shop.html?category=hd-lace" class="text-white/75 hover:text-tertiary-fixed transition-colors">HD Lace Closures</a>
-                <a href="shop.html?category=wigs" class="text-white/75 hover:text-tertiary-fixed transition-colors">Boutique Glueless Wigs</a>
-                <a href="book.html" class="text-tertiary-fixed hover:underline font-semibold transition-colors">Book Appointment →</a>
+                <a href="/shop" class="text-white/75 hover:text-tertiary-fixed transition-colors">Shop All Hair</a>
+                <a href="/shop?category=crochet" class="text-white/75 hover:text-tertiary-fixed transition-colors">Crochet Human Hair</a>
+                <a href="/shop?category=bundles" class="text-white/75 hover:text-tertiary-fixed transition-colors">Raw Virgin Bundles</a>
+                <a href="/shop?category=hd-lace" class="text-white/75 hover:text-tertiary-fixed transition-colors">HD Lace Closures</a>
+                <a href="/shop?category=frontals" class="text-white/75 hover:text-tertiary-fixed transition-colors">HD Lace Frontals</a>
+                <a href="/shop?category=wigs" class="text-white/75 hover:text-tertiary-fixed transition-colors">Boutique Glueless Wigs</a>
+                <a href="/shop?category=tape-ins" class="text-white/75 hover:text-tertiary-fixed transition-colors">Skin-Weft Tape-Ins</a>
+                <a href="/book" class="text-tertiary-fixed hover:underline font-semibold transition-colors">Book Appointment →</a>
               </div>
 
               <!-- Atelier & Care -->
               <div class="lg:col-span-3 flex flex-col gap-2.5 text-xs">
                 <h4 class="font-bold uppercase tracking-[0.18em] text-tertiary-fixed text-[11px] mb-1">Atelier &amp; Care</h4>
-                <a href="about.html" class="text-white/75 hover:text-tertiary-fixed transition-colors">Inside Our Boutique</a>
-                <a href="about.html#length-guide" class="text-white/75 hover:text-tertiary-fixed transition-colors">Bundle Length &amp; Care Guide</a>
-                <a href="contact.html" class="text-white/75 hover:text-tertiary-fixed transition-colors">WhatsApp Stylist Concierge</a>
-                <a href="bag.html" class="text-white/75 hover:text-tertiary-fixed transition-colors">Shopping Bag &amp; Checkout</a>
-                <a href="contact.html#faq" class="text-white/75 hover:text-tertiary-fixed transition-colors">Shipping, Returns &amp; FAQs</a>
+                <a href="/about" class="text-white/75 hover:text-tertiary-fixed transition-colors">Inside Our Boutique</a>
+                <a href="/about#length-guide" class="text-white/75 hover:text-tertiary-fixed transition-colors">Bundle Length &amp; Care Guide</a>
+                <a href="/contact" class="text-white/75 hover:text-tertiary-fixed transition-colors">WhatsApp Stylist Concierge</a>
+                <a href="/bag" class="text-white/75 hover:text-tertiary-fixed transition-colors">Shopping Bag &amp; Checkout</a>
+                <a href="/contact#faq" class="text-white/75 hover:text-tertiary-fixed transition-colors">Shipping, Returns &amp; FAQs</a>
+                <a href="/sitemap" class="text-white/75 hover:text-tertiary-fixed transition-colors">Storefront Sitemap</a>
               </div>
 
               <!-- Direct Concierge -->
@@ -377,15 +375,15 @@
             <div class="pt-6 pb-8 lg:pb-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-white/50">
               <p>© 2026 ${window.KENLUXE_BRAND.name}. All Rights Reserved.</p>
               <div class="flex items-center gap-4">
-                <a href="contact.html#faq" class="hover:text-tertiary-fixed transition-colors">Privacy Policy</a>
+                <a href="/contact#faq" class="hover:text-tertiary-fixed transition-colors">Privacy Policy</a>
                 <span>•</span>
-                <a href="contact.html#faq" class="hover:text-tertiary-fixed transition-colors">Terms of Service</a>
+                <a href="/contact#faq" class="hover:text-tertiary-fixed transition-colors">Terms of Service</a>
                 <span>•</span>
-                <a href="about.html" class="hover:text-tertiary-fixed transition-colors">100% Virgin Guarantee</a>
+                <a href="/about" class="hover:text-tertiary-fixed transition-colors">100% Virgin Guarantee</a>
                 <span>•</span>
-                <a href="sitemap.html" class="hover:text-tertiary-fixed transition-colors">Sitemap</a>
+                <a href="/sitemap" class="hover:text-tertiary-fixed transition-colors">Sitemap</a>
                 <span>•</span>
-                <a href="admin.html" class="inline-flex items-center gap-1 text-tertiary-fixed/80 hover:text-tertiary-fixed font-semibold transition-colors">
+                <a href="/admin" class="inline-flex items-center gap-1 text-tertiary-fixed/80 hover:text-tertiary-fixed font-semibold transition-colors">
                   <span class="material-symbols-outlined text-[13px]">admin_panel_settings</span>
                   <span>Admin Portal</span>
                 </a>
@@ -412,11 +410,11 @@
       mobileNavSlot.innerHTML = `
         <nav aria-label="Mobile Navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-40 pb-safe bg-surface/95 backdrop-blur-xl border-t border-outline-variant/30 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
           <div class="flex items-center justify-around h-16 px-1">
-            ${mLink("index.html", "home", "Home", "home")}
-            ${mLink("shop.html", "storefront", "Shop", "shop")}
-            ${mLink("book.html", "calendar_month", "Book", "book")}
-            ${mLink("contact.html", "support_agent", "Concierge", "contact")}
-            ${mLink("bag.html", "shopping_bag", "Bag", "bag", true)}
+            ${mLink("/", "home", "Home", "home")}
+            ${mLink("/shop", "storefront", "Shop", "shop")}
+            ${mLink("/book", "calendar_month", "Book", "book")}
+            ${mLink("/contact", "support_agent", "Concierge", "contact")}
+            ${mLink("/bag", "shopping_bag", "Bag", "bag", true)}
           </div>
         </nav>
       `;
@@ -564,35 +562,35 @@
             </button>
           </div>
           <nav class="p-5 flex flex-col gap-1">
-            <a href="index.html" class="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-surface-container font-semibold text-sm text-on-surface">
+            <a href="/" class="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-surface-container font-semibold text-sm text-on-surface">
               <span>Home</span><span class="material-symbols-outlined text-[18px] text-outline">chevron_right</span>
             </a>
-            <a href="book.html" class="flex items-center justify-between py-3 px-3 rounded-xl bg-tertiary-fixed/40 hover:bg-tertiary-fixed/70 font-bold text-sm text-on-tertiary-fixed">
+            <a href="/book" class="flex items-center justify-between py-3 px-3 rounded-xl bg-tertiary-fixed/40 hover:bg-tertiary-fixed/70 font-bold text-sm text-on-tertiary-fixed">
               <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">calendar_month</span> Book Appointment</span>
               <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
             </a>
-            <a href="shop.html" class="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-surface-container font-semibold text-sm text-on-surface">
+            <a href="/shop" class="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-surface-container font-semibold text-sm text-on-surface">
               <span>Shop All Extensions</span><span class="material-symbols-outlined text-[18px] text-outline">chevron_right</span>
             </a>
-            <a href="shop.html?category=crochet" class="flex items-center justify-between py-2.5 pl-6 pr-3 rounded-xl hover:bg-surface-container text-xs font-semibold text-tertiary">
+            <a href="/shop?category=crochet" class="flex items-center justify-between py-2.5 pl-6 pr-3 rounded-xl hover:bg-surface-container text-xs font-semibold text-tertiary">
               <span>New: Crochet Human Hair</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span>
             </a>
-            <a href="shop.html?category=bundles" class="flex items-center justify-between py-2.5 pl-6 pr-3 rounded-xl hover:bg-surface-container text-xs font-medium text-on-surface-variant">
+            <a href="/shop?category=bundles" class="flex items-center justify-between py-2.5 pl-6 pr-3 rounded-xl hover:bg-surface-container text-xs font-medium text-on-surface-variant">
               <span>Raw Virgin Bundles</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span>
             </a>
-            <a href="shop.html?category=wigs" class="flex items-center justify-between py-2.5 pl-6 pr-3 rounded-xl hover:bg-surface-container text-xs font-medium text-on-surface-variant">
+            <a href="/shop?category=wigs" class="flex items-center justify-between py-2.5 pl-6 pr-3 rounded-xl hover:bg-surface-container text-xs font-medium text-on-surface-variant">
               <span>Boutique Ready-to-Wear Wigs</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span>
             </a>
-            <a href="shop.html?category=hd-lace" class="flex items-center justify-between py-2.5 pl-6 pr-3 rounded-xl hover:bg-surface-container text-xs font-medium text-on-surface-variant">
+            <a href="/shop?category=hd-lace" class="flex items-center justify-between py-2.5 pl-6 pr-3 rounded-xl hover:bg-surface-container text-xs font-medium text-on-surface-variant">
               <span>HD Lace Closures &amp; Frontals</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span>
             </a>
-            <a href="about.html" class="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-surface-container font-semibold text-sm text-on-surface">
+            <a href="/about" class="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-surface-container font-semibold text-sm text-on-surface">
               <span>Inside Our Boutique</span><span class="material-symbols-outlined text-[18px] text-outline">chevron_right</span>
             </a>
-            <a href="contact.html" class="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-surface-container font-semibold text-sm text-on-surface">
+            <a href="/contact" class="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-surface-container font-semibold text-sm text-on-surface">
               <span>VIP WhatsApp Concierge</span><span class="material-symbols-outlined text-[18px] text-outline">chevron_right</span>
             </a>
-            <a href="bag.html" class="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-surface-container font-semibold text-sm text-on-surface">
+            <a href="/bag" class="flex items-center justify-between py-3 px-3 rounded-xl hover:bg-surface-container font-semibold text-sm text-on-surface">
               <span>Shopping Bag &amp; Checkout</span><span class="material-symbols-outlined text-[18px] text-outline">chevron_right</span>
             </a>
           </nav>
@@ -737,11 +735,11 @@
           </div>
           <h4 class="text-sm font-bold text-on-surface">Your luxury bag is empty</h4>
           <p class="text-xs text-on-surface-variant max-w-xs">Explore 100% raw virgin bundles, Swiss HD lace frontals, and boutique ready-to-wear wigs.</p>
-          <a href="shop.html" class="mt-2 px-6 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-bold uppercase tracking-wider">Explore Collection</a>
+          <a href="/shop" class="mt-2 px-6 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-bold uppercase tracking-wider">Explore Collection</a>
         </div>
       `;
       footEl.innerHTML = `
-        <a href="shop.html" class="w-full py-3.5 rounded-xl bg-on-surface text-surface text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2">
+        <a href="/shop" class="w-full py-3.5 rounded-xl bg-on-surface text-surface text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2">
           <span>Continue Shopping</span>
           <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
         </a>
@@ -753,13 +751,13 @@
       .map(
         (item) => `
         <div class="flex gap-3 p-3 rounded-xl bg-surface-container-lowest shadow-sm border border-outline-variant/25">
-          <a href="product.html?id=${encodeURIComponent(item.productId)}" class="w-20 h-24 rounded-lg overflow-hidden bg-surface-container shrink-0">
+          <a href="/product?id=${encodeURIComponent(item.productId)}" class="w-20 h-24 rounded-lg overflow-hidden bg-surface-container shrink-0">
             <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" />
           </a>
           <div class="flex-1 min-w-0 flex flex-col justify-between">
             <div>
               <div class="flex items-start justify-between gap-2">
-                <a href="product.html?id=${encodeURIComponent(item.productId)}" class="text-xs font-bold text-on-surface hover:text-primary line-clamp-2 leading-snug">${item.name}</a>
+                <a href="/product?id=${encodeURIComponent(item.productId)}" class="text-xs font-bold text-on-surface hover:text-primary line-clamp-2 leading-snug">${item.name}</a>
                 <button type="button" onclick="KenLuxe.removeCartItem('${item.cartKey.replace(/'/g, "\\'")}')" class="text-outline hover:text-error p-0.5">
                   <span class="material-symbols-outlined text-[17px]">delete_outline</span>
                 </button>
@@ -787,7 +785,7 @@
       </div>
       <p class="text-[10px] text-on-surface-variant">Includes signature KenLuxe satin dust bag. Promo codes &amp; shipping calculated at checkout.</p>
       <div class="grid grid-cols-1 gap-2">
-        <a href="bag.html" class="w-full py-3.5 rounded-xl bg-primary hover:bg-on-primary-fixed-variant text-on-primary text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 shadow-md transition-colors">
+        <a href="/bag" class="w-full py-3.5 rounded-xl bg-primary hover:bg-on-primary-fixed-variant text-on-primary text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 shadow-md transition-colors">
           <span class="material-symbols-outlined text-[17px]">lock</span>
           <span>Checkout — ${formatMoney(subtotal)}</span>
         </a>
@@ -821,7 +819,7 @@
     box.innerHTML = list
       .map(
         (p) => `
-        <a href="product.html?id=${encodeURIComponent(p.id)}" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-surface-container transition-colors">
+        <a href="/product?id=${encodeURIComponent(p.id)}" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-surface-container transition-colors">
           <img src="${p.image}" alt="${p.name}" class="w-14 h-16 rounded-lg object-cover bg-surface-container shrink-0" />
           <div class="min-w-0">
             <p class="text-xs font-bold text-on-surface line-clamp-2">${p.name}</p>
@@ -867,11 +865,11 @@
           const p = getProductById(id);
           return `
             <div class="flex items-center gap-3 p-2.5 rounded-xl bg-surface-container-low">
-              <a href="product.html?id=${encodeURIComponent(p.id)}" class="w-14 h-16 rounded-lg overflow-hidden shrink-0">
+              <a href="/product?id=${encodeURIComponent(p.id)}" class="w-14 h-16 rounded-lg overflow-hidden shrink-0">
                 <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" />
               </a>
               <div class="flex-1 min-w-0">
-                <a href="product.html?id=${encodeURIComponent(p.id)}" class="text-xs font-bold text-on-surface line-clamp-1 hover:text-primary">${p.name}</a>
+                <a href="/product?id=${encodeURIComponent(p.id)}" class="text-xs font-bold text-on-surface line-clamp-1 hover:text-primary">${p.name}</a>
                 <p class="text-xs font-bold text-primary mt-0.5">${formatMoney(p.price)}</p>
               </div>
               <button type="button" onclick="KenLuxe.addToCart('${p.id}', {openDrawer:true}); KenLuxe.closeAccountModal();" class="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-[11px] font-bold">Add</button>
@@ -938,7 +936,7 @@
     return `
       <article class="luxe-card group flex flex-col bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm border border-outline-variant/20 relative">
         <div class="relative w-full aspect-[4/5] bg-surface-container overflow-hidden">
-          <a href="product.html?id=${encodeURIComponent(p.id)}" class="block w-full h-full">
+          <a href="/product?id=${encodeURIComponent(p.id)}" class="block w-full h-full">
             <img src="${p.image}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
           </a>
           ${
@@ -963,7 +961,7 @@
               </div>
               <span class="text-[9px] font-semibold uppercase tracking-wide text-tertiary">${p.metaNote || p.tag}</span>
             </div>
-            <a href="product.html?id=${encodeURIComponent(p.id)}" class="block mt-1">
+            <a href="/product?id=${encodeURIComponent(p.id)}" class="block mt-1">
               <h3 class="text-xs sm:text-[13px] font-bold text-on-surface group-hover:text-primary transition-colors leading-snug line-clamp-2">${p.shortName || p.name}</h3>
             </a>
             <div class="flex items-baseline gap-2 mt-1.5">
@@ -974,7 +972,7 @@
           ${
             showQuickView
               ? `<div class="grid grid-cols-2 gap-1.5 pt-1">
-                  <a href="product.html?id=${encodeURIComponent(p.id)}" class="py-2 px-2 bg-surface-container text-on-surface hover:bg-surface-container-high text-[10px] sm:text-[11px] font-semibold rounded-lg text-center transition-colors">Details</a>
+                  <a href="/product?id=${encodeURIComponent(p.id)}" class="py-2 px-2 bg-surface-container text-on-surface hover:bg-surface-container-high text-[10px] sm:text-[11px] font-semibold rounded-lg text-center transition-colors">Details</a>
                   <button type="button" onclick="KenLuxe.addToCart('${p.id}', {openDrawer:true})" class="py-2 px-2 bg-primary hover:bg-on-primary-fixed-variant text-on-primary text-[10px] sm:text-[11px] font-semibold rounded-lg flex items-center justify-center gap-1 transition-colors active:scale-95">
                     <span class="material-symbols-outlined text-[14px]">add_shopping_cart</span>
                     <span>Add</span>

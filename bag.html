@@ -9,9 +9,9 @@
   <meta name="theme-color" content="#140e0d" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="assets/images/kenluxe-logo.jpg" />
-  <link rel="stylesheet" href="css/fonts.css" />
-  <link rel="stylesheet" href="css/tailwind-compiled.css" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/fonts.min.css" />
+  <link rel="stylesheet" href="css/tailwind-compiled.min.css" />
+  <link rel="stylesheet" href="css/styles.min.css" />
 </head>
 <body class="bg-surface font-body text-on-surface antialiased flex flex-col min-h-screen">
   <div id="site-header"></div>
@@ -22,7 +22,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
         <div>
           <nav class="flex items-center gap-1.5 text-xs text-on-surface-variant mb-1">
-            <a href="index.html" class="hover:text-primary">Home</a>
+            <a href="/" class="hover:text-primary">Home</a>
             <span>/</span>
             <span class="text-on-surface font-semibold">Shopping Bag &amp; Checkout</span>
           </nav>
@@ -45,8 +45,8 @@
           Discover 100% raw virgin Cambodian straight, bouncy body wave bundles, Swiss HD lace frontals, and ready-to-wear boutique wigs.
         </p>
         <div class="flex flex-wrap justify-center gap-3 pt-2">
-          <a href="shop.html" class="px-7 py-3.5 rounded-xl bg-obsidian text-tertiary-fixed text-xs font-bold uppercase tracking-widest shadow-md">Shop All Hair</a>
-          <a href="shop.html?category=wigs" class="px-7 py-3.5 rounded-xl bg-surface-container text-on-surface text-xs font-bold uppercase tracking-widest">Boutique Wigs</a>
+          <a href="/shop" class="px-7 py-3.5 rounded-xl bg-obsidian text-tertiary-fixed text-xs font-bold uppercase tracking-widest shadow-md">Shop All Hair</a>
+          <a href="/shop?category=wigs" class="px-7 py-3.5 rounded-xl bg-surface-container text-on-surface text-xs font-bold uppercase tracking-widest">Boutique Wigs</a>
         </div>
       </div>
 
@@ -332,7 +332,7 @@
                 <span class="text-[10px] text-on-surface-variant">WhatsApp Stylist</span>
               </div>
             </div>
-            <a href="contact.html" class="flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-secondary-container/60 transition-colors shadow-sm">
+            <a href="/contact" class="flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-secondary-container/60 transition-colors shadow-sm">
               <div class="flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse shrink-0"></span>
                 <span class="text-xs font-semibold">Questions about bundle thickness or lace melt?</span>
@@ -374,7 +374,7 @@
             <span class="material-symbols-outlined text-[16px]">mail</span>
             <span>Open Order Email Copy</span>
           </a>
-          <a href="shop.html" class="w-full py-3 rounded-xl bg-surface-container text-on-surface text-xs font-bold uppercase tracking-wider">Continue Shopping</a>
+          <a href="/shop" class="w-full py-3 rounded-xl bg-surface-container text-on-surface text-xs font-bold uppercase tracking-wider">Continue Shopping</a>
         </div>
       </div>
     </div>
@@ -383,8 +383,8 @@
   <div id="site-footer"></div>
   <div id="mobile-bottom-nav"></div>
 
-  <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/data.min.js"></script>
+  <script src="js/app.min.js"></script>
   <script>
     let shippingMethod = "standard";
     let appliedPromo = null;
@@ -495,14 +495,14 @@
           (item) => `
           <div class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-outline-variant/20 transition-all">
             <div class="flex gap-4">
-              <a href="product.html?id=${encodeURIComponent(item.productId)}" class="relative w-24 h-28 rounded-xl overflow-hidden shrink-0 bg-surface-container">
+              <a href="/product?id=${encodeURIComponent(item.productId)}" class="relative w-24 h-28 rounded-xl overflow-hidden shrink-0 bg-surface-container">
                 <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" />
                 <span class="absolute bottom-1 left-1 px-1.5 py-0.5 text-[9px] font-bold rounded bg-primary/90 text-on-primary">${item.tag || "Virgin"}</span>
               </a>
               <div class="flex flex-col justify-between flex-1 min-w-0">
                 <div>
                   <div class="flex items-start justify-between gap-2">
-                    <a href="product.html?id=${encodeURIComponent(item.productId)}" class="text-sm font-bold text-on-surface hover:text-primary leading-snug">${item.name}</a>
+                    <a href="/product?id=${encodeURIComponent(item.productId)}" class="text-sm font-bold text-on-surface hover:text-primary leading-snug">${item.name}</a>
                     <button type="button" onclick="KenLuxe.removeCartItem('${item.cartKey.replace(/'/g, "\\'")}')" aria-label="Remove item" class="text-outline hover:text-error p-1 transition-colors">
                       <span class="material-symbols-outlined text-[19px]">delete_outline</span>
                     </button>
