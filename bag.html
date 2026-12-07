@@ -1,664 +1,356 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Shopping Bag &amp; Secure Checkout | KenLuxe Hair Extensions</title>
-  <meta name="description" content="Review your hand-selected KenLuxe virgin hair pieces, apply VIP stylist codes, and complete secure express checkout or WhatsApp concierge ordering." />
-  <meta name="robots" content="noindex, follow" />
-  <meta name="theme-color" content="#140e0d" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="apple-touch-icon" href="assets/images/kenluxe-logo.jpg" />
-  <link rel="stylesheet" href="css/fonts.min.css" />
-  <link rel="stylesheet" href="css/tailwind-compiled.min.css" />
-  <link rel="stylesheet" href="css/styles.min.css" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Shopping Bag &amp; Secure Checkout | KenLuxe Hair Extensions</title>
+<meta name="description" content="Review your hand-selected KenLuxe virgin hair pieces, apply VIP stylist codes, and complete secure express checkout or WhatsApp concierge ordering." />
+<meta name="robots" content="noindex, follow" />
+<meta name="theme-color" content="#140e0d" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="apple-touch-icon" href="assets/images/kenluxe-logo.jpg" />
+<link rel="stylesheet" href="css/fonts.min.css" />
+<link rel="stylesheet" href="css/tailwind-compiled.min.css" />
+<link rel="stylesheet" href="css/styles.min.css" />
 </head>
 <body class="bg-surface font-body text-on-surface antialiased flex flex-col min-h-screen">
-  <div id="site-header"></div>
-
-  <main class="flex-1 w-full pt-[94px] lg:pt-[102px] pb-24 lg:pb-12">
-    <div class="max-w-7xl mx-auto px-4 lg:px-8 pt-5">
-      <!-- Header Title & Reservation Timer -->
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-        <div>
-          <nav class="flex items-center gap-1.5 text-xs text-on-surface-variant mb-1">
-            <a href="/" class="hover:text-primary">Home</a>
-            <span>/</span>
-            <span class="text-on-surface font-semibold">Shopping Bag &amp; Checkout</span>
-          </nav>
-          <h1 class="text-2xl sm:text-3xl font-headline font-semibold tracking-tight text-on-surface">Your Shopping Bag</h1>
-          <p id="bag-count-subtitle" class="text-xs text-on-surface-variant font-medium mt-0.5">2 Hand-Selected Luxury Pieces</p>
-        </div>
-        <div class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-secondary-container text-on-secondary-container shadow-sm">
-          <span class="material-symbols-outlined text-[15px] text-primary icon-filled">auto_awesome</span>
-          <span class="text-xs font-bold tracking-wide">Reserved for <span id="reservation-timer">14:52</span></span>
-        </div>
-      </div>
-
-      <!-- Empty Bag State -->
-      <div id="bag-empty-state" class="hidden py-16 px-6 bg-surface-container-lowest rounded-3xl shadow-sm border border-outline-variant/25 text-center flex-col items-center gap-4">
-        <div class="w-20 h-20 rounded-full bg-surface-container flex items-center justify-center text-primary">
-          <span class="material-symbols-outlined text-[38px]">shopping_bag</span>
-        </div>
-        <h2 class="text-2xl font-headline font-semibold text-on-surface">Your Luxury Bag is Empty</h2>
-        <p class="text-xs sm:text-sm text-on-surface-variant max-w-md">
-          Discover 100% raw virgin Cambodian straight, bouncy body wave bundles, Swiss HD lace frontals, and ready-to-wear boutique wigs.
-        </p>
-        <div class="flex flex-wrap justify-center gap-3 pt-2">
-          <a href="/shop" class="px-7 py-3.5 rounded-xl bg-obsidian text-tertiary-fixed text-xs font-bold uppercase tracking-widest shadow-md">Shop All Hair</a>
-          <a href="/shop?category=wigs" class="px-7 py-3.5 rounded-xl bg-surface-container text-on-surface text-xs font-bold uppercase tracking-widest">Boutique Wigs</a>
-        </div>
-      </div>
-
-      <!-- Active Bag & Checkout 2-Column Layout -->
-      <div id="bag-active-layout" class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-        <!-- Left Column: Shipping Progress, Items, Forms -->
-        <div class="lg:col-span-7 space-y-5">
-          <!-- Free Luxury Shipping Progress Tracker -->
-          <div class="bg-surface-container-high rounded-2xl p-4 shadow-sm border border-outline-variant/25">
-            <div class="flex items-center justify-between text-xs mb-2">
-              <div class="flex items-center gap-1.5 font-medium text-on-surface">
-                <span class="material-symbols-outlined text-tertiary text-[19px]">local_shipping</span>
-                <span id="shipping-progress-text">Add <strong class="text-tertiary">$70.00</strong> more for Free Express Luxury Shipping!</span>
-              </div>
-              <span id="shipping-progress-pct" class="text-[11px] font-bold text-tertiary">84%</span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden p-0.5">
-              <div id="shipping-progress-bar" class="h-full rounded-full bg-gradient-to-r from-tertiary via-tertiary-container to-tertiary-fixed-dim transition-all duration-700" style="width: 84%;"></div>
-            </div>
-            <p class="text-[10px] text-on-surface-variant mt-1.5 text-right font-medium">Free Standard Shipping over $250 • Free Express Courier over $440</p>
-          </div>
-
-          <!-- Dynamic Cart Items List -->
-          <div id="bag-items-list" class="space-y-3.5"></div>
-
-          <!-- Express Checkout Shelf -->
-          <div class="bg-surface-container-lowest rounded-2xl p-5 shadow-sm border border-outline-variant/20">
-            <div class="flex items-center gap-3 mb-3">
-              <div class="h-px bg-outline-variant/50 flex-1"></div>
-              <span class="text-[11px] font-bold uppercase tracking-widest text-outline">Express Checkout</span>
-              <div class="h-px bg-outline-variant/50 flex-1"></div>
-            </div>
-            <div class="grid grid-cols-3 gap-2.5">
-              <button type="button" onclick="completeCheckout('Apple Pay Express')" class="h-11 rounded-xl bg-obsidian text-surface flex items-center justify-center shadow-sm hover:opacity-90 active:scale-95 transition-all">
-                <span class="text-xs font-bold tracking-tight">Apple Pay</span>
-              </button>
-              <button type="button" onclick="completeCheckout('Shop Pay Express')" class="h-11 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center shadow-sm hover:opacity-90 active:scale-95 transition-all">
-                <span class="text-xs font-bold italic tracking-tight">shop<span class="font-normal">Pay</span></span>
-              </button>
-              <button type="button" onclick="completeCheckout('PayPal Express')" class="h-11 rounded-xl bg-surface-container-highest text-on-surface flex items-center justify-center shadow-sm hover:bg-secondary-container active:scale-95 transition-all">
-                <span class="text-xs font-bold tracking-tight text-primary">Pay<span class="text-secondary">Pal</span></span>
-              </button>
-            </div>
-            <p class="text-[10px] text-center text-outline mt-2 font-medium">Fast biometrics authentication &amp; instant insured dispatch</p>
-          </div>
-
-          <!-- Checkout Accordion Forms -->
-          <form id="checkout-form" class="space-y-3.5" onsubmit="event.preventDefault(); completeCheckout(selectedPaymentMethod);">
-            <!-- 1. Contact & Recipient -->
-            <details open class="group bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/20 overflow-hidden">
-              <summary class="flex items-center justify-between p-4 cursor-pointer list-none select-none">
-                <div class="flex items-center gap-3">
-                  <div class="w-8 h-8 rounded-full bg-secondary-container text-primary flex items-center justify-center">
-                    <span class="material-symbols-outlined text-[17px]">contact_mail</span>
-                  </div>
-                  <div>
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-on-surface">1. Contact &amp; Recipient</h3>
-                    <p id="summary-contact" class="text-[11px] text-on-surface-variant">Your name &amp; SMS concierge tracking</p>
-                  </div>
-                </div>
-                <span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform text-[20px]">expand_more</span>
-              </summary>
-              <div class="px-4 pb-4 pt-1 space-y-3">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label class="text-[10px] uppercase font-bold text-on-surface-variant">First Name *</label>
-                    <input id="chk-fname" required type="text" placeholder="e.g. Kendall" class="w-full mt-1 bg-surface-container-high text-on-surface text-xs font-medium rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30" />
-                  </div>
-                  <div>
-                    <label class="text-[10px] uppercase font-bold text-on-surface-variant">Last Name *</label>
-                    <input id="chk-lname" required type="text" placeholder="e.g. Sterling" class="w-full mt-1 bg-surface-container-high text-on-surface text-xs font-medium rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30" />
-                  </div>
-                </div>
-                <div>
-                  <label class="text-[10px] uppercase font-bold text-on-surface-variant">Email (Order Updates &amp; Tracking) *</label>
-                  <input id="chk-email" required type="email" placeholder="you@example.com" class="w-full mt-1 bg-surface-container-high text-on-surface text-xs font-medium rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30" />
-                </div>
-                <div>
-                  <div class="flex justify-between items-center">
-                    <label class="text-[10px] uppercase font-bold text-on-surface-variant">Direct Mobile / WhatsApp</label>
-                    <span class="text-[10px] text-primary font-semibold">Concierge Linked</span>
-                  </div>
-                  <input id="chk-phone" type="tel" placeholder="+1 (443) 000-0000" class="w-full mt-1 bg-surface-container-high text-on-surface text-xs font-medium rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30" />
-                  <p class="text-[10px] text-on-surface-variant mt-1">Our Owings Mills VIP Concierge confirms dispatch via email, SMS &amp; WhatsApp.</p>
-                </div>
-              </div>
-            </details>
-
-            <!-- 2. Shipping Destination -->
-            <details open class="group bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/20 overflow-hidden">
-              <summary class="flex items-center justify-between p-4 cursor-pointer list-none select-none">
-                <div class="flex items-center gap-3">
-                  <div class="w-8 h-8 rounded-full bg-secondary-container text-primary flex items-center justify-center">
-                    <span class="material-symbols-outlined text-[17px]">pin_drop</span>
-                  </div>
-                  <div>
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-on-surface">2. Shipping Destination</h3>
-                    <p class="text-[11px] text-on-surface-variant">Worldwide Insured Delivery or Owings Mills Studio Pickup</p>
-                  </div>
-                </div>
-                <span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform text-[20px]">expand_more</span>
-              </summary>
-              <div class="px-4 pb-4 pt-1 space-y-3">
-                <div>
-                  <label class="text-[10px] uppercase font-bold text-on-surface-variant">Street Address / Suite *</label>
-                  <input id="chk-address" required type="text" placeholder="123 Luxury Blvd, Suite 400" class="w-full mt-1 bg-surface-container-high text-on-surface text-xs font-medium rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30" />
-                </div>
-                <div class="grid grid-cols-3 gap-2.5">
-                  <div>
-                    <label class="text-[10px] uppercase font-bold text-on-surface-variant">City *</label>
-                    <input id="chk-city" required type="text" placeholder="Owings Mills" class="w-full mt-1 bg-surface-container-high text-on-surface text-xs font-medium rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30" />
-                  </div>
-                  <div>
-                    <label class="text-[10px] uppercase font-bold text-on-surface-variant">State</label>
-                    <input id="chk-state" type="text" placeholder="MD" class="w-full mt-1 bg-surface-container-high text-on-surface text-xs font-medium rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30" />
-                  </div>
-                  <div>
-                    <label class="text-[10px] uppercase font-bold text-on-surface-variant">ZIP Code</label>
-                    <input id="chk-zip" type="text" placeholder="21117" class="w-full mt-1 bg-surface-container-high text-on-surface text-xs font-medium rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30" />
-                  </div>
-                </div>
-              </div>
-            </details>
-
-            <!-- 3. Delivery Speed -->
-            <div class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-outline-variant/20 space-y-3">
-              <div class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-full bg-secondary-container text-primary flex items-center justify-center">
-                  <span class="material-symbols-outlined text-[17px]">schedule</span>
-                </div>
-                <h3 class="text-xs font-bold uppercase tracking-wider text-on-surface">3. Shipping Speed &amp; Insurance</h3>
-              </div>
-              <div class="space-y-2">
-                <label class="flex items-center justify-between p-3.5 rounded-xl bg-surface-container-low cursor-pointer hover:bg-surface-container transition-colors">
-                  <div class="flex items-center gap-2.5">
-                    <input type="radio" name="shipping-method" value="standard" checked onchange="setShippingMethod('standard')" class="w-4 h-4 accent-primary" />
-                    <div>
-                      <p class="text-xs font-bold text-on-surface">Standard Insured Delivery (3–5 Days)</p>
-                      <p class="text-[11px] text-on-surface-variant">Signature required • Free on orders $250+</p>
-                    </div>
-                  </div>
-                  <span id="ship-opt-standard-price" class="text-xs font-bold text-primary">FREE</span>
-                </label>
-
-                <label class="flex items-center justify-between p-3.5 rounded-xl bg-surface-container-low cursor-pointer hover:bg-surface-container transition-colors">
-                  <div class="flex items-center gap-2.5">
-                    <input type="radio" name="shipping-method" value="express" onchange="setShippingMethod('express')" class="w-4 h-4 accent-primary" />
-                    <div>
-                      <p class="text-xs font-bold text-on-surface flex items-center gap-1.5">
-                        Express Priority Overnight
-                        <span class="px-1.5 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed text-[9px] font-bold uppercase">Fastest</span>
-                      </p>
-                      <p class="text-[11px] text-on-surface-variant">Guaranteed next business day • Free at $440+</p>
-                    </div>
-                  </div>
-                  <span id="ship-opt-express-price" class="text-xs font-bold text-on-surface">$28.00</span>
-                </label>
-
-                <label class="flex items-center justify-between p-3.5 rounded-xl bg-surface-container-low cursor-pointer hover:bg-surface-container transition-colors">
-                  <div class="flex items-center gap-2.5">
-                    <input type="radio" name="shipping-method" value="pickup" onchange="setShippingMethod('pickup')" class="w-4 h-4 accent-primary" />
-                    <div>
-                      <p class="text-xs font-bold text-on-surface">Owings Mills Boutique Studio Pickup</p>
-                      <p class="text-[11px] text-on-surface-variant">4604 Runnymeade Rd, Owings Mills, MD 21117</p>
-                    </div>
-                  </div>
-                  <span class="text-xs font-bold text-primary">FREE</span>
-                </label>
-              </div>
-            </div>
-
-            <!-- 4. Payment Preference -->
-            <div class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-outline-variant/20 space-y-3">
-              <div class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-full bg-secondary-container text-primary flex items-center justify-center">
-                  <span class="material-symbols-outlined text-[17px]">credit_card</span>
-                </div>
-                <h3 class="text-xs font-bold uppercase tracking-wider text-on-surface">4. Payment Preference</h3>
-              </div>
-              <div class="grid grid-cols-3 gap-2.5" id="payment-options">
-                <button type="button" data-pay="Credit / Debit Card" onclick="selectPayment(this)" class="pay-opt flex flex-col items-center justify-center py-3 px-2 rounded-xl bg-secondary-container text-on-surface border-2 border-primary transition-all shadow-sm">
-                  <span class="material-symbols-outlined text-[20px] text-primary">credit_card</span>
-                  <span class="text-[10px] font-bold mt-1">Credit / Debit</span>
-                </button>
-                <button type="button" data-pay="Klarna (4 Interest-Free)" onclick="selectPayment(this)" class="pay-opt flex flex-col items-center justify-center py-3 px-2 rounded-xl bg-surface-container-high text-on-surface border-2 border-transparent hover:bg-secondary-container/50 transition-all">
-                  <span class="text-xs font-black italic tracking-tighter text-on-surface">klarna.</span>
-                  <span id="klarna-split" class="text-[10px] font-semibold mt-1 text-on-surface-variant">4 × $92.50</span>
-                </button>
-                <button type="button" data-pay="Afterpay (4 Interest-Free)" onclick="selectPayment(this)" class="pay-opt flex flex-col items-center justify-center py-3 px-2 rounded-xl bg-surface-container-high text-on-surface border-2 border-transparent hover:bg-secondary-container/50 transition-all">
-                  <span class="text-xs font-extrabold tracking-tight text-on-surface">afterpay<span class="text-tertiary">✦</span></span>
-                  <span class="text-[10px] font-semibold mt-1 text-on-surface-variant">Interest-free</span>
-                </button>
-              </div>
-            </div>
-          </form>
-        </div>
-
-        <!-- Right Column: Sticky Order Summary, Promo Code & Trust Badges -->
-        <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-4">
-          <!-- Promo Code Box -->
-          <div class="bg-surface-container-low rounded-2xl p-4 shadow-sm border border-outline-variant/25">
-            <label for="promo-input" class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2">Have a VIP Club or Stylist Code?</label>
-            <div class="flex items-center gap-2">
-              <div class="relative flex-1">
-                <span class="material-symbols-outlined absolute left-3 top-2.5 text-outline text-[18px]">sell</span>
-                <input id="promo-input" type="text" placeholder="Try LUXE10 or LUXEBABE15" class="w-full bg-surface-container-lowest text-on-surface text-xs font-semibold uppercase placeholder:normal-case placeholder:font-normal placeholder:text-outline rounded-xl pl-9 pr-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30 shadow-inner" />
-              </div>
-              <button type="button" onclick="applyPromoCode()" class="px-5 py-2.5 rounded-xl bg-tertiary text-on-tertiary hover:bg-on-tertiary-container text-xs font-bold tracking-wider uppercase transition-all shadow-sm active:scale-95">
-                Apply
-              </button>
-            </div>
-            <div id="promo-feedback" class="hidden text-[11px] font-semibold mt-2 flex items-center gap-1"></div>
-          </div>
-
-          <!-- Order Summary Card -->
-          <div class="bg-surface-container-lowest rounded-2xl p-5 shadow-luxe border border-outline-variant/25 space-y-4">
-            <h3 class="text-xs font-bold uppercase tracking-widest text-on-surface">Order Summary</h3>
-            <div class="space-y-2.5 text-xs">
-              <div class="flex justify-between text-on-surface-variant">
-                <span id="summary-items-label">Subtotal (2 pieces)</span>
-                <span id="subtotal-display" class="font-bold text-on-surface">$370.00</span>
-              </div>
-              <div id="discount-row" class="hidden justify-between text-tertiary font-semibold">
-                <span id="discount-label">VIP Discount</span>
-                <span id="discount-display">-$0.00</span>
-              </div>
-              <div class="flex justify-between text-on-surface-variant">
-                <span>Insured Shipping</span>
-                <span id="shipping-display" class="font-bold text-primary">FREE</span>
-              </div>
-              <div class="flex justify-between text-on-surface-variant">
-                <span>Luxury Satin Dust Bag</span>
-                <span class="font-bold text-tertiary">Complimentary</span>
-              </div>
-              <div class="h-px bg-outline-variant/40 my-2"></div>
-              <div class="flex justify-between items-baseline pt-1">
-                <div>
-                  <span class="text-sm font-bold text-on-surface">Estimated Total</span>
-                  <p class="text-[10px] text-on-surface-variant">Includes tamper-proof insured packaging</p>
-                </div>
-                <span id="total-display" class="text-2xl font-black text-primary tracking-tight">$370.00</span>
-              </div>
-            </div>
-
-            <!-- Main Checkout CTA -->
-            <button type="button" onclick="submitCheckoutForm()" class="w-full py-4 px-5 rounded-xl bg-primary hover:bg-on-primary-fixed-variant text-on-primary active:scale-[0.99] transition-all shadow-md flex items-center justify-between group">
-              <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-[20px]">lock</span>
-                <span class="text-xs font-bold uppercase tracking-widest">Proceed to Secure Checkout</span>
-              </div>
-              <span id="cta-total" class="text-sm font-black text-on-primary-container bg-primary-container px-2.5 py-1 rounded-lg">$370.00</span>
-            </button>
-
-            <!-- WhatsApp Direct Checkout Option -->
-            <a id="bag-whatsapp-order-btn" href="#" target="_blank" rel="noopener" class="w-full py-3 px-4 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors">
-              <span class="material-symbols-outlined text-[18px] text-tertiary">chat</span>
-              <span>Complete Order via WhatsApp Stylist</span>
-            </a>
-          </div>
-
-          <!-- Trust Badges -->
-          <div class="bg-surface-container rounded-2xl p-4 space-y-3.5">
-            <div class="grid grid-cols-3 gap-2 text-center">
-              <div class="flex flex-col items-center">
-                <div class="w-9 h-9 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center shadow-sm mb-1.5">
-                  <span class="material-symbols-outlined text-[18px]">verified_user</span>
-                </div>
-                <span class="text-[11px] font-bold text-on-surface">256-Bit SSL</span>
-                <span class="text-[10px] text-on-surface-variant">Bank-Grade</span>
-              </div>
-              <div class="flex flex-col items-center">
-                <div class="w-9 h-9 rounded-full bg-surface-container-lowest text-tertiary flex items-center justify-center shadow-sm mb-1.5">
-                  <span class="material-symbols-outlined text-[18px] icon-filled">workspace_premium</span>
-                </div>
-                <span class="text-[11px] font-bold text-on-surface">100% Authentic</span>
-                <span class="text-[10px] text-on-surface-variant">Cuticle Aligned</span>
-              </div>
-              <div class="flex flex-col items-center">
-                <div class="w-9 h-9 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center shadow-sm mb-1.5">
-                  <span class="material-symbols-outlined text-[18px]">support_agent</span>
-                </div>
-                <span class="text-[11px] font-bold text-on-surface">24/7 Concierge</span>
-                <span class="text-[10px] text-on-surface-variant">WhatsApp Stylist</span>
-              </div>
-            </div>
-            <a href="/contact" class="flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-secondary-container/60 transition-colors shadow-sm">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse shrink-0"></span>
-                <span class="text-xs font-semibold">Questions about bundle thickness or lace melt?</span>
-              </div>
-              <span class="text-primary text-xs font-bold flex items-center gap-0.5 shrink-0 ml-2">Chat <span class="material-symbols-outlined text-[14px]">arrow_forward</span></span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <!-- Order Confirmation Modal -->
-  <div id="orderSuccessModal" class="fixed inset-0 z-[85] bg-obsidian/75 backdrop-blur-md hidden items-center justify-center p-4">
-    <div class="w-full max-w-md bg-surface-container-lowest rounded-3xl overflow-hidden shadow-2xl text-center">
-      <div class="bg-obsidian p-6 flex flex-col items-center gap-3">
-        <img src="assets/images/kenluxe-logo.jpg" alt="KenLuxe" class="h-14 w-auto object-contain logo-blend-dark" />
-        <div class="w-12 h-12 rounded-full bg-tertiary-container text-obsidian flex items-center justify-center shadow-gold-glow">
-          <span class="material-symbols-outlined text-[26px]">check</span>
-        </div>
-        <h2 class="text-2xl font-headline font-semibold text-white">Order Confirmed!</h2>
-        <p id="conf-order-num" class="text-xs font-mono text-tertiary-fixed tracking-widest">ORDER #KL-849201</p>
-      </div>
-      <div class="p-6 space-y-4">
-        <p id="conf-message" class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-          Thank you for choosing KenLuxe Hair Extensions! Our Owings Mills Boutique is preparing your luxury pieces with a complimentary satin dust bag.
-        </p>
-        <div id="conf-summary" class="p-3.5 rounded-xl bg-surface-container-low text-xs text-left space-y-1"></div>
-        <div id="conf-email-status" class="px-3.5 py-2.5 rounded-xl bg-secondary-container/50 text-[11px] font-semibold text-primary flex items-center justify-center gap-2">
-          <span class="material-symbols-outlined text-[16px]">mail</span>
-          <span id="conf-email-status-text">Dispatching order copy to kenluxehair@gmail.com...</span>
-        </div>
-        <div class="flex flex-col gap-2 pt-1">
-          <a id="conf-whatsapp-link" href="#" target="_blank" rel="noopener" class="w-full py-3 rounded-xl btn-gold text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2">
-            <span class="material-symbols-outlined text-[17px]">chat</span>
-            <span>Send Confirmation to WhatsApp Stylist</span>
-          </a>
-          <a id="conf-mailto-link" href="mailto:kenluxehair@gmail.com" class="w-full py-2.5 rounded-xl bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors">
-            <span class="material-symbols-outlined text-[16px]">mail</span>
-            <span>Open Order Email Copy</span>
-          </a>
-          <a href="/shop" class="w-full py-3 rounded-xl bg-surface-container text-on-surface text-xs font-bold uppercase tracking-wider">Continue Shopping</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="site-footer"></div>
-  <div id="mobile-bottom-nav"></div>
-
-  <script src="js/data.min.js"></script>
-  <script src="js/app.min.js"></script>
-  <script>
-    let shippingMethod = "standard";
-    let appliedPromo = null;
-    let selectedPaymentMethod = "Credit / Debit Card";
-
-    document.addEventListener("DOMContentLoaded", () => {
-      KenLuxe.renderSharedChrome("bag");
-      renderBagPage();
-      startReservationCountdown();
-      window.addEventListener("kenluxe:cart-updated", renderBagPage);
-    });
-
-    function startReservationCountdown() {
-      let secs = 14 * 60 + 52;
-      const el = document.getElementById("reservation-timer");
-      setInterval(() => {
-        if (secs > 0) secs--;
-        const m = String(Math.floor(secs / 60)).padStart(2, "0");
-        const s = String(secs % 60).padStart(2, "0");
-        if (el) el.textContent = `${m}:${s}`;
-      }, 1000);
-    }
-
-    function setShippingMethod(method) {
-      shippingMethod = method;
-      renderBagPage();
-    }
-
-    function selectPayment(btn) {
-      selectedPaymentMethod = btn.getAttribute("data-pay");
-      document.querySelectorAll(".pay-opt").forEach((b) => {
-        b.classList.remove("bg-secondary-container", "border-primary", "shadow-sm");
-        b.classList.add("bg-surface-container-high", "border-transparent");
-      });
-      btn.classList.remove("bg-surface-container-high", "border-transparent");
-      btn.classList.add("bg-secondary-container", "border-primary", "shadow-sm");
-    }
-
-    function applyPromoCode() {
-      const code = document.getElementById("promo-input").value.trim().toUpperCase();
-      const fb = document.getElementById("promo-feedback");
-      fb.classList.remove("hidden");
-      if (window.KENLUXE_PROMOS[code]) {
-        appliedPromo = { code, ...window.KENLUXE_PROMOS[code] };
-        fb.className = "text-[11px] font-semibold mt-2 flex items-center gap-1 text-tertiary";
-        fb.innerHTML = `<span class="material-symbols-outlined text-[15px]">check_circle</span><span>Code <strong>${code}</strong> applied — ${appliedPromo.label}!</span>`;
-        KenLuxe.showToast(`VIP Code ${code} applied!`);
-      } else {
-        appliedPromo = null;
-        fb.className = "text-[11px] font-semibold mt-2 flex items-center gap-1 text-error";
-        fb.innerHTML = `<span class="material-symbols-outlined text-[15px]">error</span><span>Invalid code. Try <strong>LUXE10</strong> or <strong>LUXEBABE15</strong>.</span>`;
-      }
-      renderBagPage();
-    }
-
-    function calculateTotals(subtotal) {
-      const discount = appliedPromo ? (subtotal * appliedPromo.percent) / 100 : 0;
-      const afterDiscount = Math.max(0, subtotal - discount);
-
-      let shippingCost = 0;
-      if (shippingMethod === "standard") {
-        shippingCost = afterDiscount >= window.KENLUXE_BRAND.freeShippingThreshold ? 0 : 12;
-      } else if (shippingMethod === "express") {
-        shippingCost = afterDiscount >= window.KENLUXE_BRAND.expressFreeThreshold ? 0 : 28;
-      } else {
-        shippingCost = 0;
-      }
-
-      return { subtotal, discount, shippingCost, total: afterDiscount + shippingCost };
-    }
-
-    function renderBagPage() {
-      const cart = KenLuxe.getCart();
-      const count = KenLuxe.getCartCount();
-      const emptyEl = document.getElementById("bag-empty-state");
-      const activeEl = document.getElementById("bag-active-layout");
-
-      document.getElementById("bag-count-subtitle").textContent = `${count} Hand-Selected Luxury ${count === 1 ? "Piece" : "Pieces"}`;
-
-      if (cart.length === 0) {
-        emptyEl.classList.remove("hidden");
-        emptyEl.classList.add("flex");
-        activeEl.classList.add("hidden");
-        return;
-      }
-
-      emptyEl.classList.add("hidden");
-      emptyEl.classList.remove("flex");
-      activeEl.classList.remove("hidden");
-
-      const subtotal = KenLuxe.getCartSubtotal();
-      const totals = calculateTotals(subtotal);
-
-      // Express shipping progress ($440 target)
-      const expressTarget = window.KENLUXE_BRAND.expressFreeThreshold;
-      const remain = Math.max(0, expressTarget - subtotal);
-      const pct = Math.min(100, Math.round((subtotal / expressTarget) * 100));
-      document.getElementById("shipping-progress-pct").textContent = `${pct}%`;
-      document.getElementById("shipping-progress-bar").style.width = `${pct}%`;
-      document.getElementById("shipping-progress-text").innerHTML =
-        remain > 0
-          ? `Add <strong class="text-tertiary underline underline-offset-2">${KenLuxe.formatMoney(remain)}</strong> more for Free Express Luxury Shipping!`
-          : `<strong class="text-primary">VIP Tier Unlocked: Free Express Overnight Courier!</strong>`;
-
-      // Render items
-      document.getElementById("bag-items-list").innerHTML = cart
-        .map(
-          (item) => `
-          <div class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-outline-variant/20 transition-all">
-            <div class="flex gap-4">
-              <a href="/product?id=${encodeURIComponent(item.productId)}" class="relative w-24 h-28 rounded-xl overflow-hidden shrink-0 bg-surface-container">
-                <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" />
-                <span class="absolute bottom-1 left-1 px-1.5 py-0.5 text-[9px] font-bold rounded bg-primary/90 text-on-primary">${item.tag || "Virgin"}</span>
-              </a>
-              <div class="flex flex-col justify-between flex-1 min-w-0">
-                <div>
-                  <div class="flex items-start justify-between gap-2">
-                    <a href="/product?id=${encodeURIComponent(item.productId)}" class="text-sm font-bold text-on-surface hover:text-primary leading-snug">${item.name}</a>
-                    <button type="button" onclick="KenLuxe.removeCartItem('${item.cartKey.replace(/'/g, "\\'")}')" aria-label="Remove item" class="text-outline hover:text-error p-1 transition-colors">
-                      <span class="material-symbols-outlined text-[19px]">delete_outline</span>
-                    </button>
-                  </div>
-                  <div class="flex flex-wrap gap-x-2 gap-y-0.5 mt-1 text-[11px] text-on-surface-variant">
-                    <span>Length: <strong class="text-on-surface">${item.length}</strong></span>
-                    <span>•</span>
-                    <span>Style: <strong class="text-on-surface">${item.texture}</strong></span>
-                    <span>•</span>
-                    <span>Color: <strong class="text-on-surface">${item.color}</strong></span>
-                  </div>
-                </div>
-                <div class="flex items-center justify-between pt-3">
-                  <span class="text-sm font-black text-primary">${KenLuxe.formatMoney(item.price * item.qty)}</span>
-                  <div class="flex items-center rounded-xl bg-surface-container px-1.5 py-1 gap-2.5 shadow-inner">
-                    <button type="button" onclick="KenLuxe.updateCartQty('${item.cartKey.replace(/'/g, "\\'")}', -1)" class="w-6 h-6 flex items-center justify-center font-bold text-on-surface hover:text-primary">−</button>
-                    <span class="text-xs font-bold min-w-[16px] text-center">${item.qty}</span>
-                    <button type="button" onclick="KenLuxe.updateCartQty('${item.cartKey.replace(/'/g, "\\'")}', 1)" class="w-6 h-6 flex items-center justify-center font-bold text-on-surface hover:text-primary">+</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        `
-        )
-        .join("");
-
-      // Update shipping option labels
-      const afterDisc = Math.max(0, subtotal - totals.discount);
-      document.getElementById("ship-opt-standard-price").textContent = afterDisc >= window.KENLUXE_BRAND.freeShippingThreshold ? "FREE" : "$12.00";
-      document.getElementById("ship-opt-express-price").textContent = afterDisc >= window.KENLUXE_BRAND.expressFreeThreshold ? "FREE" : "$28.00";
-
-      // Update summary numbers
-      document.getElementById("summary-items-label").textContent = `Subtotal (${count} ${count === 1 ? "piece" : "pieces"})`;
-      document.getElementById("subtotal-display").textContent = KenLuxe.formatMoney(subtotal);
-
-      const discRow = document.getElementById("discount-row");
-      if (totals.discount > 0) {
-        discRow.classList.remove("hidden");
-        discRow.classList.add("flex");
-        document.getElementById("discount-label").textContent = `VIP Code (${appliedPromo.code} -${appliedPromo.percent}%)`;
-        document.getElementById("discount-display").textContent = `-${KenLuxe.formatMoney(totals.discount)}`;
-      } else {
-        discRow.classList.add("hidden");
-        discRow.classList.remove("flex");
-      }
-
-      document.getElementById("shipping-display").textContent = totals.shippingCost === 0 ? "FREE" : KenLuxe.formatMoney(totals.shippingCost);
-      document.getElementById("total-display").textContent = KenLuxe.formatMoney(totals.total);
-      document.getElementById("cta-total").textContent = KenLuxe.formatMoney(totals.total);
-      document.getElementById("klarna-split").textContent = `4 × ${KenLuxe.formatMoney(totals.total / 4)}`;
-
-      // WhatsApp Order Link
-      const waSummary = cart.map((i) => `• ${i.qty}x ${i.name} (${i.length}, ${i.texture})`).join("\n");
-      document.getElementById("bag-whatsapp-order-btn").href = KenLuxe.getWhatsAppUrl(
-        `Hello KenLuxe Concierge! I would like to place my order:\n${waSummary}\nEstimated Total: ${KenLuxe.formatMoney(totals.total)}`
-      );
-    }
-
-    function submitCheckoutForm() {
-      const form = document.getElementById("checkout-form");
-      if (!form.reportValidity()) return;
-      completeCheckout(selectedPaymentMethod);
-    }
-
-    async function completeCheckout(method) {
-      const cart = KenLuxe.getCart();
-      if (cart.length === 0) return;
-      const subtotal = KenLuxe.getCartSubtotal();
-      const totals = calculateTotals(subtotal);
-      const count = KenLuxe.getCartCount();
-      const orderNumber = `KL-${Math.floor(100000 + Math.random() * 900000)}`;
-      const fname = document.getElementById("chk-fname").value.trim() || "VIP";
-      const lname = document.getElementById("chk-lname").value.trim() || "Client";
-      const email = document.getElementById("chk-email").value.trim() || "Not provided";
-      const phone = document.getElementById("chk-phone").value.trim() || "Not provided";
-      const street = document.getElementById("chk-address").value.trim();
-      const city = document.getElementById("chk-city").value.trim();
-      const stateVal = document.getElementById("chk-state").value.trim();
-      const zip = document.getElementById("chk-zip").value.trim();
-      const fullShippingAddress = shippingMethod === "pickup"
-        ? "Boutique Studio Pickup (4604 Runnymeade Rd, Owings Mills, MD 21117, USA)"
-        : ([street, city, stateVal, zip].filter(Boolean).join(", ") || "Express Checkout / Address to be confirmed");
-      const now = new Date();
-      const itemsText = cart.map((i) => `${i.qty}x ${i.name} (${i.length}, ${i.texture}) - ${KenLuxe.formatMoney(i.price * i.qty)}`).join(" | ");
-
-      KenLuxe.saveOrder({
-        orderNumber,
-        date: now.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
-        isoDate: now.toISOString().slice(0, 10),
-        customer: `${fname} ${lname}`.trim(),
-        email,
-        phone,
-        shippingAddress: fullShippingAddress,
-        items: cart.map((i) => ({
-          name: i.name,
-          length: i.length,
-          qty: i.qty,
-          price: i.price,
-          category: (KenLuxe.getProductById(i.productId)?.category) || "bundles"
-        })),
-        itemCount: count,
-        total: totals.total,
-        paymentMethod: method,
-        status: "Preparing"
-      });
-
-      document.getElementById("conf-order-num").textContent = `ORDER #${orderNumber}`;
-      document.getElementById("conf-message").textContent = `Thank you, ${fname}! Your KenLuxe order is confirmed and queued at our Owings Mills Boutique (4604 Runnymeade Rd) for inspection and luxury satin-bag packaging.`;
-      document.getElementById("conf-summary").innerHTML = `
-        <div class="flex justify-between"><span class="text-on-surface-variant">Items</span><span class="font-bold">${count} Luxury Pieces</span></div>
-        <div class="flex justify-between"><span class="text-on-surface-variant">Payment</span><span class="font-bold">${method}</span></div>
-        <div class="flex justify-between"><span class="text-on-surface-variant">Total Paid</span><span class="font-black text-primary">${KenLuxe.formatMoney(totals.total)}</span></div>
-      `;
-      document.getElementById("conf-whatsapp-link").href = KenLuxe.getWhatsAppUrl(
-        `Hello KenLuxe! I just placed Order #${orderNumber} (${count} pieces, ${KenLuxe.formatMoney(totals.total)}) via ${method}.\nItems: ${itemsText}\nDelivery: ${fullShippingAddress}`
-      );
-
-      const statusBox = document.getElementById("conf-email-status");
-      const statusText = document.getElementById("conf-email-status-text");
-      const mailtoEl = document.getElementById("conf-mailto-link");
-      if (statusText) statusText.textContent = "Sending order details to kenluxehair@gmail.com...";
-
-      KenLuxe.clearCart();
-      const modal = document.getElementById("orderSuccessModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-
-      const mailRes = await KenLuxe.sendEmailNotification(`New KenLuxe Order #${orderNumber} — ${KenLuxe.formatMoney(totals.total)}`, {
-        "Order Number": orderNumber,
-        "Customer Name": `${fname} ${lname}`.trim(),
-        "Customer Email": email,
-        "Customer Phone": phone,
-        "Shipping / Pickup": fullShippingAddress,
-        "Delivery Method": shippingMethod.toUpperCase(),
-        "Payment Method": method,
-        "Ordered Items": itemsText,
-        "Promo Applied": appliedPromo ? `${appliedPromo.code} (-${KenLuxe.formatMoney(totals.discount)})` : "None",
-        "Total Paid": KenLuxe.formatMoney(totals.total)
-      });
-
-      if (mailtoEl && mailRes.mailtoUrl) mailtoEl.href = mailRes.mailtoUrl;
-      if (statusText && statusBox) {
-        if (mailRes.ok) {
-          statusText.textContent = mailRes.needsActivation
-            ? "Activation notice sent to kenluxehair@gmail.com (confirm once to receive all orders)."
-            : "Order details automatically sent to kenluxehair@gmail.com!";
-          statusBox.className = "px-3.5 py-2.5 rounded-xl bg-emerald-100 text-[11px] font-semibold text-emerald-800 flex items-center justify-center gap-2";
-        } else {
-          statusText.textContent = "Order saved in Admin! Tap 'Open Order Email Copy' below to send via your mail app.";
-          statusBox.className = "px-3.5 py-2.5 rounded-xl bg-tertiary-fixed/60 text-[11px] font-semibold text-on-tertiary-fixed flex items-center justify-center gap-2";
-        }
-      }
-    }
-  </script>
+<div id="site-header"></div>
+<main class="flex-1 w-full pt-[94px] lg:pt-[102px] pb-24 lg:pb-12">
+<div class="max-w-7xl mx-auto px-4 lg:px-8 pt-5">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+<div>
+<nav class="flex items-center gap-1.5 text-xs text-on-surface-variant mb-1">
+<a href="/" class="hover:text-primary">Home</a>
+<span>/</span>
+<span class="text-on-surface font-semibold">Shopping Bag &amp; Checkout</span>
+</nav>
+<h1 class="text-2xl sm:text-3xl font-headline font-semibold tracking-tight text-on-surface">Your Shopping Bag</h1>
+<p id="bag-count-subtitle" class="text-xs text-on-surface-variant font-medium mt-0.5">2 Hand-Selected Luxury Pieces</p>
+</div>
+<div class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-secondary-container text-on-secondary-container shadow-sm">
+<span class="material-symbols-outlined text-[15px] text-primary icon-filled">auto_awesome</span>
+<span class="text-xs font-bold tracking-wide">Reserved for <span id="reservation-timer">14:52</span></span>
+</div>
+</div>
+<div id="bag-empty-state" class="hidden py-16 px-6 bg-surface-container-lowest rounded-3xl shadow-sm border border-outline-variant/25 text-center flex-col items-center gap-4">
+<div class="w-20 h-20 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[38px]">shopping_bag</span>
+</div>
+<h2 class="text-2xl font-headline font-semibold text-on-surface">Your Luxury Bag is Empty</h2>
+<p class="text-xs sm:text-sm text-on-surface-variant max-w-md">
+Discover 100% raw virgin Cambodian straight, bouncy body wave bundles, Swiss HD lace frontals, and ready-to-wear boutique wigs.
+</p>
+<div class="flex flex-wrap justify-center gap-3 pt-2">
+<a href="/shop" class="px-7 py-3.5 rounded-xl bg-obsidian text-tertiary-fixed text-xs font-bold uppercase tracking-widest shadow-md">Shop All Hair</a>
+<a href="/shop?category=wigs" class="px-7 py-3.5 rounded-xl bg-surface-container text-on-surface text-xs font-bold uppercase tracking-widest">Boutique Wigs</a>
+</div>
+</div>
+<div id="bag-active-layout" class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+<div class="lg:col-span-7 space-y-5">
+<div class="bg-surface-container-high rounded-2xl p-4 shadow-sm border border-outline-variant/25">
+<div class="flex items-center justify-between text-xs mb-2">
+<div class="flex items-center gap-1.5 font-medium text-on-surface">
+<span class="material-symbols-outlined text-tertiary text-[19px]">local_shipping</span>
+<span id="shipping-progress-text">Add <strong class="text-tertiary">$70.00</strong> more for Free Express Luxury Shipping!</span>
+</div>
+<span id="shipping-progress-pct" class="text-[11px] font-bold text-tertiary">84%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden p-0.5">
+<div id="shipping-progress-bar" class="h-full rounded-full bg-gradient-to-r from-tertiary via-tertiary-container to-tertiary-fixed-dim transition-all duration-700" style="width: 84%;"></div>
+</div>
+<p class="text-[10px] text-on-surface-variant mt-1.5 text-right font-medium">Free Standard Shipping over $250 • Free Express Courier over $440</p>
+</div>
+<div id="bag-items-list" class="space-y-3.5"></div>
+<div class="bg-surface-container-lowest rounded-2xl p-5 shadow-sm border border-outline-variant/20">
+<div class="flex items-center gap-3 mb-3">
+<div class="h-px bg-outline-variant/50 flex-1"></div>
+<span class="text-[11px] font-bold uppercase tracking-widest text-outline">Express Checkout</span>
+<div class="h-px bg-outline-variant/50 flex-1"></div>
+</div>
+<div class="grid grid-cols-3 gap-2.5">
+<button type="button" onclick="completeCheckout('Apple Pay Express')" class="h-11 rounded-xl bg-obsidian text-surface flex items-center justify-center shadow-sm hover:opacity-90 active:scale-95 transition-all">
+<span class="text-xs font-bold tracking-tight">Apple Pay</span>
+</button>
+<button type="button" onclick="completeCheckout('Shop Pay Express')" class="h-11 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center shadow-sm hover:opacity-90 active:scale-95 transition-all">
+<span class="text-xs font-bold italic tracking-tight">shop<span class="font-normal">Pay</span></span>
+</button>
+<button type="button" onclick="completeCheckout('PayPal Express')" class="h-11 rounded-xl bg-surface-container-highest text-on-surface flex items-center justify-center shadow-sm hover:bg-secondary-container active:scale-95 transition-all">
+<span class="text-xs font-bold tracking-tight text-primary">Pay<span class="text-secondary">Pal</span></span>
+</button>
+</div>
+<p class="text-[10px] text-center text-outline mt-2 font-medium">Fast biometrics authentication &amp; instant insured dispatch</p>
+</div>
+<form id="checkout-form" class="space-y-3.5" onsubmit="event.preventDefault(); completeCheckout(selectedPaymentMethod);">
+<details open class="group bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/20 overflow-hidden">
+<summary class="flex items-center justify-between p-4 cursor-pointer list-none select-none">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[17px]">contact_mail</span>
+</div>
+<div>
+<h3 class="text-xs font-bold uppercase tracking-wider text-on-surface">1. Contact &amp; Recipient</h3>
+<p id="summary-contact" class="text-[11px] text-on-surface-variant">Your name &amp; SMS concierge tracking</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform text-[20px]">expand_more</span>
+</summary>
+<div class="px-4 pb-4 pt-1 space-y-3">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label class="text-[10px] uppercase font-bold text-on-surface-variant">First Name *</label>
+<input id="chk-fname" required type="text" placeholder="e.g. Kendall" class="w-full mt-1 bg-surface-container-high text-on-surface text-xs font-medium rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+<div>
+<label class="text-[10px] uppercase font-bold text-on-surface-variant">Last Name *</label>
+<input id="chk-lname" required type="text" placeholder="e.g. Sterling" class="w-full mt-1 bg-surface-container-high text-on-surface text-xs font-medium rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+</div>
+<div>
+<label class="text-[10px] uppercase font-bold text-on-surface-variant">Email (Order Updates &amp; Tracking) *</label>
+<input id="chk-email" required type="email" placeholder="you@example.com" class="w-full mt-1 bg-surface-container-high text-on-surface text-xs font-medium rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+<div>
+<div class="flex justify-between items-center">
+<label class="text-[10px] uppercase font-bold text-on-surface-variant">Direct Mobile / WhatsApp</label>
+<span class="text-[10px] text-primary font-semibold">Concierge Linked</span>
+</div>
+<input id="chk-phone" type="tel" placeholder="+1 (443) 000-0000" class="w-full mt-1 bg-surface-container-high text-on-surface text-xs font-medium rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30" />
+<p class="text-[10px] text-on-surface-variant mt-1">Our Owings Mills VIP Concierge confirms dispatch via email, SMS &amp; WhatsApp.</p>
+</div>
+</div>
+</details>
+<details open class="group bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/20 overflow-hidden">
+<summary class="flex items-center justify-between p-4 cursor-pointer list-none select-none">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[17px]">pin_drop</span>
+</div>
+<div>
+<h3 class="text-xs font-bold uppercase tracking-wider text-on-surface">2. Shipping Destination</h3>
+<p class="text-[11px] text-on-surface-variant">Worldwide Insured Delivery or Owings Mills Studio Pickup</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform text-[20px]">expand_more</span>
+</summary>
+<div class="px-4 pb-4 pt-1 space-y-3">
+<div>
+<label class="text-[10px] uppercase font-bold text-on-surface-variant">Street Address / Suite *</label>
+<input id="chk-address" required type="text" placeholder="123 Luxury Blvd, Suite 400" class="w-full mt-1 bg-surface-container-high text-on-surface text-xs font-medium rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+<div class="grid grid-cols-3 gap-2.5">
+<div>
+<label class="text-[10px] uppercase font-bold text-on-surface-variant">City *</label>
+<input id="chk-city" required type="text" placeholder="Owings Mills" class="w-full mt-1 bg-surface-container-high text-on-surface text-xs font-medium rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+<div>
+<label class="text-[10px] uppercase font-bold text-on-surface-variant">State</label>
+<input id="chk-state" type="text" placeholder="MD" class="w-full mt-1 bg-surface-container-high text-on-surface text-xs font-medium rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+<div>
+<label class="text-[10px] uppercase font-bold text-on-surface-variant">ZIP Code</label>
+<input id="chk-zip" type="text" placeholder="21117" class="w-full mt-1 bg-surface-container-high text-on-surface text-xs font-medium rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+</div>
+</div>
+</details>
+<div class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-outline-variant/20 space-y-3">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[17px]">schedule</span>
+</div>
+<h3 class="text-xs font-bold uppercase tracking-wider text-on-surface">3. Shipping Speed &amp; Insurance</h3>
+</div>
+<div class="space-y-2">
+<label class="flex items-center justify-between p-3.5 rounded-xl bg-surface-container-low cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2.5">
+<input type="radio" name="shipping-method" value="standard" checked onchange="setShippingMethod('standard')" class="w-4 h-4 accent-primary" />
+<div>
+<p class="text-xs font-bold text-on-surface">Standard Insured Delivery (3–5 Days)</p>
+<p class="text-[11px] text-on-surface-variant">Signature required • Free on orders $250+</p>
+</div>
+</div>
+<span id="ship-opt-standard-price" class="text-xs font-bold text-primary">FREE</span>
+</label>
+<label class="flex items-center justify-between p-3.5 rounded-xl bg-surface-container-low cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2.5">
+<input type="radio" name="shipping-method" value="express" onchange="setShippingMethod('express')" class="w-4 h-4 accent-primary" />
+<div>
+<p class="text-xs font-bold text-on-surface flex items-center gap-1.5">
+Express Priority Overnight
+<span class="px-1.5 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed text-[9px] font-bold uppercase">Fastest</span>
+</p>
+<p class="text-[11px] text-on-surface-variant">Guaranteed next business day • Free at $440+</p>
+</div>
+</div>
+<span id="ship-opt-express-price" class="text-xs font-bold text-on-surface">$28.00</span>
+</label>
+<label class="flex items-center justify-between p-3.5 rounded-xl bg-surface-container-low cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2.5">
+<input type="radio" name="shipping-method" value="pickup" onchange="setShippingMethod('pickup')" class="w-4 h-4 accent-primary" />
+<div>
+<p class="text-xs font-bold text-on-surface">Owings Mills Boutique Studio Pickup</p>
+<p class="text-[11px] text-on-surface-variant">4604 Runnymeade Rd, Owings Mills, MD 21117</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary">FREE</span>
+</label>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-outline-variant/20 space-y-3">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[17px]">credit_card</span>
+</div>
+<h3 class="text-xs font-bold uppercase tracking-wider text-on-surface">4. Payment Preference</h3>
+</div>
+<div class="grid grid-cols-3 gap-2.5" id="payment-options">
+<button type="button" data-pay="Credit / Debit Card" onclick="selectPayment(this)" class="pay-opt flex flex-col items-center justify-center py-3 px-2 rounded-xl bg-secondary-container text-on-surface border-2 border-primary transition-all shadow-sm">
+<span class="material-symbols-outlined text-[20px] text-primary">credit_card</span>
+<span class="text-[10px] font-bold mt-1">Credit / Debit</span>
+</button>
+<button type="button" data-pay="Klarna (4 Interest-Free)" onclick="selectPayment(this)" class="pay-opt flex flex-col items-center justify-center py-3 px-2 rounded-xl bg-surface-container-high text-on-surface border-2 border-transparent hover:bg-secondary-container/50 transition-all">
+<span class="text-xs font-black italic tracking-tighter text-on-surface">klarna.</span>
+<span id="klarna-split" class="text-[10px] font-semibold mt-1 text-on-surface-variant">4 × $92.50</span>
+</button>
+<button type="button" data-pay="Afterpay (4 Interest-Free)" onclick="selectPayment(this)" class="pay-opt flex flex-col items-center justify-center py-3 px-2 rounded-xl bg-surface-container-high text-on-surface border-2 border-transparent hover:bg-secondary-container/50 transition-all">
+<span class="text-xs font-extrabold tracking-tight text-on-surface">afterpay<span class="text-tertiary">✦</span></span>
+<span class="text-[10px] font-semibold mt-1 text-on-surface-variant">Interest-free</span>
+</button>
+</div>
+</div>
+</form>
+</div>
+<div class="lg:col-span-5 lg:sticky lg:top-28 space-y-4">
+<div class="bg-surface-container-low rounded-2xl p-4 shadow-sm border border-outline-variant/25">
+<label for="promo-input" class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2">Have a VIP Club or Stylist Code?</label>
+<div class="flex items-center gap-2">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-outline text-[18px]">sell</span>
+<input id="promo-input" type="text" placeholder="Try LUXE10 or LUXEBABE15" class="w-full bg-surface-container-lowest text-on-surface text-xs font-semibold uppercase placeholder:normal-case placeholder:font-normal placeholder:text-outline rounded-xl pl-9 pr-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30 shadow-inner" />
+</div>
+<button type="button" onclick="applyPromoCode()" class="px-5 py-2.5 rounded-xl bg-tertiary text-on-tertiary hover:bg-on-tertiary-container text-xs font-bold tracking-wider uppercase transition-all shadow-sm active:scale-95">
+Apply
+</button>
+</div>
+<div id="promo-feedback" class="hidden text-[11px] font-semibold mt-2 flex items-center gap-1"></div>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl p-5 shadow-luxe border border-outline-variant/25 space-y-4">
+<h3 class="text-xs font-bold uppercase tracking-widest text-on-surface">Order Summary</h3>
+<div class="space-y-2.5 text-xs">
+<div class="flex justify-between text-on-surface-variant">
+<span id="summary-items-label">Subtotal (2 pieces)</span>
+<span id="subtotal-display" class="font-bold text-on-surface">$370.00</span>
+</div>
+<div id="discount-row" class="hidden justify-between text-tertiary font-semibold">
+<span id="discount-label">VIP Discount</span>
+<span id="discount-display">-$0.00</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Insured Shipping</span>
+<span id="shipping-display" class="font-bold text-primary">FREE</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Luxury Satin Dust Bag</span>
+<span class="font-bold text-tertiary">Complimentary</span>
+</div>
+<div class="h-px bg-outline-variant/40 my-2"></div>
+<div class="flex justify-between items-baseline pt-1">
+<div>
+<span class="text-sm font-bold text-on-surface">Estimated Total</span>
+<p class="text-[10px] text-on-surface-variant">Includes tamper-proof insured packaging</p>
+</div>
+<span id="total-display" class="text-2xl font-black text-primary tracking-tight">$370.00</span>
+</div>
+</div>
+<button type="button" onclick="submitCheckoutForm()" class="w-full py-4 px-5 rounded-xl bg-primary hover:bg-on-primary-fixed-variant text-on-primary active:scale-[0.99] transition-all shadow-md flex items-center justify-between group">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+<span class="text-xs font-bold uppercase tracking-widest">Proceed to Secure Checkout</span>
+</div>
+<span id="cta-total" class="text-sm font-black text-on-primary-container bg-primary-container px-2.5 py-1 rounded-lg">$370.00</span>
+</button>
+<button id="bag-whatsapp-order-btn" type="button" class="w-full py-3 px-4 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[18px] text-tertiary">chat</span>
+<span>Complete Order via WhatsApp Stylist</span>
+</button>
+</div>
+<div class="bg-surface-container rounded-2xl p-4 space-y-3.5">
+<div class="grid grid-cols-3 gap-2 text-center">
+<div class="flex flex-col items-center">
+<div class="w-9 h-9 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center shadow-sm mb-1.5">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<span class="text-[11px] font-bold text-on-surface">256-Bit SSL</span>
+<span class="text-[10px] text-on-surface-variant">Bank-Grade</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-9 h-9 rounded-full bg-surface-container-lowest text-tertiary flex items-center justify-center shadow-sm mb-1.5">
+<span class="material-symbols-outlined text-[18px] icon-filled">workspace_premium</span>
+</div>
+<span class="text-[11px] font-bold text-on-surface">100% Authentic</span>
+<span class="text-[10px] text-on-surface-variant">Cuticle Aligned</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-9 h-9 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center shadow-sm mb-1.5">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+</div>
+<span class="text-[11px] font-bold text-on-surface">24/7 Concierge</span>
+<span class="text-[10px] text-on-surface-variant">WhatsApp Stylist</span>
+</div>
+</div>
+<a href="/contact" class="flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-secondary-container/60 transition-colors shadow-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse shrink-0"></span>
+<span class="text-xs font-semibold">Questions about bundle thickness or lace melt?</span>
+</div>
+<span class="text-primary text-xs font-bold flex items-center gap-0.5 shrink-0 ml-2">Chat <span class="material-symbols-outlined text-[14px]">arrow_forward</span></span>
+</a>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/25 rounded-2xl p-4 text-xs text-on-surface-variant leading-relaxed space-y-2">
+<h3 class="text-xs font-bold uppercase tracking-wider text-on-surface">Owings Mills Dispatch &amp; Buyer Promise</h3>
+<p>Every order is quality-checked in Owings Mills, MD 21117, wrapped inside a signature KenLuxe satin dust bag, and sent straight to <strong class="text-on-surface">kenluxehair@gmail.com</strong> for immediate confirmation. Enjoy complimentary shipping above $250, complimentary overnight luxury courier delivery above $440, 14-day unused exchanges, and direct studio pickup at 4604 Runnymeade Rd. Visit our <a href="/shop" class="text-primary font-semibold hover:underline">full hair shop</a> or <a href="/book" class="text-primary font-semibold hover:underline">book a fitting appointment</a> anytime.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<div id="orderSuccessModal" class="fixed inset-0 z-[85] bg-obsidian/75 backdrop-blur-md hidden items-center justify-center p-4">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-3xl overflow-hidden shadow-2xl text-center">
+<div class="bg-obsidian p-6 flex flex-col items-center gap-3">
+<img src="assets/images/kenluxe-logo.jpg" alt="KenLuxe" class="h-14 w-auto object-contain logo-blend-dark" />
+<div class="w-12 h-12 rounded-full bg-tertiary-container text-obsidian flex items-center justify-center shadow-gold-glow">
+<span class="material-symbols-outlined text-[26px]">check</span>
+</div>
+<h2 class="text-2xl font-headline font-semibold text-white">Order Confirmed!</h2>
+<p id="conf-order-num" class="text-xs font-mono text-tertiary-fixed tracking-widest">ORDER #KL-849201</p>
+</div>
+<div class="p-6 space-y-4">
+<p id="conf-message" class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+Thank you for choosing KenLuxe Hair Extensions! Our Owings Mills Boutique is preparing your luxury pieces with a complimentary satin dust bag.
+</p>
+<div id="conf-summary" class="p-3.5 rounded-xl bg-surface-container-low text-xs text-left space-y-1"></div>
+<div id="conf-email-status" class="px-3.5 py-2.5 rounded-xl bg-secondary-container/50 text-[11px] font-semibold text-primary flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[16px]">mail</span>
+<span id="conf-email-status-text">Dispatching order copy to kenluxehair@gmail.com...</span>
+</div>
+<div class="flex flex-col gap-2 pt-1">
+<button id="conf-whatsapp-link" type="button" class="w-full py-3 rounded-xl btn-gold text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[17px]">chat</span>
+<span>Send Confirmation to WhatsApp Stylist</span>
+</button>
+<a id="conf-mailto-link" href="mailto:kenluxehair@gmail.com" class="w-full py-2.5 rounded-xl bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px]">mail</span>
+<span>Open Order Email Copy</span>
+</a>
+<a href="/shop" class="w-full py-3 rounded-xl bg-surface-container text-on-surface text-xs font-bold uppercase tracking-wider">Continue Shopping</a>
+</div>
+</div>
+</div>
+</div>
+<div id="site-footer"></div>
+<div id="mobile-bottom-nav"></div>
+<script src="js/data.min.js"></script>
+<script src="js/app.min.js"></script>
+<script src="js/page-bag.min.js"></script>
 </body>
 </html>
-
-

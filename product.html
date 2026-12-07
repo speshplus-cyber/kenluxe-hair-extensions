@@ -1,716 +1,344 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Product Details | KenLuxe Hair Extensions</title>
-  <meta name="description" content="Configure your KenLuxe luxury 100% raw virgin hair texture, length, and matching Swiss HD lace closure with 24/7 WhatsApp stylist concierge." />
-  <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#140e0d" />
-  <link rel="canonical" href="https://www.kenluxehair.com/product" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="apple-touch-icon" href="assets/images/kenluxe-logo.jpg" />
-  <link rel="manifest" href="site.webmanifest" />
-  <meta property="og:type" content="product" />
-  <meta property="og:site_name" content="KenLuxe Hair Extensions" />
-  <meta property="og:title" content="KenLuxe Luxury Raw Virgin Hair Extensions" />
-  <meta property="og:description" content="100% cuticle-aligned virgin hair extensions and invisible Swiss HD lace crafted for 2+ years of flawless wear." />
-  <meta property="og:image" content="https://www.kenluxehair.com/assets/images/prod-bodywave-hero.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="css/fonts.min.css" />
-  <link rel="stylesheet" href="css/tailwind-compiled.min.css" />
-  <link rel="stylesheet" href="css/styles.min.css" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Product Details | KenLuxe Hair Extensions</title>
+<meta name="description" content="Configure your KenLuxe luxury 100% raw virgin hair texture, length, and matching Swiss HD lace closure with 24/7 WhatsApp stylist concierge." />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#140e0d" />
+<link rel="canonical" href="https://www.kenluxehair.com/product" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="apple-touch-icon" href="assets/images/kenluxe-logo.jpg" />
+<link rel="manifest" href="site.webmanifest" />
+<meta property="og:type" content="product" />
+<meta property="og:site_name" content="KenLuxe Hair Extensions" />
+<meta property="og:title" content="KenLuxe Luxury Raw Virgin Hair Extensions" />
+<meta property="og:description" content="100% cuticle-aligned virgin hair extensions and invisible Swiss HD lace crafted for 2+ years of flawless wear." />
+<meta property="og:image" content="https://www.kenluxehair.com/assets/images/prod-bodywave-hero.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="css/fonts.min.css" />
+<link rel="stylesheet" href="css/tailwind-compiled.min.css" />
+<link rel="stylesheet" href="css/styles.min.css" />
 </head>
 <body class="bg-surface font-body text-on-surface antialiased flex flex-col min-h-screen">
-  <div id="site-header"></div>
-
-  <main class="flex-1 w-full pt-[94px] lg:pt-[102px] pb-28 lg:pb-12">
-    <div class="max-w-7xl mx-auto px-4 lg:px-8">
-      <!-- Breadcrumb & Utility Strip -->
-      <div class="py-4 flex items-center justify-between text-xs text-on-surface-variant font-medium">
-        <nav class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
-          <a href="/" class="hover:text-primary transition-colors">Home</a>
-          <span class="text-outline-variant">/</span>
-          <a href="/shop" class="hover:text-primary transition-colors">Collections</a>
-          <span class="text-outline-variant">/</span>
-          <span id="pdp-breadcrumb-name" class="text-on-surface font-semibold truncate max-w-[200px] sm:max-w-none">Signature Luxe Body Wave</span>
-        </nav>
-        <div class="flex items-center gap-2 shrink-0 pl-2">
-          <button id="pdp-wishlist-btn" type="button" aria-label="Save to Wishlist" class="w-9 h-9 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-primary active:scale-90 transition-all">
-            <span class="material-symbols-outlined text-[19px]">favorite_border</span>
-          </button>
-          <button id="pdp-share-btn" type="button" aria-label="Share Product" class="w-9 h-9 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface active:scale-90 transition-all">
-            <span class="material-symbols-outlined text-[19px]">share</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 2-Column Editorial PDP Layout -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        <!-- Left Column: Interactive Gallery -->
-        <div class="lg:col-span-6 lg:sticky lg:top-28">
-          <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-surface-container-high shadow-luxe group cursor-pointer" onclick="KenLuxe.openImageLightbox(document.getElementById('main-product-img').src, currentProduct ? currentProduct.name : 'KenLuxe Extension Preview')">
-            <img id="main-product-img" src="assets/images/prod-bodywave-hero.jpg" alt="KenLuxe Product Image" class="w-full h-full object-cover transition-all duration-300 group-hover:scale-[1.02]" />
-            <!-- Badges -->
-            <div class="absolute top-3.5 left-3.5 flex flex-col gap-1.5 items-start">
-              <span id="pdp-badge" class="px-3 py-1 rounded-full bg-obsidian text-surface text-[10px] font-bold tracking-wider uppercase shadow-sm">Bestseller</span>
-              <span class="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold tracking-wide flex items-center gap-1 shadow-sm">
-                <span class="material-symbols-outlined text-[13px]">verified</span>
-                100% Virgin Cuticle Aligned
-              </span>
-            </div>
-            <!-- Zoom Pill -->
-            <button type="button" aria-label="Zoom Image" class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-obsidian/75 hover:bg-obsidian text-tertiary-fixed text-[10px] font-bold flex items-center gap-1 shadow-md backdrop-blur-md">
-              <span class="material-symbols-outlined text-[14px]">zoom_in</span>
-              <span>Zoom</span>
-            </button>
-            <!-- Micro Weft Tag -->
-            <div class="absolute bottom-3.5 right-3.5">
-              <span class="px-3 py-1.5 rounded-full bg-surface/92 backdrop-blur-md text-on-surface text-[11px] font-semibold flex items-center gap-1.5 shadow-sm">
-                <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-                <span id="pdp-tag">HD Ultra Weft</span>
-              </span>
-            </div>
-          </div>
-
-          <!-- Thumbnail Strip -->
-          <div id="thumb-strip" class="flex gap-2.5 mt-3.5 overflow-x-auto pb-1 no-scrollbar"></div>
-        </div>
-
-        <!-- Right Column: Product Configuration & Details -->
-        <div class="lg:col-span-6 flex flex-col gap-5">
-          <!-- Ratings & Title -->
-          <div class="space-y-2">
-            <div class="flex items-center gap-2">
-              <div class="flex text-tertiary">
-                <span class="material-symbols-outlined text-[16px] icon-filled">star</span>
-                <span class="material-symbols-outlined text-[16px] icon-filled">star</span>
-                <span class="material-symbols-outlined text-[16px] icon-filled">star</span>
-                <span class="material-symbols-outlined text-[16px] icon-filled">star</span>
-                <span class="material-symbols-outlined text-[16px] icon-filled">star</span>
-              </div>
-              <span id="pdp-rating" class="text-xs font-bold text-on-surface">5.0</span>
-              <a href="#reviews" id="pdp-reviews-count" class="text-xs text-on-surface-variant hover:text-primary underline-offset-2 hover:underline">(128 verified reviews)</a>
-            </div>
-            <h1 id="pdp-title" class="text-2xl sm:text-3xl font-headline font-semibold tracking-tight text-on-surface leading-tight">
-              Signature Luxe Body Wave Virgin Hair Bundles
-            </h1>
-            <div class="flex items-baseline gap-3 pt-1">
-              <span id="display-price" class="text-2xl sm:text-3xl font-black text-primary tracking-tight">$180.00</span>
-              <span id="pdp-compare-price" class="hidden text-sm line-through text-outline"></span>
-              <span class="text-xs font-medium text-on-surface-variant">USD</span>
-            </div>
-
-            <!-- Buy Now Pay Later Pill -->
-            <div class="p-3 rounded-xl bg-surface-container flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div class="flex items-center gap-1.5 text-on-surface-variant">
-                <span class="material-symbols-outlined text-[18px] text-tertiary">payments</span>
-                <span>or 4 interest-free payments of <strong id="installment-price" class="text-on-surface font-bold">$45.00</strong> with</span>
-              </div>
-              <div class="flex items-center gap-1.5 font-bold text-[10px] tracking-wide text-primary">
-                <span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface uppercase shadow-sm">Klarna</span>
-                <span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface uppercase shadow-sm">Afterpay</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Texture Selector -->
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <label class="text-xs font-bold uppercase tracking-wider text-on-surface">
-                Texture: <span id="selected-texture-name" class="font-semibold text-primary">Body Wave</span>
-              </label>
-              <a href="/about#length-guide" class="text-[11px] text-primary hover:underline flex items-center gap-1 font-semibold">
-                <span class="material-symbols-outlined text-[14px]">tune</span> Texture Guide
-              </a>
-            </div>
-            <div id="texture-buttons" class="grid grid-cols-3 gap-2"></div>
-          </div>
-
-          <!-- Length Selector -->
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <label class="text-xs font-bold uppercase tracking-wider text-on-surface">
-                Select Length: <span id="selected-length-label" class="font-semibold text-primary">20" (Mid-Back)</span>
-              </label>
-              <span class="text-[11px] text-tertiary font-bold flex items-center gap-0.5">
-                <span class="material-symbols-outlined text-[14px]">straighten</span> True to Length
-              </span>
-            </div>
-            <div id="length-pills" class="flex flex-wrap gap-2"></div>
-          </div>
-
-          <!-- Quantity & Stock Status -->
-          <div class="flex items-center justify-between gap-4">
-            <div class="flex flex-col">
-              <span class="text-xs font-bold uppercase tracking-wider text-on-surface mb-1.5">Quantity</span>
-              <div class="flex items-center bg-surface-container rounded-xl p-1 shadow-inner">
-                <button type="button" onclick="changeQty(-1)" aria-label="Decrease quantity" class="w-9 h-9 rounded-lg bg-surface text-on-surface flex items-center justify-center hover:bg-surface-container-high active:scale-95 transition-all">
-                  <span class="material-symbols-outlined text-[16px]">remove</span>
-                </button>
-                <span id="qty-val" class="w-10 text-center text-sm font-bold text-on-surface">1</span>
-                <button type="button" onclick="changeQty(1)" aria-label="Increase quantity" class="w-9 h-9 rounded-lg bg-surface text-on-surface flex items-center justify-center hover:bg-surface-container-high active:scale-95 transition-all">
-                  <span class="material-symbols-outlined text-[16px]">add</span>
-                </button>
-              </div>
-            </div>
-            <div class="flex-1">
-              <div class="p-3 rounded-xl bg-surface-container-low border border-outline-variant/25 flex items-center gap-2.5">
-                <span class="relative flex h-2.5 w-2.5 shrink-0">
-                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span>
-                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-tertiary"></span>
-                </span>
-                <div class="text-xs">
-                  <p class="font-bold text-on-surface leading-tight">In Stock — Owings Mills Studio</p>
-                  <p class="text-[11px] text-on-surface-variant">Ships within 24–48 hours</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Pair & Complete Look Add-on -->
-          <div id="closure-upsell-box" class="p-4 rounded-2xl bg-surface-container-high border border-outline-variant/30 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <img src="assets/images/prod-closure-5x5.jpg" alt="Matching 5x5 HD Lace Closure" class="w-13 h-13 w-12 h-12 rounded-xl object-cover bg-surface shrink-0" />
-              <div>
-                <span class="text-[10px] uppercase font-bold tracking-wider text-tertiary">Pair &amp; Complete Look</span>
-                <p class="text-xs font-bold text-on-surface leading-snug">Matching 5x5 HD Lace Closure (18")</p>
-                <p class="text-xs font-bold text-primary">+$130.00</p>
-              </div>
-            </div>
-            <label class="relative inline-flex items-center cursor-pointer shrink-0">
-              <input id="closure-addon" type="checkbox" onchange="toggleAddon()" class="sr-only peer" />
-              <div class="w-11 h-6 bg-surface-variant rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
-            </label>
-          </div>
-
-          <!-- Primary Action Buttons -->
-          <div class="flex flex-col gap-2.5">
-            <button id="add-to-bag-btn" type="button" onclick="handleAddToBag()" class="w-full py-4 rounded-xl bg-obsidian hover:bg-primary text-tertiary-fixed hover:text-white font-bold tracking-[0.14em] text-xs sm:text-sm uppercase flex items-center justify-center gap-2 shadow-luxe active:scale-[0.98] transition-all">
-              <span class="material-symbols-outlined text-[19px]">local_mall</span>
-              <span id="cta-label">ADD TO BAG — $180.00</span>
-            </button>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <a id="pdp-book-btn" href="/book" class="py-3.5 px-4 rounded-xl btn-gold font-extrabold tracking-wider text-xs uppercase flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98]">
-                <span class="material-symbols-outlined text-[17px]">calendar_month</span>
-                <span>Book Install / Fitting</span>
-              </a>
-              <a id="pdp-whatsapp-btn" href="#" target="_blank" rel="noopener" class="py-3.5 px-4 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-bold tracking-wider text-xs uppercase flex items-center justify-center gap-1.5 border border-outline-variant/40 transition-colors">
-                <span class="material-symbols-outlined text-[17px] text-tertiary">chat</span>
-                <span>Ask Stylist on WhatsApp</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Trust Strip -->
-          <div class="grid grid-cols-3 gap-2.5 text-center">
-            <div class="p-3 rounded-xl bg-surface-container flex flex-col items-center gap-1">
-              <span class="material-symbols-outlined text-primary text-[22px]">local_shipping</span>
-              <span class="text-[11px] font-bold text-on-surface leading-tight">Free Shipping</span>
-              <span class="text-[10px] text-on-surface-variant">Orders over $250</span>
-            </div>
-            <div class="p-3 rounded-xl bg-surface-container flex flex-col items-center gap-1">
-              <span class="material-symbols-outlined text-primary text-[22px]">workspace_premium</span>
-              <span class="text-[11px] font-bold text-on-surface leading-tight">100% Virgin</span>
-              <span class="text-[10px] text-on-surface-variant">Raw unprocessed</span>
-            </div>
-            <a href="/contact" class="p-3 rounded-xl bg-surface-container hover:bg-surface-container-high flex flex-col items-center gap-1 transition-colors">
-              <span class="material-symbols-outlined text-tertiary text-[22px]">chat</span>
-              <span class="text-[11px] font-bold text-on-surface leading-tight">Stylist Help</span>
-              <span class="text-[10px] text-on-surface-variant">WhatsApp 24/7</span>
-            </a>
-          </div>
-
-          <!-- Accordion Details -->
-          <div class="flex flex-col gap-2 pt-1">
-            <details open class="group rounded-xl bg-surface-container p-4">
-              <summary class="flex justify-between items-center cursor-pointer list-none text-xs font-bold uppercase tracking-wider text-on-surface">
-                <span class="flex items-center gap-2">
-                  <span class="material-symbols-outlined text-primary text-[18px]">verified</span>
-                  Product Description &amp; Longevity
-                </span>
-                <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-open:rotate-180 transition-transform">expand_more</span>
-              </summary>
-              <div class="mt-3 text-xs text-on-surface-variant leading-relaxed space-y-2">
-                <p id="pdp-desc">Crafted from 100% single-donor raw virgin human hair with intact cuticles for luminous shine, fluid movement, zero synthetic fillers, and 2–3+ years of reusable longevity.</p>
-                <p><strong class="text-on-surface font-semibold">Longevity:</strong> <span id="pdp-longevity">Safely heat styles up to 450°F, holds curls for days, lifts cleanly to #613 blonde, and maintains thick full ends after washing.</span></p>
-              </div>
-            </details>
-
-            <details class="group rounded-xl bg-surface-container p-4">
-              <summary class="flex justify-between items-center cursor-pointer list-none text-xs font-bold uppercase tracking-wider text-on-surface">
-                <span class="flex items-center gap-2">
-                  <span class="material-symbols-outlined text-primary text-[18px]">view_in_ar</span>
-                  Hair Specifications
-                </span>
-                <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-open:rotate-180 transition-transform">expand_more</span>
-              </summary>
-              <ul id="pdp-specs-list" class="mt-3 text-xs text-on-surface-variant space-y-2"></ul>
-            </details>
-
-            <details class="group rounded-xl bg-surface-container p-4">
-              <summary class="flex justify-between items-center cursor-pointer list-none text-xs font-bold uppercase tracking-wider text-on-surface">
-                <span class="flex items-center gap-2">
-                  <span class="material-symbols-outlined text-primary text-[18px]">spa</span>
-                  Recommended Hair Care Routine
-                </span>
-                <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-open:rotate-180 transition-transform">expand_more</span>
-              </summary>
-              <div class="mt-3 text-xs text-on-surface-variant leading-relaxed space-y-1.5">
-                <p>1. <strong class="text-on-surface">Weekly Co-Wash:</strong> Cleanse with a sulfate-free hydrating conditioner in warm water.</p>
-                <p>2. <strong class="text-on-surface">Detangling:</strong> Always brush gently from ends upward using a wide-tooth comb.</p>
-                <p>3. <strong class="text-on-surface">Heat Protection:</strong> Apply a lightweight serum prior to wand curling or flat ironing (keep under 400°F).</p>
-              </div>
-            </details>
-
-            <details class="group rounded-xl bg-surface-container p-4">
-              <summary class="flex justify-between items-center cursor-pointer list-none text-xs font-bold uppercase tracking-wider text-on-surface">
-                <span class="flex items-center gap-2">
-                  <span class="material-symbols-outlined text-primary text-[18px]">local_shipping</span>
-                  Shipping &amp; Returns Policy
-                </span>
-                <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-open:rotate-180 transition-transform">expand_more</span>
-              </summary>
-              <div class="mt-3 text-xs text-on-surface-variant leading-relaxed space-y-1.5">
-                <p>Express worldwide shipping via FedEx and DHL Express. Orders placed before 2:00 PM EST ship same-day or within 24 hours from our Owings Mills, MD boutique hub (4604 Runnymeade Rd).</p>
-                <p>We honor a <strong class="text-on-surface">14-day unworn exchange policy</strong> while security gold tags remain intact and packaging is unaltered.</p>
-              </div>
-            </details>
-          </div>
-        </div>
-      </div>
-
-      <!-- Customer Hair Diaries & Reviews -->
-      <section id="reviews" class="mt-14 pt-10 border-t border-outline-variant/30">
-        <div class="flex items-center justify-between mb-5">
-          <div>
-            <h2 class="text-2xl sm:text-3xl font-headline font-semibold text-on-surface">Customer Hair Diaries</h2>
-            <p class="text-xs sm:text-sm text-on-surface-variant">Real installs from verified KenLuxe beauty lovers</p>
-          </div>
-          <button type="button" onclick="openReviewModal()" class="px-4 py-2 rounded-xl bg-surface-container hover:bg-primary hover:text-on-primary text-xs font-bold text-primary flex items-center gap-1.5 transition-colors">
-            <span>Write Review</span>
-            <span class="material-symbols-outlined text-[15px]">edit</span>
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Photo Strip -->
-          <div class="lg:col-span-5 grid grid-cols-3 gap-2.5">
-            <div class="aspect-square rounded-xl overflow-hidden bg-surface-container-high relative">
-              <img src="assets/images/diary-1.jpg" alt="26 inch Body Wave Install" class="w-full h-full object-cover" />
-              <span class="absolute bottom-1.5 right-1.5 text-[9px] font-bold bg-obsidian/80 text-white px-2 py-0.5 rounded">26" Install</span>
-            </div>
-            <div class="aspect-square rounded-xl overflow-hidden bg-surface-container-high relative">
-              <img src="assets/images/diary-2.jpg" alt="24 inch Frontal Blend" class="w-full h-full object-cover" />
-              <span class="absolute bottom-1.5 right-1.5 text-[9px] font-bold bg-obsidian/80 text-white px-2 py-0.5 rounded">24" Install</span>
-            </div>
-            <div class="aspect-square rounded-xl overflow-hidden bg-surface-container-high relative">
-              <img src="assets/images/diary-3.jpg" alt="28 inch Bundles" class="w-full h-full object-cover" />
-              <span class="absolute bottom-1.5 right-1.5 text-[9px] font-bold bg-obsidian/80 text-white px-2 py-0.5 rounded">28" Bundles</span>
-            </div>
-          </div>
-
-          <!-- Review Cards -->
-          <div id="pdp-reviews-list" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
-        </div>
-      </section>
-
-      <!-- You May Also Love -->
-      <section class="mt-14 pt-10 border-t border-outline-variant/30">
-        <div class="flex items-end justify-between mb-6">
-          <div>
-            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-tertiary">Complete Your Crown</span>
-            <h2 class="text-2xl sm:text-3xl font-headline font-semibold text-on-surface mt-0.5">Pairs Beautifully With</h2>
-          </div>
-          <a href="/shop" class="text-xs font-bold text-primary hover:underline">View All →</a>
-        </div>
-        <div id="pdp-related-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5"></div>
-      </section>
-
-      <!-- Studio Assurance & Internal Guide -->
-      <section class="mt-12 pt-8 border-t border-outline-variant/25 grid grid-cols-1 md:grid-cols-3 gap-5 text-xs text-on-surface-variant leading-relaxed">
-        <div class="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 space-y-1.5">
-          <h3 class="text-sm font-bold text-on-surface">Cuticle-Aligned Raw Quality</h3>
-          <p>Every bundle, closure, crochet pack, and wig is inspected in Owings Mills, MD for uniform weight, softness, and true-to-length accuracy before shipping in a complimentary KenLuxe satin dust bag. Explore more <a href="/shop?category=bundles" class="text-primary font-semibold hover:underline">raw bundles</a> or <a href="/shop?category=wigs" class="text-primary font-semibold hover:underline">glueless wigs</a>.</p>
-        </div>
-        <div class="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 space-y-1.5">
-          <h3 class="text-sm font-bold text-on-surface">Invisible Lace Melt &amp; Custom Shades</h3>
-          <p>Need custom coloring from our 26 straight shades or ear-to-ear Swiss HD lace prep? Pair your order with a <a href="/shop?category=hd-lace" class="text-primary font-semibold hover:underline">5x5 / 6x6 closure</a>, <a href="/shop?category=frontals" class="text-primary font-semibold hover:underline">13x4 frontal</a>, or browse <a href="/shop?category=crochet" class="text-primary font-semibold hover:underline">pre-separated crochet human hair</a>.</p>
-        </div>
-        <div class="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 space-y-1.5">
-          <h3 class="text-sm font-bold text-on-surface">Owings Mills Studio Fitting &amp; Support</h3>
-          <p>Visit 4604 Runnymeade Rd, Owings Mills, MD 21117 for same-day pickup or reserve a private styling appointment on our <a href="/book" class="text-primary font-semibold hover:underline">booking page</a>. View our <a href="/about#length-guide" class="text-primary font-semibold hover:underline">length guide</a>, reach our <a href="/contact" class="text-primary font-semibold hover:underline">WhatsApp concierge</a>, or browse the <a href="/sitemap" class="text-primary font-semibold hover:underline">catalog index</a>.</p>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <!-- Mobile Sticky Bottom Quick-Buy Bar -->
-  <div class="lg:hidden fixed bottom-0 inset-x-0 p-3 bg-surface/95 backdrop-blur-xl border-t border-outline-variant/30 z-40 flex items-center justify-between gap-3 shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">
-    <div class="flex flex-col">
-      <span class="text-[10px] uppercase font-bold tracking-wider text-on-surface-variant">Total</span>
-      <span id="bottom-bar-price" class="text-lg font-black text-primary">$180.00</span>
-    </div>
-    <button type="button" onclick="handleAddToBag()" class="flex-1 max-w-[260px] py-3.5 px-4 rounded-xl bg-obsidian text-tertiary-fixed font-bold text-xs tracking-widest uppercase flex items-center justify-center gap-1.5 active:scale-95 transition-transform shadow-md">
-      <span class="material-symbols-outlined text-[16px]">shopping_bag</span>
-      <span>Add to Bag</span>
-    </button>
-  </div>
-
-  <!-- Write Review Modal -->
-  <div id="reviewModal" class="fixed inset-0 z-[80] bg-obsidian/60 backdrop-blur-sm hidden items-center justify-center p-4" onclick="closeReviewModal()">
-    <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl p-6 shadow-2xl space-y-4" onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-headline font-semibold text-on-surface">Share Your KenLuxe Install</h3>
-        <button type="button" onclick="closeReviewModal()" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">close</span></button>
-      </div>
-      <form id="reviewForm" class="space-y-3">
-        <input id="rev-name" type="text" required placeholder="Your Name (e.g. Jasmine M.)" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none" />
-        <input id="rev-length" type="text" placeholder="Lengths installed (e.g. 20&quot;, 22&quot;, 24&quot;)" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none" />
-        <textarea id="rev-text" rows="3" required placeholder="How did the hair feel, melt, and style?" class="w-full p-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none resize-none"></textarea>
-        <button type="submit" class="w-full py-3 rounded-xl bg-primary text-on-primary text-xs font-bold uppercase tracking-wider">Submit Verified Review</button>
-      </form>
-    </div>
-  </div>
-
-  <div id="site-footer"></div>
-
-  <script src="js/data.min.js"></script>
-  <script src="js/app.min.js"></script>
-  <script>
-    let currentProduct = null;
-    let selectedLengthObj = null;
-    let selectedTexture = "";
-    let qty = 1;
-    let addonPrice = 0;
-
-    document.addEventListener("DOMContentLoaded", () => {
-      KenLuxe.renderSharedChrome("shop");
-
-      const params = new URLSearchParams(window.location.search);
-      const id = params.get("id") || "signature-body-wave-bundles";
-      currentProduct = KenLuxe.getProductById(id);
-
-      document.title = `${currentProduct.name} | KenLuxe Hair Extensions`;
-      // Dynamic canonical, OG & Product + BreadcrumbList JSON-LD Structured Data
-      const canonUrl = `https://www.kenluxehair.com/product?id=${encodeURIComponent(currentProduct.id)}`;
-      const canonEl = document.querySelector('link[rel="canonical"]');
-      if (canonEl) canonEl.href = canonUrl;
-      const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc && currentProduct.description) metaDesc.setAttribute("content", currentProduct.description.slice(0, 158));
-      const ogTitle = document.querySelector('meta[property="og:title"]');
-      if (ogTitle) ogTitle.setAttribute("content", `${currentProduct.name} — KenLuxe Hair Extensions`);
-      const ogImg = document.querySelector('meta[property="og:image"]');
-      if (ogImg) ogImg.setAttribute("content", `https://www.kenluxehair.com/${currentProduct.image}`);
-
-      const prices = (currentProduct.lengths || [{ price: currentProduct.price }]).map((l) => Number(l.price));
-      const lowPrice = Math.min(...prices);
-      const highPrice = Math.max(...prices);
-      const schemaScript = document.createElement("script");
-      schemaScript.type = "application/ld+json";
-      schemaScript.textContent = JSON.stringify({
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.kenluxehair.com/" },
-              { "@type": "ListItem", "position": 2, "name": "Shop Collection", "item": "https://www.kenluxehair.com/shop" },
-              { "@type": "ListItem", "position": 3, "name": currentProduct.shortName || currentProduct.name, "item": canonUrl }
-            ]
-          },
-          {
-            "@type": "Product",
-            "sku": currentProduct.id,
-            "name": currentProduct.name,
-            "image": [`https://www.kenluxehair.com/${currentProduct.image}`],
-            "description": currentProduct.description,
-            "brand": { "@type": "Brand", "name": "KenLuxe Hair Extensions" },
-            "offers": {
-              "@type": "AggregateOffer",
-              "url": canonUrl,
-              "priceCurrency": "USD",
-              "lowPrice": lowPrice,
-              "highPrice": highPrice,
-              "offerCount": prices.length,
-              "availability": "https://schema.org/InStock",
-              "itemCondition": "https://schema.org/NewCondition"
-            },
-            "aggregateRating": {
-              "@type": "AggregateRating",
-              "ratingValue": currentProduct.rating,
-              "reviewCount": currentProduct.reviews
-            }
-          }
-        ]
-      });
-      document.head.appendChild(schemaScript);
-      document.getElementById("pdp-breadcrumb-name").textContent = currentProduct.shortName || currentProduct.name;
-      document.getElementById("pdp-title").textContent = currentProduct.name;
-      document.getElementById("pdp-rating").textContent = currentProduct.rating.toFixed(1);
-      document.getElementById("pdp-reviews-count").textContent = `(${currentProduct.reviews} verified reviews)`;
-      document.getElementById("pdp-tag").textContent = currentProduct.tag || "HD Ultra Weft";
-      document.getElementById("pdp-desc").textContent = currentProduct.description;
-      document.getElementById("pdp-longevity").textContent = currentProduct.longevity;
-
-      const badgeEl = document.getElementById("pdp-badge");
-      if (currentProduct.badge) {
-        badgeEl.textContent = currentProduct.badge;
-      } else {
-        badgeEl.classList.add("hidden");
-      }
-
-      if (currentProduct.compareAtPrice) {
-        const cmp = document.getElementById("pdp-compare-price");
-        cmp.textContent = KenLuxe.formatMoney(currentProduct.compareAtPrice);
-        cmp.classList.remove("hidden");
-      }
-
-      // Hide closure upsell if user is already viewing a closure or wig
-      if (currentProduct.category === "hd-lace" || currentProduct.category === "wigs") {
-        document.getElementById("closure-upsell-box")?.classList.add("hidden");
-      }
-
-      // Wishlist button setup
-      const wishBtn = document.getElementById("pdp-wishlist-btn");
-      wishBtn.setAttribute("data-wishlist-id", currentProduct.id);
-      wishBtn.addEventListener("click", () => KenLuxe.toggleWishlist(currentProduct.id));
-      if (KenLuxe.isWishlisted(currentProduct.id)) {
-        const icon = wishBtn.querySelector(".material-symbols-outlined");
-        icon.textContent = "favorite";
-        icon.classList.add("icon-filled", "text-error");
-      }
-
-      document.getElementById("pdp-share-btn").addEventListener("click", () => {
-        if (navigator.share) {
-          navigator.share({ title: currentProduct.name, url: window.location.href }).catch(() => {});
-        } else {
-          navigator.clipboard?.writeText(window.location.href);
-          KenLuxe.showToast("Product link copied to clipboard!");
-        }
-      });
-
-      // Gallery
-      const gallery = currentProduct.gallery && currentProduct.gallery.length ? currentProduct.gallery : [currentProduct.image];
-      document.getElementById("main-product-img").src = gallery[0];
-      const thumbStrip = document.getElementById("thumb-strip");
-      thumbStrip.innerHTML = gallery
-        .map(
-          (src, idx) => `
-          <button type="button" onclick="switchGalleryImage('${src}', this)" class="thumb-btn relative shrink-0 w-18 h-18 w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-surface-container shadow-sm transition-all ${
-            idx === 0 ? "ring-2 ring-primary opacity-100" : "opacity-65 hover:opacity-100"
-          }">
-            <img src="${src}" alt="${currentProduct.name} view ${idx + 1}" class="w-full h-full object-cover" />
-          </button>
-        `
-        )
-        .join("");
-
-      // Textures
-      const textures = currentProduct.texturesAvailable || [currentProduct.textureLabel];
-      selectedTexture = textures[0];
-      document.getElementById("selected-texture-name").textContent = selectedTexture;
-      document.getElementById("texture-buttons").innerHTML = textures
-        .map(
-          (t, i) => `
-          <button type="button" onclick="selectTexture('${t}', this)" class="texture-btn py-2.5 px-3 rounded-xl text-xs text-center transition-all ${
-            i === 0
-              ? "bg-primary-container text-on-primary-container font-bold shadow-sm"
-              : "bg-surface-container text-on-surface hover:bg-surface-container-high font-medium"
-          }">${t}</button>
-        `
-        )
-        .join("");
-
-      // Lengths (prefer product.defaultLength when present)
-      const lengths = currentProduct.lengths || [{ size: currentProduct.defaultLength, desc: "Standard", price: currentProduct.price }];
-      const matchedIdx = lengths.findIndex((l) => l.size === currentProduct.defaultLength);
-      const defaultIdx = matchedIdx > -1 ? matchedIdx : Math.min(2, lengths.length - 1);
-      selectedLengthObj = lengths[defaultIdx];
-      document.getElementById("length-pills").innerHTML = lengths
-        .map(
-          (l, idx) => `
-          <button type="button" onclick="selectLength(${idx}, this)" class="length-chip px-3.5 py-2 rounded-xl text-xs text-center transition-all ${
-            idx === defaultIdx
-              ? "bg-primary text-on-primary font-bold shadow-sm"
-              : "bg-surface-container text-on-surface hover:bg-surface-container-high font-medium"
-          }">
-            <span class="block font-bold">${l.size}</span>
-            <span class="text-[10px] ${idx === defaultIdx ? "text-primary-fixed-dim" : "text-on-surface-variant"}">$${l.price}</span>
-          </button>
-        `
-        )
-        .join("");
-
-      // Specs
-      const specs = currentProduct.specs || {};
-      document.getElementById("pdp-specs-list").innerHTML = `
-        <li class="flex justify-between py-1.5 border-b border-outline-variant/30"><span class="text-on-surface font-semibold">Weight / Density</span><span>${specs.weight || "100g ± 5g"}</span></li>
-        <li class="flex justify-between py-1.5 border-b border-outline-variant/30"><span class="text-on-surface font-semibold">Construction</span><span>${specs.weft || "Double Machine Weft"}</span></li>
-        <li class="flex justify-between py-1.5 border-b border-outline-variant/30"><span class="text-on-surface font-semibold">Natural Color</span><span>${specs.color || "Natural 1B"}</span></li>
-        <li class="flex justify-between py-1.5"><span class="text-on-surface font-semibold">Quality Assurance</span><span>${specs.shedding || "Zero tangling"}</span></li>
-      `;
-
-      // Reviews
-      renderReviews();
-
-      // Related Products
-      const related = window.KENLUXE_PRODUCTS.filter((p) => p.id !== currentProduct.id).slice(0, 4);
-      document.getElementById("pdp-related-grid").innerHTML = related.map((p) => KenLuxe.buildProductCard(p, { quickView: false })).join("");
-
-      recalculate();
-
-      document.getElementById("reviewForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const name = document.getElementById("rev-name").value.trim();
-        const len = document.getElementById("rev-length").value.trim() || selectedLengthObj.size;
-        const quote = document.getElementById("rev-text").value.trim();
-        window.KENLUXE_REVIEWS.unshift({
-          name,
-          location: "Verified Client",
-          product: len,
-          rating: 5,
-          avatar: "assets/images/review-1.jpg",
-          quote,
-          date: "Just now"
-        });
-        renderReviews();
-        closeReviewModal();
-        e.target.reset();
-        KenLuxe.showToast("Thank you! Your review has been published.");
-      });
-    });
-
-    function switchGalleryImage(src, btn) {
-      const mainImg = document.getElementById("main-product-img");
-      mainImg.style.opacity = "0.5";
-      setTimeout(() => {
-        mainImg.src = src;
-        mainImg.style.opacity = "1";
-      }, 120);
-      document.querySelectorAll(".thumb-btn").forEach((b) => {
-        b.classList.remove("ring-2", "ring-primary", "opacity-100");
-        b.classList.add("opacity-65");
-      });
-      btn.classList.add("ring-2", "ring-primary", "opacity-100");
-      btn.classList.remove("opacity-65");
-    }
-
-    function selectTexture(texture, btn) {
-      selectedTexture = texture;
-      document.getElementById("selected-texture-name").textContent = texture;
-      document.querySelectorAll(".texture-btn").forEach((b) => {
-        b.className = "texture-btn py-2.5 px-3 rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-high font-medium text-xs text-center transition-all";
-      });
-      btn.className = "texture-btn py-2.5 px-3 rounded-xl bg-primary-container text-on-primary-container font-bold text-xs text-center shadow-sm transition-all";
-      recalculate();
-    }
-
-    function selectLength(idx, btn) {
-      selectedLengthObj = currentProduct.lengths[idx];
-      document.querySelectorAll(".length-chip").forEach((el) => {
-        el.className = "length-chip px-3.5 py-2 rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-high text-xs font-medium text-center transition-all";
-        const sp = el.querySelector("span:nth-child(2)");
-        if (sp) sp.className = "text-[10px] text-on-surface-variant";
-      });
-      btn.className = "length-chip px-3.5 py-2 rounded-xl bg-primary text-on-primary font-bold text-xs text-center shadow-sm transition-all";
-      const sp = btn.querySelector("span:nth-child(2)");
-      if (sp) sp.className = "text-[10px] text-primary-fixed-dim";
-      recalculate();
-    }
-
-    function changeQty(delta) {
-      qty = Math.max(1, Math.min(10, qty + delta));
-      document.getElementById("qty-val").textContent = qty;
-      recalculate();
-    }
-
-    function toggleAddon() {
-      addonPrice = document.getElementById("closure-addon").checked ? 130 : 0;
-      recalculate();
-    }
-
-    function recalculate() {
-      const unitPrice = selectedLengthObj.price;
-      const total = unitPrice * qty + addonPrice;
-      document.getElementById("selected-length-label").textContent = `${selectedLengthObj.size} (${selectedLengthObj.desc})`;
-      document.getElementById("display-price").textContent = KenLuxe.formatMoney(unitPrice);
-      document.getElementById("installment-price").textContent = KenLuxe.formatMoney(total / 4);
-      document.getElementById("cta-label").textContent = `ADD TO BAG — ${KenLuxe.formatMoney(total)}`;
-      document.getElementById("bottom-bar-price").textContent = KenLuxe.formatMoney(total);
-      document.getElementById("pdp-whatsapp-btn").href = KenLuxe.getWhatsAppUrl(
-        `Hello KenLuxe Concierge! I'm interested in ${currentProduct.name} (${selectedTexture}, ${selectedLengthObj.size}, Qty: ${qty}). Could you help me confirm the best match?`
-      );
-      const bookEl = document.getElementById("pdp-book-btn");
-      if (bookEl) bookEl.href = `/book?hair=${encodeURIComponent(currentProduct.shortName || currentProduct.name)}`;
-    }
-
-    function handleAddToBag() {
-      KenLuxe.addToCart(currentProduct.id, {
-        length: selectedLengthObj.size,
-        texture: selectedTexture,
-        price: selectedLengthObj.price,
-        qty,
-        openDrawer: true
-      });
-      if (addonPrice > 0) {
-        KenLuxe.addToCart("hd-lace-closure-5x5", {
-          length: '18"',
-          texture: selectedTexture,
-          price: 130,
-          qty: 1,
-          openDrawer: true
-        });
-      }
-    }
-
-    function handleExpressBuy() {
-      handleAddToBag();
-      setTimeout(() => {
-        window.location.href = "/bag";
-      }, 250);
-    }
-
-    function renderReviews() {
-      const wrap = document.getElementById("pdp-reviews-list");
-      wrap.innerHTML = window.KENLUXE_REVIEWS.slice(0, 4)
-        .map(
-          (r) => `
-          <div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm border border-outline-variant/20 flex flex-col justify-between gap-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5">
-                <img src="${r.avatar}" alt="${r.name}" class="w-9 h-9 rounded-full object-cover bg-surface-container" />
-                <div>
-                  <h3 class="text-xs font-bold text-on-surface">${r.name}</h3>
-                  <span class="text-[10px] text-tertiary flex items-center gap-0.5 font-semibold">
-                    <span class="material-symbols-outlined text-[12px]">verified</span> Verified Buyer • ${r.product}
-                  </span>
-                </div>
-              </div>
-              <div class="flex text-tertiary">
-                ${'<span class="material-symbols-outlined text-[13px] icon-filled">star</span>'.repeat(r.rating)}
-              </div>
-            </div>
-            <p class="text-xs text-on-surface-variant leading-relaxed">“${r.quote}”</p>
-            <span class="text-[10px] text-outline self-end">${r.date}</span>
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    function openReviewModal() {
-      const m = document.getElementById("reviewModal");
-      m.classList.remove("hidden");
-      m.classList.add("flex");
-    }
-    function closeReviewModal() {
-      const m = document.getElementById("reviewModal");
-      m.classList.add("hidden");
-      m.classList.remove("flex");
-    }
-  </script>
+<div id="site-header"></div>
+<main class="flex-1 w-full pt-[94px] lg:pt-[102px] pb-28 lg:pb-12">
+<div class="max-w-7xl mx-auto px-4 lg:px-8">
+<div class="py-4 flex items-center justify-between text-xs text-on-surface-variant font-medium">
+<nav class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
+<a href="/" class="hover:text-primary transition-colors">Home</a>
+<span class="text-outline-variant">/</span>
+<a href="/shop" class="hover:text-primary transition-colors">Collections</a>
+<span class="text-outline-variant">/</span>
+<span id="pdp-breadcrumb-name" class="text-on-surface font-semibold truncate max-w-[200px] sm:max-w-none">Signature Luxe Body Wave</span>
+</nav>
+<div class="flex items-center gap-2 shrink-0 pl-2">
+<button id="pdp-wishlist-btn" type="button" aria-label="Save to Wishlist" class="w-9 h-9 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-primary active:scale-90 transition-all">
+<span class="material-symbols-outlined text-[19px]">favorite_border</span>
+</button>
+<button id="pdp-share-btn" type="button" aria-label="Share Product" class="w-9 h-9 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface active:scale-90 transition-all">
+<span class="material-symbols-outlined text-[19px]">share</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+<div class="lg:col-span-6 lg:sticky lg:top-28">
+<div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-surface-container-high shadow-luxe group cursor-pointer" onclick="KenLuxe.openImageLightbox(document.getElementById('main-product-img').src, currentProduct ? currentProduct.name : 'KenLuxe Extension Preview')">
+<img id="main-product-img" src="assets/images/prod-bodywave-hero.jpg" alt="KenLuxe Product Image" class="w-full h-full object-cover transition-all duration-300 group-hover:scale-[1.02]" />
+<div class="absolute top-3.5 left-3.5 flex flex-col gap-1.5 items-start">
+<span id="pdp-badge" class="px-3 py-1 rounded-full bg-obsidian text-surface text-[10px] font-bold tracking-wider uppercase shadow-sm">Bestseller</span>
+<span class="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold tracking-wide flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[13px]">verified</span>
+100% Virgin Cuticle Aligned
+</span>
+</div>
+<button type="button" aria-label="Zoom Image" class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-obsidian/75 hover:bg-obsidian text-tertiary-fixed text-[10px] font-bold flex items-center gap-1 shadow-md backdrop-blur-md">
+<span class="material-symbols-outlined text-[14px]">zoom_in</span>
+<span>Zoom</span>
+</button>
+<div class="absolute bottom-3.5 right-3.5">
+<span class="px-3 py-1.5 rounded-full bg-surface/92 backdrop-blur-md text-on-surface text-[11px] font-semibold flex items-center gap-1.5 shadow-sm">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span id="pdp-tag">HD Ultra Weft</span>
+</span>
+</div>
+</div>
+<div id="thumb-strip" class="flex gap-2.5 mt-3.5 overflow-x-auto pb-1 no-scrollbar"></div>
+</div>
+<div class="lg:col-span-6 flex flex-col gap-5">
+<div class="space-y-2">
+<div class="flex items-center gap-2">
+<div class="flex text-tertiary">
+<span class="material-symbols-outlined text-[16px] icon-filled">star</span>
+<span class="material-symbols-outlined text-[16px] icon-filled">star</span>
+<span class="material-symbols-outlined text-[16px] icon-filled">star</span>
+<span class="material-symbols-outlined text-[16px] icon-filled">star</span>
+<span class="material-symbols-outlined text-[16px] icon-filled">star</span>
+</div>
+<span id="pdp-rating" class="text-xs font-bold text-on-surface">5.0</span>
+<a href="#reviews" id="pdp-reviews-count" class="text-xs text-on-surface-variant hover:text-primary underline-offset-2 hover:underline">(128 verified reviews)</a>
+</div>
+<h1 id="pdp-title" class="text-2xl sm:text-3xl font-headline font-semibold tracking-tight text-on-surface leading-tight">
+Signature Luxe Body Wave Virgin Hair Bundles
+</h1>
+<div class="flex items-baseline gap-3 pt-1">
+<span id="display-price" class="text-2xl sm:text-3xl font-black text-primary tracking-tight">$180.00</span>
+<span id="pdp-compare-price" class="hidden text-sm line-through text-outline"></span>
+<span class="text-xs font-medium text-on-surface-variant">USD</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container flex flex-wrap items-center justify-between gap-2 text-xs">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-tertiary">payments</span>
+<span>or 4 interest-free payments of <strong id="installment-price" class="text-on-surface font-bold">$45.00</strong> with</span>
+</div>
+<div class="flex items-center gap-1.5 font-bold text-[10px] tracking-wide text-primary">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface uppercase shadow-sm">Klarna</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface uppercase shadow-sm">Afterpay</span>
+</div>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between mb-2">
+<label class="text-xs font-bold uppercase tracking-wider text-on-surface">
+Texture: <span id="selected-texture-name" class="font-semibold text-primary">Body Wave</span>
+</label>
+<a href="/about#length-guide" class="text-[11px] text-primary hover:underline flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[14px]">tune</span> Texture Guide
+</a>
+</div>
+<div id="texture-buttons" class="grid grid-cols-3 gap-2"></div>
+</div>
+<div>
+<div class="flex items-center justify-between mb-2">
+<label class="text-xs font-bold uppercase tracking-wider text-on-surface">
+Select Length: <span id="selected-length-label" class="font-semibold text-primary">20" (Mid-Back)</span>
+</label>
+<span class="text-[11px] text-tertiary font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">straighten</span> True to Length
+</span>
+</div>
+<div id="length-pills" class="flex flex-wrap gap-2"></div>
+</div>
+<div class="flex items-center justify-between gap-4">
+<div class="flex flex-col">
+<span class="text-xs font-bold uppercase tracking-wider text-on-surface mb-1.5">Quantity</span>
+<div class="flex items-center bg-surface-container rounded-xl p-1 shadow-inner">
+<button type="button" onclick="changeQty(-1)" aria-label="Decrease quantity" class="w-9 h-9 rounded-lg bg-surface text-on-surface flex items-center justify-center hover:bg-surface-container-high active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span id="qty-val" class="w-10 text-center text-sm font-bold text-on-surface">1</span>
+<button type="button" onclick="changeQty(1)" aria-label="Increase quantity" class="w-9 h-9 rounded-lg bg-surface text-on-surface flex items-center justify-center hover:bg-surface-container-high active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+<div class="flex-1">
+<div class="p-3 rounded-xl bg-surface-container-low border border-outline-variant/25 flex items-center gap-2.5">
+<span class="relative flex h-2.5 w-2.5 shrink-0">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-tertiary"></span>
+</span>
+<div class="text-xs">
+<p class="font-bold text-on-surface leading-tight">In Stock — Owings Mills Studio</p>
+<p class="text-[11px] text-on-surface-variant">Ships within 24–48 hours</p>
+</div>
+</div>
+</div>
+</div>
+<div id="closure-upsell-box" class="p-4 rounded-2xl bg-surface-container-high border border-outline-variant/30 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<img src="assets/images/prod-closure-5x5.jpg" alt="Matching 5x5 HD Lace Closure" class="w-13 h-13 w-12 h-12 rounded-xl object-cover bg-surface shrink-0" />
+<div>
+<span class="text-[10px] uppercase font-bold tracking-wider text-tertiary">Pair &amp; Complete Look</span>
+<p class="text-xs font-bold text-on-surface leading-snug">Matching 5x5 HD Lace Closure (18")</p>
+<p class="text-xs font-bold text-primary">+$130.00</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input id="closure-addon" type="checkbox" onchange="toggleAddon()" class="sr-only peer" />
+<div class="w-11 h-6 bg-surface-variant rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex flex-col gap-2.5">
+<button id="add-to-bag-btn" type="button" onclick="handleAddToBag()" class="w-full py-4 rounded-xl bg-obsidian hover:bg-primary text-tertiary-fixed hover:text-white font-bold tracking-[0.14em] text-xs sm:text-sm uppercase flex items-center justify-center gap-2 shadow-luxe active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[19px]">local_mall</span>
+<span id="cta-label">ADD TO BAG — $180.00</span>
+</button>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+<a id="pdp-book-btn" href="/book" class="py-3.5 px-4 rounded-xl btn-gold font-extrabold tracking-wider text-xs uppercase flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98]">
+<span class="material-symbols-outlined text-[17px]">calendar_month</span>
+<span>Book Install / Fitting</span>
+</a>
+<button id="pdp-whatsapp-btn" type="button" class="py-3.5 px-4 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-bold tracking-wider text-xs uppercase flex items-center justify-center gap-1.5 border border-outline-variant/40 transition-colors">
+<span class="material-symbols-outlined text-[17px] text-tertiary">chat</span>
+<span>Ask Stylist on WhatsApp</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2.5 text-center">
+<div class="p-3 rounded-xl bg-surface-container flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[22px]">local_shipping</span>
+<span class="text-[11px] font-bold text-on-surface leading-tight">Free Shipping</span>
+<span class="text-[10px] text-on-surface-variant">Orders over $250</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[22px]">workspace_premium</span>
+<span class="text-[11px] font-bold text-on-surface leading-tight">100% Virgin</span>
+<span class="text-[10px] text-on-surface-variant">Raw unprocessed</span>
+</div>
+<a href="/contact" class="p-3 rounded-xl bg-surface-container hover:bg-surface-container-high flex flex-col items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-tertiary text-[22px]">chat</span>
+<span class="text-[11px] font-bold text-on-surface leading-tight">Stylist Help</span>
+<span class="text-[10px] text-on-surface-variant">WhatsApp 24/7</span>
+</a>
+</div>
+<div class="flex flex-col gap-2 pt-1">
+<details open class="group rounded-xl bg-surface-container p-4">
+<summary class="flex justify-between items-center cursor-pointer list-none text-xs font-bold uppercase tracking-wider text-on-surface">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+Product Description &amp; Longevity
+</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="mt-3 text-xs text-on-surface-variant leading-relaxed space-y-2">
+<p id="pdp-desc">Crafted from 100% single-donor raw virgin human hair with intact cuticles for luminous shine, fluid movement, zero synthetic fillers, and 2–3+ years of reusable longevity.</p>
+<p><strong class="text-on-surface font-semibold">Longevity:</strong> <span id="pdp-longevity">Safely heat styles up to 450°F, holds curls for days, lifts cleanly to #613 blonde, and maintains thick full ends after washing.</span></p>
+</div>
+</details>
+<details class="group rounded-xl bg-surface-container p-4">
+<summary class="flex justify-between items-center cursor-pointer list-none text-xs font-bold uppercase tracking-wider text-on-surface">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">view_in_ar</span>
+Hair Specifications
+</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<ul id="pdp-specs-list" class="mt-3 text-xs text-on-surface-variant space-y-2"></ul>
+</details>
+<details class="group rounded-xl bg-surface-container p-4">
+<summary class="flex justify-between items-center cursor-pointer list-none text-xs font-bold uppercase tracking-wider text-on-surface">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">spa</span>
+Recommended Hair Care Routine
+</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="mt-3 text-xs text-on-surface-variant leading-relaxed space-y-1.5">
+<p>1. <strong class="text-on-surface">Weekly Co-Wash:</strong> Cleanse with a sulfate-free hydrating conditioner in warm water.</p>
+<p>2. <strong class="text-on-surface">Detangling:</strong> Always brush gently from ends upward using a wide-tooth comb.</p>
+<p>3. <strong class="text-on-surface">Heat Protection:</strong> Apply a lightweight serum prior to wand curling or flat ironing (keep under 400°F).</p>
+</div>
+</details>
+<details class="group rounded-xl bg-surface-container p-4">
+<summary class="flex justify-between items-center cursor-pointer list-none text-xs font-bold uppercase tracking-wider text-on-surface">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">local_shipping</span>
+Shipping &amp; Returns Policy
+</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="mt-3 text-xs text-on-surface-variant leading-relaxed space-y-1.5">
+<p>Express worldwide shipping via FedEx and DHL Express. Orders placed before 2:00 PM EST ship same-day or within 24 hours from our Owings Mills, MD boutique hub (4604 Runnymeade Rd).</p>
+<p>We honor a <strong class="text-on-surface">14-day unworn exchange policy</strong> while security gold tags remain intact and packaging is unaltered.</p>
+</div>
+</details>
+</div>
+</div>
+</div>
+<section id="reviews" class="mt-14 pt-10 border-t border-outline-variant/30">
+<div class="flex items-center justify-between mb-5">
+<div>
+<h2 class="text-2xl sm:text-3xl font-headline font-semibold text-on-surface">Customer Hair Diaries</h2>
+<p class="text-xs sm:text-sm text-on-surface-variant">Real installs from verified KenLuxe beauty lovers</p>
+</div>
+<button type="button" onclick="openReviewModal()" class="px-4 py-2 rounded-xl bg-surface-container hover:bg-primary hover:text-on-primary text-xs font-bold text-primary flex items-center gap-1.5 transition-colors">
+<span>Write Review</span>
+<span class="material-symbols-outlined text-[15px]">edit</span>
+</button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<div class="lg:col-span-5 grid grid-cols-3 gap-2.5">
+<div class="aspect-square rounded-xl overflow-hidden bg-surface-container-high relative">
+<img src="assets/images/diary-1.jpg" alt="26 inch Body Wave Install" class="w-full h-full object-cover" />
+<span class="absolute bottom-1.5 right-1.5 text-[9px] font-bold bg-obsidian/80 text-white px-2 py-0.5 rounded">26" Install</span>
+</div>
+<div class="aspect-square rounded-xl overflow-hidden bg-surface-container-high relative">
+<img src="assets/images/diary-2.jpg" alt="24 inch Frontal Blend" class="w-full h-full object-cover" />
+<span class="absolute bottom-1.5 right-1.5 text-[9px] font-bold bg-obsidian/80 text-white px-2 py-0.5 rounded">24" Install</span>
+</div>
+<div class="aspect-square rounded-xl overflow-hidden bg-surface-container-high relative">
+<img src="assets/images/diary-3.jpg" alt="28 inch Bundles" class="w-full h-full object-cover" />
+<span class="absolute bottom-1.5 right-1.5 text-[9px] font-bold bg-obsidian/80 text-white px-2 py-0.5 rounded">28" Bundles</span>
+</div>
+</div>
+<div id="pdp-reviews-list" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+</div>
+</section>
+<section class="mt-14 pt-10 border-t border-outline-variant/30">
+<div class="flex items-end justify-between mb-6">
+<div>
+<span class="text-[10px] font-bold uppercase tracking-[0.2em] text-tertiary">Complete Your Crown</span>
+<h2 class="text-2xl sm:text-3xl font-headline font-semibold text-on-surface mt-0.5">Pairs Beautifully With</h2>
+</div>
+<a href="/shop" class="text-xs font-bold text-primary hover:underline">View All →</a>
+</div>
+<div id="pdp-related-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5"></div>
+</section>
+<section class="mt-12 pt-8 border-t border-outline-variant/25 grid grid-cols-1 md:grid-cols-3 gap-5 text-xs text-on-surface-variant leading-relaxed">
+<div class="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 space-y-1.5">
+<h3 class="text-sm font-bold text-on-surface">Cuticle-Aligned Raw Quality</h3>
+<p>Every bundle, closure, crochet pack, and wig is inspected in Owings Mills, MD for uniform weight, softness, and true-to-length accuracy before shipping in a complimentary KenLuxe satin dust bag. Explore more <a href="/shop?category=bundles" class="text-primary font-semibold hover:underline">raw bundles</a> or <a href="/shop?category=wigs" class="text-primary font-semibold hover:underline">glueless wigs</a>.</p>
+</div>
+<div class="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 space-y-1.5">
+<h3 class="text-sm font-bold text-on-surface">Invisible Lace Melt &amp; Custom Shades</h3>
+<p>Need custom coloring from our 26 straight shades or ear-to-ear Swiss HD lace prep? Pair your order with a <a href="/shop?category=hd-lace" class="text-primary font-semibold hover:underline">5x5 / 6x6 closure</a>, <a href="/shop?category=frontals" class="text-primary font-semibold hover:underline">13x4 frontal</a>, or browse <a href="/shop?category=crochet" class="text-primary font-semibold hover:underline">pre-separated crochet human hair</a>.</p>
+</div>
+<div class="p-5 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 space-y-1.5">
+<h3 class="text-sm font-bold text-on-surface">Owings Mills Studio Fitting &amp; Support</h3>
+<p>Visit 4604 Runnymeade Rd, Owings Mills, MD 21117 for same-day pickup or reserve a private styling appointment on our <a href="/book" class="text-primary font-semibold hover:underline">booking page</a>. View our <a href="/about#length-guide" class="text-primary font-semibold hover:underline">length guide</a>, reach our <a href="/contact" class="text-primary font-semibold hover:underline">WhatsApp concierge</a>, or browse the <a href="/sitemap" class="text-primary font-semibold hover:underline">catalog index</a>.</p>
+</div>
+</section>
+<section class="mt-5 p-6 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-on-surface-variant leading-relaxed">
+<div class="space-y-1.5">
+<h3 class="text-sm font-bold text-on-surface">KenLuxe Texture Authenticity, Heat &amp; Wash Routine</h3>
+<p>Every KenLuxe piece is crafted from 100% unprocessed human hair free of synthetic filler, plastic sheen, and harsh acid baths. Before mailing out from Maryland, each bundle weft and Swiss HD lace cap passes double-stitch tension checks and true-length ruler verification. Gently cleanse every two weeks using cold to lukewarm water, smooth leave-in conditioner through mid-shaft to ends, and air-dry on a satin hanger or wig stand so natural waves snap right back without frizz or stiffness.</p>
+</div>
+<div class="space-y-1.5">
+<h3 class="text-sm font-bold text-on-surface">Shipping Speed, Studio Exchanges &amp; Wig Fit Guarantee</h3>
+<p>Orders placed before 2:00 PM EST ship Monday through Saturday with insured courier tracking. Orders over $250 unlock free standard delivery, and VIP orders over $440 upgrade automatically to complimentary express shipping. Need a shade swap, density adjustment, or quick studio cap sizing? Unused hair in original KenLuxe ties and un-cut lace qualifies for hassle-free exchanges within 14 days at our Owings Mills showroom or via priority return mail.</p>
+</div>
+</section>
+</div>
+</main>
+<div class="lg:hidden fixed bottom-0 inset-x-0 p-3 bg-surface/95 backdrop-blur-xl border-t border-outline-variant/30 z-40 flex items-center justify-between gap-3 shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-bold tracking-wider text-on-surface-variant">Total</span>
+<span id="bottom-bar-price" class="text-lg font-black text-primary">$180.00</span>
+</div>
+<button type="button" onclick="handleAddToBag()" class="flex-1 max-w-[260px] py-3.5 px-4 rounded-xl bg-obsidian text-tertiary-fixed font-bold text-xs tracking-widest uppercase flex items-center justify-center gap-1.5 active:scale-95 transition-transform shadow-md">
+<span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+<span>Add to Bag</span>
+</button>
+</div>
+<div id="reviewModal" class="fixed inset-0 z-[80] bg-obsidian/60 backdrop-blur-sm hidden items-center justify-center p-4" onclick="closeReviewModal()">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-2xl p-6 shadow-2xl space-y-4" onclick="event.stopPropagation()">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-headline font-semibold text-on-surface">Share Your KenLuxe Install</h3>
+<button type="button" onclick="closeReviewModal()" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">close</span></button>
+</div>
+<form id="reviewForm" class="space-y-3">
+<input id="rev-name" type="text" required placeholder="Your Name (e.g. Jasmine M.)" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none" />
+<input id="rev-length" type="text" placeholder="Lengths installed (e.g. 20&quot;, 22&quot;, 24&quot;)" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none" />
+<textarea id="rev-text" rows="3" required placeholder="How did the hair feel, melt, and style?" class="w-full p-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none resize-none"></textarea>
+<button type="submit" class="w-full py-3 rounded-xl bg-primary text-on-primary text-xs font-bold uppercase tracking-wider">Submit Verified Review</button>
+</form>
+</div>
+</div>
+<div id="site-footer"></div>
+<script src="js/data.min.js"></script>
+<script src="js/app.min.js"></script>
+<script src="js/page-product.min.js"></script>
 </body>
 </html>
-
-

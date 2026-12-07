@@ -1,603 +1,531 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Admin Portal | KenLuxe Hair Extensions</title>
-  <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#140e0d" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="css/fonts.min.css" />
-  <link rel="stylesheet" href="css/tailwind-compiled.min.css" />
-  <link rel="stylesheet" href="css/styles.min.css" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Admin Portal | KenLuxe Hair Extensions</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#140e0d" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="css/fonts.min.css" />
+<link rel="stylesheet" href="css/tailwind-compiled.min.css" />
+<link rel="stylesheet" href="css/styles.min.css" />
 </head>
 <body class="bg-surface-container-low font-body text-on-surface antialiased min-h-screen">
-
-  <!-- ===================== ADMIN LOGIN SCREEN ===================== -->
-  <section id="admin-login-screen" class="min-h-screen bg-obsidian text-white flex items-center justify-center p-4 relative overflow-hidden">
-    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-primary/30 blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-tertiary-container/20 blur-3xl pointer-events-none"></div>
-
-    <div class="relative z-10 w-full max-w-md bg-[#14111a] border border-tertiary-container/30 rounded-3xl p-7 sm:p-9 shadow-2xl space-y-6">
-      <div class="flex flex-col items-center text-center gap-3">
-        <img src="assets/images/kenluxe-logo.jpg" alt="KenLuxe Hair Extensions" class="h-20 w-auto object-contain logo-blend-dark" />
-        <div>
-          <span class="text-[10px] font-bold uppercase tracking-[0.26em] text-tertiary-fixed">Atelier Command Center</span>
-          <h1 class="text-2xl sm:text-3xl font-headline font-semibold text-white mt-0.5">Admin Sign In</h1>
-          <p class="text-xs text-white/60 mt-1">Manage products, live website content, sales &amp; growth.</p>
-        </div>
-      </div>
-
-      <form id="admin-login-form" class="space-y-4">
-        <div>
-          <label for="login-email" class="block text-[11px] font-bold uppercase tracking-wider text-white/75 mb-1.5">Admin Email</label>
-          <div class="relative">
-            <span class="material-symbols-outlined absolute left-3.5 top-3 text-[18px] text-tertiary-fixed/70">mail</span>
-            <input id="login-email" type="email" required placeholder="admin@kenluxehair.com" class="w-full h-11 pl-10 pr-3.5 rounded-xl bg-white/5 border border-white/15 text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-tertiary-container" />
-          </div>
-        </div>
-
-        <div>
-          <label for="login-password" class="block text-[11px] font-bold uppercase tracking-wider text-white/75 mb-1.5">Password</label>
-          <div class="relative">
-            <span class="material-symbols-outlined absolute left-3.5 top-3 text-[18px] text-tertiary-fixed/70">lock</span>
-            <input id="login-password" type="password" required placeholder="Enter admin password" class="w-full h-11 pl-10 pr-10 rounded-xl bg-white/5 border border-white/15 text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-tertiary-container" />
-            <button type="button" onclick="AdminApp.togglePasswordVis()" aria-label="Toggle Password Visibility" class="absolute right-3 top-2.5 text-white/50 hover:text-white">
-              <span id="login-eye-icon" class="material-symbols-outlined text-[19px]">visibility</span>
-            </button>
-          </div>
-        </div>
-
-        <p id="login-error" class="hidden text-xs text-red-300 bg-red-500/15 border border-red-400/30 rounded-xl px-3.5 py-2"></p>
-
-        <button type="submit" class="w-full h-12 rounded-xl btn-gold text-xs font-extrabold uppercase tracking-[0.18em] flex items-center justify-center gap-2 shadow-gold-glow active:scale-[0.98]">
-          <span class="material-symbols-outlined text-[18px]">verified_user</span>
-          <span>Sign In to Dashboard</span>
-        </button>
-      </form>
-
-      <!-- Demo Credentials Helper -->
-      <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 text-[11px] text-white/70 space-y-2">
-        <div class="flex items-center justify-between">
-          <span class="font-bold text-tertiary-fixed uppercase tracking-wider text-[10px]">Default Admin Access</span>
-          <button type="button" onclick="AdminApp.fillDemoCreds()" class="text-tertiary-fixed hover:underline font-bold">Auto-Fill</button>
-        </div>
-        <div class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-white/85">
-          <span>admin@kenluxehair.com</span>
-          <span>KenLuxe2026!</span>
-        </div>
-      </div>
-
-      <div class="text-center pt-1">
-        <a href="/" class="inline-flex items-center gap-1.5 text-xs text-white/60 hover:text-tertiary-fixed transition-colors">
-          <span class="material-symbols-outlined text-[16px]">arrow_back</span>
-          <span>Return to KenLuxe Storefront</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== ADMIN DASHBOARD SHELL ===================== -->
-  <div id="admin-dashboard" class="hidden min-h-screen flex">
-    <!-- Desktop Sidebar -->
-    <aside id="admin-sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-obsidian text-white flex flex-col border-r border-white/10 -translate-x-full lg:translate-x-0 transition-transform duration-300 shrink-0">
-      <div class="p-5 border-b border-white/10 flex items-center justify-between">
-        <a href="/" class="flex items-center gap-2.5">
-          <img src="assets/images/kenluxe-logo.jpg" alt="KenLuxe" class="h-10 w-auto object-contain logo-blend-dark" />
-          <div class="leading-none">
-            <span class="block text-xs font-bold tracking-[0.2em] uppercase text-white">KenLuxe</span>
-            <span class="block text-[9px] tracking-[0.18em] uppercase text-tertiary-fixed mt-1">Admin Atelier</span>
-          </div>
-        </a>
-        <button type="button" onclick="AdminApp.closeSidebar()" class="lg:hidden text-white/70 hover:text-white">
-          <span class="material-symbols-outlined">close</span>
-        </button>
-      </div>
-
-      <nav class="p-3.5 flex-1 space-y-1 overflow-y-auto" aria-label="Admin Sections">
-        <button type="button" data-tab="overview" onclick="AdminApp.switchTab('overview')" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-semibold transition-all">
-          <span class="material-symbols-outlined text-[20px]">monitoring</span>
-          <span>Sales &amp; Growth</span>
-        </button>
-        <button type="button" data-tab="products" onclick="AdminApp.switchTab('products')" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-semibold transition-all">
-          <span class="material-symbols-outlined text-[20px]">inventory_2</span>
-          <span>Products Catalog</span>
-          <span id="nav-prod-count" class="ml-auto px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-bold">14</span>
-        </button>
-        <button type="button" data-tab="orders" onclick="AdminApp.switchTab('orders')" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-semibold transition-all">
-          <span class="material-symbols-outlined text-[20px]">receipt_long</span>
-          <span>Orders &amp; Sales</span>
-          <span id="nav-order-count" class="ml-auto px-2 py-0.5 rounded-full bg-tertiary-container/25 text-tertiary-fixed text-[10px] font-bold">7</span>
-        </button>
-        <button type="button" data-tab="website" onclick="AdminApp.switchTab('website')" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-semibold transition-all">
-          <span class="material-symbols-outlined text-[20px]">web</span>
-          <span>Website Editor</span>
-        </button>
-        <button type="button" data-tab="promos" onclick="AdminApp.switchTab('promos')" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-semibold transition-all">
-          <span class="material-symbols-outlined text-[20px]">sell</span>
-          <span>VIP Promo Codes</span>
-        </button>
-        <button type="button" data-tab="concierge" onclick="AdminApp.switchTab('concierge')" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-semibold transition-all">
-          <span class="material-symbols-outlined text-[20px]">forum</span>
-          <span>Inquiries &amp; Settings</span>
-        </button>
-      </nav>
-
-      <div class="p-4 border-t border-white/10 space-y-2">
-        <a href="/" target="_blank" class="w-full py-2.5 px-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-tertiary-fixed flex items-center justify-center gap-1.5 transition-colors">
-          <span class="material-symbols-outlined text-[16px]">open_in_new</span>
-          <span>View Live Store</span>
-        </a>
-        <button type="button" onclick="AdminApp.logout()" class="w-full py-2.5 px-3.5 rounded-xl bg-white/5 hover:bg-red-500/20 text-xs font-semibold text-white/75 hover:text-red-200 flex items-center justify-center gap-1.5 transition-colors">
-          <span class="material-symbols-outlined text-[16px]">logout</span>
-          <span>Sign Out</span>
-        </button>
-      </div>
-    </aside>
-
-    <!-- Sidebar Mobile Backdrop -->
-    <div id="admin-sidebar-backdrop" onclick="AdminApp.closeSidebar()" class="fixed inset-0 z-40 bg-obsidian/60 backdrop-blur-sm hidden lg:hidden"></div>
-
-    <!-- Main Workspace -->
-    <div class="flex-1 flex flex-col min-w-0">
-      <!-- Top Bar -->
-      <header class="sticky top-0 z-30 h-16 bg-surface-container-lowest border-b border-outline-variant/30 px-4 lg:px-8 flex items-center justify-between gap-4 shadow-sm">
-        <div class="flex items-center gap-3">
-          <button type="button" onclick="AdminApp.openSidebar()" class="lg:hidden w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-on-surface">
-            <span class="material-symbols-outlined">menu</span>
-          </button>
-          <div>
-            <h2 id="admin-page-title" class="text-base sm:text-lg font-bold text-on-surface leading-tight">Sales &amp; Growth Overview</h2>
-            <p id="admin-page-sub" class="text-[11px] text-on-surface-variant hidden sm:block">Real-time KenLuxe boutique revenue, orders, and storefront performance</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2.5">
-          <button type="button" onclick="AdminApp.openProductModal()" class="px-3.5 py-2 rounded-xl bg-primary hover:bg-on-primary-fixed-variant text-on-primary text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors">
-            <span class="material-symbols-outlined text-[16px]">add</span>
-            <span class="hidden sm:inline">Add Product</span>
-          </button>
-          <a href="/" target="_blank" class="px-3.5 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-bold flex items-center gap-1.5 transition-colors">
-            <span class="material-symbols-outlined text-[16px] text-tertiary">storefront</span>
-            <span class="hidden md:inline">Live Site</span>
-          </a>
-        </div>
-      </header>
-
-      <!-- Dynamic Views Container -->
-      <div class="p-4 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
-
-        <!-- ========== TAB 1: OVERVIEW & GROWTH ========== -->
-        <section id="tab-overview" class="admin-tab space-y-6">
-          <!-- KPI Strip -->
-          <div id="kpi-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5"></div>
-
-          <!-- Charts Row -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <!-- Revenue & Growth Chart -->
-            <div class="lg:col-span-8 bg-surface-container-lowest rounded-2xl p-5 sm:p-6 shadow-sm border border-outline-variant/25 space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <span class="text-[10px] font-bold uppercase tracking-widest text-tertiary">Revenue Velocity</span>
-                  <h3 class="text-lg font-headline font-semibold text-on-surface">Sales &amp; Monthly Growth Trend</h3>
-                </div>
-                <div class="flex items-center gap-1 bg-surface-container p-1 rounded-xl text-[11px] font-bold">
-                  <button type="button" data-range="7d" onclick="AdminApp.setChartRange('7d')" class="chart-range-btn px-3 py-1.5 rounded-lg bg-surface-container-lowest text-primary shadow-sm">7 Days</button>
-                  <button type="button" data-range="30d" onclick="AdminApp.setChartRange('30d')" class="chart-range-btn px-3 py-1.5 rounded-lg text-on-surface-variant">30 Days</button>
-                  <button type="button" data-range="6m" onclick="AdminApp.setChartRange('6m')" class="chart-range-btn px-3 py-1.5 rounded-lg text-on-surface-variant">6 Months</button>
-                </div>
-              </div>
-              <div id="revenue-chart-container" class="w-full overflow-x-auto"></div>
-            </div>
-
-            <!-- Category Sales Breakdown -->
-            <div class="lg:col-span-4 bg-surface-container-lowest rounded-2xl p-5 sm:p-6 shadow-sm border border-outline-variant/25 flex flex-col justify-between gap-4">
-              <div>
-                <span class="text-[10px] font-bold uppercase tracking-widest text-tertiary">Revenue Mix</span>
-                <h3 class="text-lg font-headline font-semibold text-on-surface">Sales by Category</h3>
-                <div id="category-breakdown" class="mt-4 space-y-3.5"></div>
-              </div>
-              <div class="p-3.5 rounded-xl bg-obsidian text-white flex items-center justify-between gap-2">
-                <div>
-                  <p class="text-[10px] uppercase tracking-widest text-tertiary-fixed font-bold">Store Growth</p>
-                  <p class="text-sm font-bold mt-0.5">+28.4% vs last period</p>
-                </div>
-                <span class="material-symbols-outlined text-tertiary-fixed text-[26px]">trending_up</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Bottom Row: Recent Orders + Top Selling Products -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div class="lg:col-span-7 bg-surface-container-lowest rounded-2xl p-5 sm:p-6 shadow-sm border border-outline-variant/25">
-              <div class="flex items-center justify-between mb-4">
-                <h3 class="text-base font-bold text-on-surface">Recent Orders</h3>
-                <button type="button" onclick="AdminApp.switchTab('orders')" class="text-xs font-bold text-primary hover:underline">Manage All →</button>
-              </div>
-              <div id="overview-recent-orders" class="space-y-2.5"></div>
-            </div>
-
-            <div class="lg:col-span-5 bg-surface-container-lowest rounded-2xl p-5 sm:p-6 shadow-sm border border-outline-variant/25">
-              <div class="flex items-center justify-between mb-4">
-                <h3 class="text-base font-bold text-on-surface">Top Performing Styles</h3>
-                <button type="button" onclick="AdminApp.switchTab('products')" class="text-xs font-bold text-primary hover:underline">Catalog →</button>
-              </div>
-              <div id="overview-top-products" class="space-y-3"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ========== TAB 2: PRODUCTS CATALOG CRUD ========== -->
-        <section id="tab-products" class="admin-tab hidden space-y-5">
-          <div class="bg-surface-container-lowest rounded-2xl p-4 sm:p-5 shadow-sm border border-outline-variant/25 flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div class="flex flex-1 items-center gap-2.5">
-              <div class="relative flex-1 max-w-md">
-                <span class="material-symbols-outlined absolute left-3 top-2.5 text-[18px] text-outline">search</span>
-                <input id="admin-prod-search" type="search" placeholder="Search products by name, texture, or category..." class="w-full h-10 pl-9 pr-3 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
-              </div>
-              <select id="admin-prod-cat-filter" class="h-10 px-3 rounded-xl bg-surface-container-low text-xs font-semibold text-on-surface focus:outline-none">
-                <option value="all">All Categories</option>
-                <option value="crochet">Crochet Human Hair</option>
-                <option value="bundles">Bundles</option>
-                <option value="wigs">Boutique &amp; Glueless Wigs</option>
-                <option value="hd-lace">HD Lace Closures</option>
-                <option value="frontals">Frontals</option>
-                <option value="tape-ins">Tape-Ins</option>
-              </select>
-            </div>
-            <button type="button" onclick="AdminApp.openProductModal()" class="h-10 px-4 rounded-xl bg-obsidian hover:bg-primary text-tertiary-fixed hover:text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors shrink-0">
-              <span class="material-symbols-outlined text-[17px]">add_circle</span>
-              <span>Add New Product</span>
-            </button>
-          </div>
-
-          <div class="bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/25 overflow-hidden">
-            <div class="overflow-x-auto">
-              <table class="w-full text-left text-xs">
-                <thead class="bg-surface-container-low border-b border-outline-variant/30 text-[10px] uppercase tracking-wider text-on-surface-variant">
-                  <tr>
-                    <th class="py-3.5 px-4">Product</th>
-                    <th class="py-3.5 px-3">Category</th>
-                    <th class="py-3.5 px-3">Lengths</th>
-                    <th class="py-3.5 px-3">Base Price</th>
-                    <th class="py-3.5 px-3 text-center">Featured</th>
-                    <th class="py-3.5 px-4 text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="admin-products-tbody" class="divide-y divide-outline-variant/20"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- ========== TAB 3: ORDERS & SALES ========== -->
-        <section id="tab-orders" class="admin-tab hidden space-y-5">
-          <div class="bg-surface-container-lowest rounded-2xl p-4 sm:p-5 shadow-sm border border-outline-variant/25 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-xs font-bold text-on-surface">Filter Status:</span>
-              <select id="admin-order-status-filter" onchange="AdminApp.renderOrders()" class="h-9 px-3 rounded-xl bg-surface-container-low text-xs font-semibold focus:outline-none">
-                <option value="all">All Orders</option>
-                <option value="Preparing">Preparing</option>
-                <option value="Shipped">Shipped</option>
-                <option value="Delivered">Delivered</option>
-                <option value="Cancelled">Cancelled</option>
-              </select>
-            </div>
-            <button type="button" onclick="AdminApp.openManualSaleModal()" class="h-10 px-4 rounded-xl btn-gold text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-[17px]">point_of_sale</span>
-              <span>Record Boutique / WhatsApp Sale</span>
-            </button>
-          </div>
-
-          <div class="bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/25 overflow-hidden">
-            <div class="overflow-x-auto">
-              <table class="w-full text-left text-xs">
-                <thead class="bg-surface-container-low border-b border-outline-variant/30 text-[10px] uppercase tracking-wider text-on-surface-variant">
-                  <tr>
-                    <th class="py-3.5 px-4">Order #</th>
-                    <th class="py-3.5 px-3">Customer</th>
-                    <th class="py-3.5 px-3">Items</th>
-                    <th class="py-3.5 px-3">Payment</th>
-                    <th class="py-3.5 px-3">Total</th>
-                    <th class="py-3.5 px-4">Status</th>
-                  </tr>
-                </thead>
-                <tbody id="admin-orders-tbody" class="divide-y divide-outline-variant/20"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- ========== TAB 4: LIVE WEBSITE EDITOR ========== -->
-        <section id="tab-website" class="admin-tab hidden space-y-5">
-          <form id="website-editor-form" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <!-- Hero & Announcement Copy -->
-            <div class="lg:col-span-7 bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/25 space-y-4">
-              <div>
-                <span class="text-[10px] font-bold uppercase tracking-widest text-tertiary">Homepage &amp; Banner</span>
-                <h3 class="text-xl font-headline font-semibold text-on-surface">Live Storefront Copy</h3>
-                <p class="text-xs text-on-surface-variant mt-0.5">Changes published here update your live website immediately across all pages.</p>
-              </div>
-
-              <div>
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Top Announcement Banner</label>
-                <input id="ed-announcement" type="text" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
-              </div>
-
-              <div>
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Brand Tagline</label>
-                <input id="ed-tagline" type="text" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div>
-                  <label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Hero Line 1</label>
-                  <input id="ed-hero-1" type="text" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Italic Accent Word</label>
-                  <input id="ed-hero-accent" type="text" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Hero Line 2 End</label>
-                  <input id="ed-hero-2" type="text" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Hero Description</label>
-                <textarea id="ed-hero-sub" rows="3" class="w-full p-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"></textarea>
-              </div>
-            </div>
-
-            <!-- Contact, Boutique & Shipping Thresholds -->
-            <div class="lg:col-span-5 bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/25 space-y-4 flex flex-col justify-between">
-              <div class="space-y-4">
-                <div>
-                  <span class="text-[10px] font-bold uppercase tracking-widest text-tertiary">Contact &amp; Logistics</span>
-                  <h3 class="text-xl font-headline font-semibold text-on-surface">Boutique &amp; Shipping</h3>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Phone / WhatsApp</label>
-                    <input id="ed-phone" type="text" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
-                  </div>
-                  <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Support Email</label>
-                    <input id="ed-email" type="email" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
-                  </div>
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Boutique Location</label>
-                  <input id="ed-location" type="text" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Studio Hours</label>
-                  <input id="ed-hours" type="text" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                  <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Free Standard ($)</label>
-                    <input id="ed-free-std" type="number" min="0" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
-                  </div>
-                  <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Free Express ($)</label>
-                    <input id="ed-free-exp" type="number" min="0" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
-                  </div>
-                </div>
-              </div>
-
-              <div class="pt-3 flex gap-2.5">
-                <button type="submit" class="flex-1 h-12 rounded-xl bg-primary hover:bg-on-primary-fixed-variant text-on-primary text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 shadow-md transition-colors">
-                  <span class="material-symbols-outlined text-[18px]">publish</span>
-                  <span>Publish Live Changes</span>
-                </button>
-              </div>
-            </div>
-          </form>
-        </section>
-
-        <!-- ========== TAB 5: VIP PROMO CODES ========== -->
-        <section id="tab-promos" class="admin-tab hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div class="lg:col-span-5 bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/25 space-y-4">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-tertiary">Marketing Campaigns</span>
-              <h3 class="text-xl font-headline font-semibold text-on-surface">Create VIP Promo Code</h3>
-            </div>
-            <form id="promo-create-form" class="space-y-3.5">
-              <div>
-                <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Voucher Code</label>
-                <input id="new-promo-code" type="text" required placeholder="e.g. HOLIDAY25" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs font-mono uppercase focus:outline-none focus:ring-2 focus:ring-primary/30" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Discount Percent (%)</label>
-                <input id="new-promo-pct" type="number" min="1" max="80" required placeholder="25" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Campaign Label</label>
-                <input id="new-promo-label" type="text" required placeholder="25% Holiday Flash Sale" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
-              </div>
-              <button type="submit" class="w-full h-11 rounded-xl bg-obsidian hover:bg-primary text-tertiary-fixed hover:text-white text-xs font-bold uppercase tracking-widest transition-colors">Add Live Promo Code</button>
-            </form>
-          </div>
-          <div class="lg:col-span-7 bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/25 space-y-4">
-            <h3 class="text-xl font-headline font-semibold text-on-surface">Active Storefront Vouchers</h3>
-            <div id="admin-promos-list" class="space-y-3"></div>
-          </div>
-        </section>
-
-        <!-- ========== TAB 6: INQUIRIES, SUBSCRIBERS & SECURITY ========== -->
-        <section id="tab-concierge" class="admin-tab hidden space-y-5">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <!-- Concierge Inquiries -->
-            <div class="lg:col-span-7 bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/25 space-y-4">
-              <div class="flex items-center justify-between">
-                <div>
-                  <span class="text-[10px] font-bold uppercase tracking-widest text-tertiary">Contact Page Submissions</span>
-                  <h3 class="text-xl font-headline font-semibold text-on-surface">Client Inquiries</h3>
-                </div>
-                <span id="inquiry-count-pill" class="px-2.5 py-1 rounded-full bg-secondary-container text-primary text-[11px] font-bold">0 Inquiries</span>
-              </div>
-              <div id="admin-inquiries-list" class="space-y-3"></div>
-            </div>
-
-            <!-- Subscribers + Security + Backup -->
-            <div class="lg:col-span-5 space-y-5">
-              <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/25 space-y-3">
-                <div class="flex items-center justify-between">
-                  <h3 class="text-base font-bold text-on-surface">Beauty Circle Subscribers</h3>
-                  <span id="sub-count-pill" class="text-xs font-bold text-primary">0</span>
-                </div>
-                <div id="admin-subscribers-list" class="space-y-2 max-h-44 overflow-y-auto"></div>
-              </div>
-
-              <!-- Security & Password Change -->
-              <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/25 space-y-3">
-                <h3 class="text-base font-bold text-on-surface">Admin Password &amp; Backup</h3>
-                <form id="password-change-form" class="space-y-2.5">
-                  <input id="new-admin-pass" type="password" minlength="6" required placeholder="New Admin Password (min 6 chars)" class="w-full h-10 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none" />
-                  <button type="submit" class="w-full h-10 rounded-xl bg-primary text-on-primary text-xs font-bold uppercase tracking-wider">Update Admin Password</button>
-                </form>
-                <div class="pt-2 border-t border-outline-variant/30 grid grid-cols-2 gap-2">
-                  <button type="button" onclick="AdminApp.exportBackup()" class="py-2.5 px-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-xs font-bold text-on-surface flex items-center justify-center gap-1">
-                    <span class="material-symbols-outlined text-[16px]">download</span> Export JSON
-                  </button>
-                  <button type="button" onclick="AdminApp.resetDefaults()" class="py-2.5 px-3 rounded-xl bg-error-container/60 hover:bg-error-container text-xs font-bold text-on-error-container flex items-center justify-center gap-1">
-                    <span class="material-symbols-outlined text-[16px]">restart_alt</span> Reset Defaults
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================== ADD / EDIT PRODUCT MODAL ===================== -->
-  <div id="product-modal" class="fixed inset-0 z-[80] bg-obsidian/70 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="w-full max-w-2xl bg-surface-container-lowest rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-      <div class="bg-obsidian px-6 py-4 flex items-center justify-between text-white">
-        <div>
-          <span class="text-[10px] uppercase tracking-widest text-tertiary-fixed font-bold">KenLuxe Catalog Manager</span>
-          <h3 id="prod-modal-title" class="text-lg font-headline font-semibold">Add New Product</h3>
-        </div>
-        <button type="button" onclick="AdminApp.closeProductModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
-          <span class="material-symbols-outlined text-[18px]">close</span>
-        </button>
-      </div>
-
-      <form id="product-editor-form" class="p-6 overflow-y-auto space-y-4 flex-1">
-        <input type="hidden" id="pf-id" />
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="sm:col-span-2">
-            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Product Name *</label>
-            <input id="pf-name" type="text" required placeholder="e.g. Raw Burmese Curly Luxury Bundles" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Category *</label>
-            <select id="pf-category" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs font-semibold focus:outline-none">
-              <option value="crochet">Crochet Human Hair</option>
-              <option value="bundles">Raw Virgin Bundles</option>
-              <option value="wigs">Boutique &amp; Glueless Wigs</option>
-              <option value="hd-lace">HD Lace Closures</option>
-              <option value="frontals">Swiss HD Frontals</option>
-              <option value="tape-ins">Skin Weft Tape-Ins</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Texture *</label>
-            <select id="pf-texture" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs font-semibold focus:outline-none">
-              <option value="straight">Straight</option>
-              <option value="body-wave">Body Wave</option>
-              <option value="deep-wave">Deep Wave</option>
-              <option value="water-wave">Water Wave</option>
-              <option value="curly">Curly</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Base Price (USD) *</label>
-            <input id="pf-price" type="number" min="10" step="1" required placeholder="185" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Compare-At Price (Optional)</label>
-            <input id="pf-compare" type="number" min="0" step="1" placeholder="220" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Available Lengths</label>
-            <input id="pf-lengths" type="text" placeholder='16" - 30"' value='16" - 28"' class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Badge Label (Optional)</label>
-            <input id="pf-badge" type="text" placeholder="New Drop, Best Seller, In Studio" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
-          </div>
-        </div>
-
-        <!-- Product Image Picker + Upload -->
-        <div class="p-4 rounded-2xl bg-surface-container-low space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <label class="text-[11px] font-bold uppercase tracking-wider">Product Image</label>
-            <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-primary text-on-primary text-[11px] font-bold flex items-center gap-1 hover:bg-on-primary-fixed-variant">
-              <span class="material-symbols-outlined text-[15px]">upload</span>
-              <span>Upload Photo</span>
-              <input id="pf-image-upload" type="file" accept="image/*" class="hidden" onchange="AdminApp.handleImageUpload(this)" />
-            </label>
-          </div>
-          <div class="flex items-center gap-4">
-            <img id="pf-image-preview" src="assets/images/prod-bodywave-hero.jpg" alt="Preview" class="w-20 h-24 rounded-xl object-cover bg-surface-container shrink-0 border border-outline-variant/40" />
-            <div class="flex-1 space-y-2">
-              <p class="text-[11px] text-on-surface-variant">Or pick from your KenLuxe studio gallery:</p>
-              <div id="pf-gallery-picker" class="flex gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
-              <input id="pf-image-url" type="hidden" value="assets/images/prod-bodywave-hero.jpg" />
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Product Description *</label>
-          <textarea id="pf-desc" rows="3" required placeholder="Describe the hair origin, cuticle alignment, lace melt, and styling versatility..." class="w-full p-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"></textarea>
-        </div>
-
-        <label class="flex items-center gap-2.5 cursor-pointer select-none">
-          <input id="pf-featured" type="checkbox" class="w-4 h-4 accent-primary rounded" />
-          <span class="text-xs font-semibold text-on-surface">Feature on Home Page ("Customer Favourites")</span>
-        </label>
-
-        <div class="flex gap-3 pt-2">
-          <button type="button" onclick="AdminApp.closeProductModal()" class="flex-1 h-11 rounded-xl bg-surface-container text-on-surface text-xs font-bold uppercase tracking-wider">Cancel</button>
-          <button type="submit" class="flex-1 h-11 rounded-xl bg-primary hover:bg-on-primary-fixed-variant text-on-primary text-xs font-bold uppercase tracking-widest shadow-md">Save Product Live</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ===================== MANUAL BOUTIQUE / WHATSAPP SALE MODAL ===================== -->
-  <div id="manual-sale-modal" class="fixed inset-0 z-[80] bg-obsidian/70 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="w-full max-w-md bg-surface-container-lowest rounded-3xl shadow-2xl overflow-hidden">
-      <div class="bg-obsidian px-6 py-4 flex items-center justify-between text-white">
-        <h3 class="text-lg font-headline font-semibold">Record In-Store / WhatsApp Sale</h3>
-        <button type="button" onclick="AdminApp.closeManualSaleModal()" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">close</span></button>
-      </div>
-      <form id="manual-sale-form" class="p-6 space-y-3.5">
-        <input id="ms-customer" type="text" required placeholder="Customer Full Name" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none" />
-        <select id="ms-product" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs font-semibold focus:outline-none"></select>
-        <div class="grid grid-cols-2 gap-3">
-          <input id="ms-qty" type="number" min="1" value="1" required placeholder="Quantity" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none" />
-          <select id="ms-channel" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs font-semibold focus:outline-none">
-            <option value="Boutique Walk-In">Boutique Walk-In</option>
-            <option value="WhatsApp Concierge">WhatsApp Concierge</option>
-            <option value="Zelle / CashApp">Zelle / CashApp</option>
-          </select>
-        </div>
-        <button type="submit" class="w-full h-11 rounded-xl btn-gold text-xs font-extrabold uppercase tracking-wider">Record Sale &amp; Update Revenue</button>
-      </form>
-    </div>
-  </div>
-
-  <script src="js/data.min.js"></script>
-  <script src="js/app.min.js"></script>
-  <script src="js/admin.min.js"></script>
+<section id="admin-login-screen" class="min-h-screen bg-obsidian text-white flex items-center justify-center p-4 relative overflow-hidden">
+<div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-primary/30 blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-tertiary-container/20 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 w-full max-w-md bg-[#14111a] border border-tertiary-container/30 rounded-3xl p-7 sm:p-9 shadow-2xl space-y-6">
+<div class="flex flex-col items-center text-center gap-3">
+<img src="assets/images/kenluxe-logo.jpg" alt="KenLuxe Hair Extensions" class="h-20 w-auto object-contain logo-blend-dark" />
+<div>
+<span class="text-[10px] font-bold uppercase tracking-[0.26em] text-tertiary-fixed">Atelier Command Center</span>
+<h1 class="text-2xl sm:text-3xl font-headline font-semibold text-white mt-0.5">Admin Sign In</h1>
+<p class="text-xs text-white/60 mt-1">Manage products, live website content, sales &amp; growth.</p>
+</div>
+</div>
+<form id="admin-login-form" class="space-y-4">
+<div>
+<label for="login-email" class="block text-[11px] font-bold uppercase tracking-wider text-white/75 mb-1.5">Admin Email</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-3 text-[18px] text-tertiary-fixed/70">mail</span>
+<input id="login-email" type="email" required placeholder="admin@kenluxehair.com" class="w-full h-11 pl-10 pr-3.5 rounded-xl bg-white/5 border border-white/15 text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-tertiary-container" />
+</div>
+</div>
+<div>
+<label for="login-password" class="block text-[11px] font-bold uppercase tracking-wider text-white/75 mb-1.5">Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-3 text-[18px] text-tertiary-fixed/70">lock</span>
+<input id="login-password" type="password" required placeholder="Enter admin password" class="w-full h-11 pl-10 pr-10 rounded-xl bg-white/5 border border-white/15 text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-tertiary-container" />
+<button type="button" onclick="AdminApp.togglePasswordVis()" aria-label="Toggle Password Visibility" class="absolute right-3 top-2.5 text-white/50 hover:text-white">
+<span id="login-eye-icon" class="material-symbols-outlined text-[19px]">visibility</span>
+</button>
+</div>
+</div>
+<p id="login-error" class="hidden text-xs text-red-300 bg-red-500/15 border border-red-400/30 rounded-xl px-3.5 py-2"></p>
+<button type="submit" class="w-full h-12 rounded-xl btn-gold text-xs font-extrabold uppercase tracking-[0.18em] flex items-center justify-center gap-2 shadow-gold-glow active:scale-[0.98]">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span>Sign In to Dashboard</span>
+</button>
+</form>
+<div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 text-[11px] text-white/70 space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-bold text-tertiary-fixed uppercase tracking-wider text-[10px]">Default Admin Access</span>
+<button type="button" onclick="AdminApp.fillDemoCreds()" class="text-tertiary-fixed hover:underline font-bold">Auto-Fill</button>
+</div>
+<div class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-white/85">
+<span>admin@kenluxehair.com</span>
+<span>KenLuxe2026!</span>
+</div>
+</div>
+<div class="text-center pt-1">
+<a href="/" class="inline-flex items-center gap-1.5 text-xs text-white/60 hover:text-tertiary-fixed transition-colors">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>Return to KenLuxe Storefront</span>
+</a>
+</div>
+</div>
+</section>
+<div id="admin-dashboard" class="hidden min-h-screen flex">
+<aside id="admin-sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-obsidian text-white flex flex-col border-r border-white/10 -translate-x-full lg:translate-x-0 transition-transform duration-300 shrink-0">
+<div class="p-5 border-b border-white/10 flex items-center justify-between">
+<a href="/" class="flex items-center gap-2.5">
+<img src="assets/images/kenluxe-logo.jpg" alt="KenLuxe" class="h-10 w-auto object-contain logo-blend-dark" />
+<div class="leading-none">
+<span class="block text-xs font-bold tracking-[0.2em] uppercase text-white">KenLuxe</span>
+<span class="block text-[9px] tracking-[0.18em] uppercase text-tertiary-fixed mt-1">Admin Atelier</span>
+</div>
+</a>
+<button type="button" onclick="AdminApp.closeSidebar()" class="lg:hidden text-white/70 hover:text-white">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<nav class="p-3.5 flex-1 space-y-1 overflow-y-auto" aria-label="Admin Sections">
+<button type="button" data-tab="overview" onclick="AdminApp.switchTab('overview')" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-semibold transition-all">
+<span class="material-symbols-outlined text-[20px]">monitoring</span>
+<span>Sales &amp; Growth</span>
+</button>
+<button type="button" data-tab="products" onclick="AdminApp.switchTab('products')" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-semibold transition-all">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span>Products Catalog</span>
+<span id="nav-prod-count" class="ml-auto px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-bold">14</span>
+</button>
+<button type="button" data-tab="orders" onclick="AdminApp.switchTab('orders')" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-semibold transition-all">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span>Orders &amp; Sales</span>
+<span id="nav-order-count" class="ml-auto px-2 py-0.5 rounded-full bg-tertiary-container/25 text-tertiary-fixed text-[10px] font-bold">7</span>
+</button>
+<button type="button" data-tab="website" onclick="AdminApp.switchTab('website')" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-semibold transition-all">
+<span class="material-symbols-outlined text-[20px]">web</span>
+<span>Website Editor</span>
+</button>
+<button type="button" data-tab="promos" onclick="AdminApp.switchTab('promos')" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-semibold transition-all">
+<span class="material-symbols-outlined text-[20px]">sell</span>
+<span>VIP Promo Codes</span>
+</button>
+<button type="button" data-tab="concierge" onclick="AdminApp.switchTab('concierge')" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-semibold transition-all">
+<span class="material-symbols-outlined text-[20px]">forum</span>
+<span>Inquiries &amp; Settings</span>
+</button>
+</nav>
+<div class="p-4 border-t border-white/10 space-y-2">
+<a href="/" target="_blank" class="w-full py-2.5 px-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-tertiary-fixed flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+<span>View Live Store</span>
+</a>
+<button type="button" onclick="AdminApp.logout()" class="w-full py-2.5 px-3.5 rounded-xl bg-white/5 hover:bg-red-500/20 text-xs font-semibold text-white/75 hover:text-red-200 flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px]">logout</span>
+<span>Sign Out</span>
+</button>
+</div>
+</aside>
+<div id="admin-sidebar-backdrop" onclick="AdminApp.closeSidebar()" class="fixed inset-0 z-40 bg-obsidian/60 backdrop-blur-sm hidden lg:hidden"></div>
+<div class="flex-1 flex flex-col min-w-0">
+<header class="sticky top-0 z-30 h-16 bg-surface-container-lowest border-b border-outline-variant/30 px-4 lg:px-8 flex items-center justify-between gap-4 shadow-sm">
+<div class="flex items-center gap-3">
+<button type="button" onclick="AdminApp.openSidebar()" class="lg:hidden w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div>
+<h2 id="admin-page-title" class="text-base sm:text-lg font-bold text-on-surface leading-tight">Sales &amp; Growth Overview</h2>
+<p id="admin-page-sub" class="text-[11px] text-on-surface-variant hidden sm:block">Real-time KenLuxe boutique revenue, orders, and storefront performance</p>
+</div>
+</div>
+<div class="flex items-center gap-2.5">
+<button type="button" onclick="AdminApp.openProductModal()" class="px-3.5 py-2 rounded-xl bg-primary hover:bg-on-primary-fixed-variant text-on-primary text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span class="hidden sm:inline">Add Product</span>
+</button>
+<a href="/" target="_blank" class="px-3.5 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-bold flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px] text-tertiary">storefront</span>
+<span class="hidden md:inline">Live Site</span>
+</a>
+</div>
+</header>
+<div class="p-4 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+<section id="tab-overview" class="admin-tab space-y-6">
+<div id="kpi-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-2xl p-5 sm:p-6 shadow-sm border border-outline-variant/25 space-y-4">
+<div class="flex flex-wrap items-center justify-between gap-3">
+<div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-tertiary">Revenue Velocity</span>
+<h3 class="text-lg font-headline font-semibold text-on-surface">Sales &amp; Monthly Growth Trend</h3>
+</div>
+<div class="flex items-center gap-1 bg-surface-container p-1 rounded-xl text-[11px] font-bold">
+<button type="button" data-range="7d" onclick="AdminApp.setChartRange('7d')" class="chart-range-btn px-3 py-1.5 rounded-lg bg-surface-container-lowest text-primary shadow-sm">7 Days</button>
+<button type="button" data-range="30d" onclick="AdminApp.setChartRange('30d')" class="chart-range-btn px-3 py-1.5 rounded-lg text-on-surface-variant">30 Days</button>
+<button type="button" data-range="6m" onclick="AdminApp.setChartRange('6m')" class="chart-range-btn px-3 py-1.5 rounded-lg text-on-surface-variant">6 Months</button>
+</div>
+</div>
+<div id="revenue-chart-container" class="w-full overflow-x-auto"></div>
+</div>
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-2xl p-5 sm:p-6 shadow-sm border border-outline-variant/25 flex flex-col justify-between gap-4">
+<div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-tertiary">Revenue Mix</span>
+<h3 class="text-lg font-headline font-semibold text-on-surface">Sales by Category</h3>
+<div id="category-breakdown" class="mt-4 space-y-3.5"></div>
+</div>
+<div class="p-3.5 rounded-xl bg-obsidian text-white flex items-center justify-between gap-2">
+<div>
+<p class="text-[10px] uppercase tracking-widest text-tertiary-fixed font-bold">Store Growth</p>
+<p class="text-sm font-bold mt-0.5">+28.4% vs last period</p>
+</div>
+<span class="material-symbols-outlined text-tertiary-fixed text-[26px]">trending_up</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-2xl p-5 sm:p-6 shadow-sm border border-outline-variant/25">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-base font-bold text-on-surface">Recent Orders</h3>
+<button type="button" onclick="AdminApp.switchTab('orders')" class="text-xs font-bold text-primary hover:underline">Manage All →</button>
+</div>
+<div id="overview-recent-orders" class="space-y-2.5"></div>
+</div>
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-2xl p-5 sm:p-6 shadow-sm border border-outline-variant/25">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-base font-bold text-on-surface">Top Performing Styles</h3>
+<button type="button" onclick="AdminApp.switchTab('products')" class="text-xs font-bold text-primary hover:underline">Catalog →</button>
+</div>
+<div id="overview-top-products" class="space-y-3"></div>
+</div>
+</div>
+</section>
+<section id="tab-products" class="admin-tab hidden space-y-5">
+<div class="bg-surface-container-lowest rounded-2xl p-4 sm:p-5 shadow-sm border border-outline-variant/25 flex flex-col md:flex-row md:items-center justify-between gap-3">
+<div class="flex flex-1 items-center gap-2.5">
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-[18px] text-outline">search</span>
+<input id="admin-prod-search" type="search" placeholder="Search products by name, texture, or category..." class="w-full h-10 pl-9 pr-3 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+<select id="admin-prod-cat-filter" class="h-10 px-3 rounded-xl bg-surface-container-low text-xs font-semibold text-on-surface focus:outline-none">
+<option value="all">All Categories</option>
+<option value="crochet">Crochet Human Hair</option>
+<option value="bundles">Bundles</option>
+<option value="wigs">Boutique &amp; Glueless Wigs</option>
+<option value="hd-lace">HD Lace Closures</option>
+<option value="frontals">Frontals</option>
+<option value="tape-ins">Tape-Ins</option>
+</select>
+</div>
+<button type="button" onclick="AdminApp.openProductModal()" class="h-10 px-4 rounded-xl bg-obsidian hover:bg-primary text-tertiary-fixed hover:text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors shrink-0">
+<span class="material-symbols-outlined text-[17px]">add_circle</span>
+<span>Add New Product</span>
+</button>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/25 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs">
+<thead class="bg-surface-container-low border-b border-outline-variant/30 text-[10px] uppercase tracking-wider text-on-surface-variant">
+<tr>
+<th class="py-3.5 px-4">Product</th>
+<th class="py-3.5 px-3">Category</th>
+<th class="py-3.5 px-3">Lengths</th>
+<th class="py-3.5 px-3">Base Price</th>
+<th class="py-3.5 px-3 text-center">Featured</th>
+<th class="py-3.5 px-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody id="admin-products-tbody" class="divide-y divide-outline-variant/20"></tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tab-orders" class="admin-tab hidden space-y-5">
+<div class="bg-surface-container-lowest rounded-2xl p-4 sm:p-5 shadow-sm border border-outline-variant/25 flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="text-xs font-bold text-on-surface">Filter Status:</span>
+<select id="admin-order-status-filter" onchange="AdminApp.renderOrders()" class="h-9 px-3 rounded-xl bg-surface-container-low text-xs font-semibold focus:outline-none">
+<option value="all">All Orders</option>
+<option value="Preparing">Preparing</option>
+<option value="Shipped">Shipped</option>
+<option value="Delivered">Delivered</option>
+<option value="Cancelled">Cancelled</option>
+</select>
+</div>
+<button type="button" onclick="AdminApp.openManualSaleModal()" class="h-10 px-4 rounded-xl btn-gold text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[17px]">point_of_sale</span>
+<span>Record Boutique / WhatsApp Sale</span>
+</button>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/25 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs">
+<thead class="bg-surface-container-low border-b border-outline-variant/30 text-[10px] uppercase tracking-wider text-on-surface-variant">
+<tr>
+<th class="py-3.5 px-4">Order #</th>
+<th class="py-3.5 px-3">Customer</th>
+<th class="py-3.5 px-3">Items</th>
+<th class="py-3.5 px-3">Payment</th>
+<th class="py-3.5 px-3">Total</th>
+<th class="py-3.5 px-4">Status</th>
+</tr>
+</thead>
+<tbody id="admin-orders-tbody" class="divide-y divide-outline-variant/20"></tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tab-website" class="admin-tab hidden space-y-5">
+<form id="website-editor-form" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/25 space-y-4">
+<div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-tertiary">Homepage &amp; Banner</span>
+<h3 class="text-xl font-headline font-semibold text-on-surface">Live Storefront Copy</h3>
+<p class="text-xs text-on-surface-variant mt-0.5">Changes published here update your live website immediately across all pages.</p>
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Top Announcement Banner</label>
+<input id="ed-announcement" type="text" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Brand Tagline</label>
+<input id="ed-tagline" type="text" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Hero Line 1</label>
+<input id="ed-hero-1" type="text" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Italic Accent Word</label>
+<input id="ed-hero-accent" type="text" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Hero Line 2 End</label>
+<input id="ed-hero-2" type="text" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Hero Description</label>
+<textarea id="ed-hero-sub" rows="3" class="w-full p-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"></textarea>
+</div>
+</div>
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/25 space-y-4 flex flex-col justify-between">
+<div class="space-y-4">
+<div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-tertiary">Contact &amp; Logistics</span>
+<h3 class="text-xl font-headline font-semibold text-on-surface">Boutique &amp; Shipping</h3>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Phone / WhatsApp</label>
+<input id="ed-phone" type="text" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Support Email</label>
+<input id="ed-email" type="email" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Boutique Location</label>
+<input id="ed-location" type="text" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Studio Hours</label>
+<input id="ed-hours" type="text" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Free Standard ($)</label>
+<input id="ed-free-std" type="number" min="0" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Free Express ($)</label>
+<input id="ed-free-exp" type="number" min="0" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+</div>
+</div>
+<div class="pt-3 flex gap-2.5">
+<button type="submit" class="flex-1 h-12 rounded-xl bg-primary hover:bg-on-primary-fixed-variant text-on-primary text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 shadow-md transition-colors">
+<span class="material-symbols-outlined text-[18px]">publish</span>
+<span>Publish Live Changes</span>
+</button>
+</div>
+</div>
+</form>
+</section>
+<section id="tab-promos" class="admin-tab hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/25 space-y-4">
+<div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-tertiary">Marketing Campaigns</span>
+<h3 class="text-xl font-headline font-semibold text-on-surface">Create VIP Promo Code</h3>
+</div>
+<form id="promo-create-form" class="space-y-3.5">
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Voucher Code</label>
+<input id="new-promo-code" type="text" required placeholder="e.g. HOLIDAY25" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs font-mono uppercase focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Discount Percent (%)</label>
+<input id="new-promo-pct" type="number" min="1" max="80" required placeholder="25" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Campaign Label</label>
+<input id="new-promo-label" type="text" required placeholder="25% Holiday Flash Sale" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+<button type="submit" class="w-full h-11 rounded-xl bg-obsidian hover:bg-primary text-tertiary-fixed hover:text-white text-xs font-bold uppercase tracking-widest transition-colors">Add Live Promo Code</button>
+</form>
+</div>
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/25 space-y-4">
+<h3 class="text-xl font-headline font-semibold text-on-surface">Active Storefront Vouchers</h3>
+<div id="admin-promos-list" class="space-y-3"></div>
+</div>
+</section>
+<section id="tab-concierge" class="admin-tab hidden space-y-5">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/25 space-y-4">
+<div class="flex items-center justify-between">
+<div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-tertiary">Contact Page Submissions</span>
+<h3 class="text-xl font-headline font-semibold text-on-surface">Client Inquiries</h3>
+</div>
+<span id="inquiry-count-pill" class="px-2.5 py-1 rounded-full bg-secondary-container text-primary text-[11px] font-bold">0 Inquiries</span>
+</div>
+<div id="admin-inquiries-list" class="space-y-3"></div>
+</div>
+<div class="lg:col-span-5 space-y-5">
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/25 space-y-3">
+<div class="flex items-center justify-between">
+<h3 class="text-base font-bold text-on-surface">Beauty Circle Subscribers</h3>
+<span id="sub-count-pill" class="text-xs font-bold text-primary">0</span>
+</div>
+<div id="admin-subscribers-list" class="space-y-2 max-h-44 overflow-y-auto"></div>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/25 space-y-3">
+<h3 class="text-base font-bold text-on-surface">Admin Password &amp; Backup</h3>
+<form id="password-change-form" class="space-y-2.5">
+<input id="new-admin-pass" type="password" minlength="6" required placeholder="New Admin Password (min 6 chars)" class="w-full h-10 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none" />
+<button type="submit" class="w-full h-10 rounded-xl bg-primary text-on-primary text-xs font-bold uppercase tracking-wider">Update Admin Password</button>
+</form>
+<div class="pt-2 border-t border-outline-variant/30 grid grid-cols-2 gap-2">
+<button type="button" onclick="AdminApp.exportBackup()" class="py-2.5 px-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-xs font-bold text-on-surface flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">download</span> Export JSON
+</button>
+<button type="button" onclick="AdminApp.resetDefaults()" class="py-2.5 px-3 rounded-xl bg-error-container/60 hover:bg-error-container text-xs font-bold text-on-error-container flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">restart_alt</span> Reset Defaults
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<div id="product-modal" class="fixed inset-0 z-[80] bg-obsidian/70 backdrop-blur-sm hidden items-center justify-center p-4">
+<div class="w-full max-w-2xl bg-surface-container-lowest rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+<div class="bg-obsidian px-6 py-4 flex items-center justify-between text-white">
+<div>
+<span class="text-[10px] uppercase tracking-widest text-tertiary-fixed font-bold">KenLuxe Catalog Manager</span>
+<h3 id="prod-modal-title" class="text-lg font-headline font-semibold">Add New Product</h3>
+</div>
+<button type="button" onclick="AdminApp.closeProductModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<form id="product-editor-form" class="p-6 overflow-y-auto space-y-4 flex-1">
+<input type="hidden" id="pf-id" />
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="sm:col-span-2">
+<label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Product Name *</label>
+<input id="pf-name" type="text" required placeholder="e.g. Raw Burmese Curly Luxury Bundles" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Category *</label>
+<select id="pf-category" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs font-semibold focus:outline-none">
+<option value="crochet">Crochet Human Hair</option>
+<option value="bundles">Raw Virgin Bundles</option>
+<option value="wigs">Boutique &amp; Glueless Wigs</option>
+<option value="hd-lace">HD Lace Closures</option>
+<option value="frontals">Swiss HD Frontals</option>
+<option value="tape-ins">Skin Weft Tape-Ins</option>
+</select>
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Texture *</label>
+<select id="pf-texture" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs font-semibold focus:outline-none">
+<option value="straight">Straight</option>
+<option value="body-wave">Body Wave</option>
+<option value="deep-wave">Deep Wave</option>
+<option value="water-wave">Water Wave</option>
+<option value="curly">Curly</option>
+</select>
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Base Price (USD) *</label>
+<input id="pf-price" type="number" min="10" step="1" required placeholder="185" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Compare-At Price (Optional)</label>
+<input id="pf-compare" type="number" min="0" step="1" placeholder="220" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Available Lengths</label>
+<input id="pf-lengths" type="text" placeholder='16" - 30"' value='16" - 28"' class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Badge Label (Optional)</label>
+<input id="pf-badge" type="text" placeholder="New Drop, Best Seller, In Studio" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
+</div>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low space-y-3">
+<div class="flex items-center justify-between gap-2">
+<label class="text-[11px] font-bold uppercase tracking-wider">Product Image</label>
+<label class="cursor-pointer px-3 py-1.5 rounded-lg bg-primary text-on-primary text-[11px] font-bold flex items-center gap-1 hover:bg-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-[15px]">upload</span>
+<span>Upload Photo</span>
+<input id="pf-image-upload" type="file" accept="image/*" class="hidden" onchange="AdminApp.handleImageUpload(this)" />
+</label>
+</div>
+<div class="flex items-center gap-4">
+<img id="pf-image-preview" src="assets/images/prod-bodywave-hero.jpg" alt="Preview" class="w-20 h-24 rounded-xl object-cover bg-surface-container shrink-0 border border-outline-variant/40" />
+<div class="flex-1 space-y-2">
+<p class="text-[11px] text-on-surface-variant">Or pick from your KenLuxe studio gallery:</p>
+<div id="pf-gallery-picker" class="flex gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
+<input id="pf-image-url" type="hidden" value="assets/images/prod-bodywave-hero.jpg" />
+</div>
+</div>
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Product Description *</label>
+<textarea id="pf-desc" rows="3" required placeholder="Describe the hair origin, cuticle alignment, lace melt, and styling versatility..." class="w-full p-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"></textarea>
+</div>
+<label class="flex items-center gap-2.5 cursor-pointer select-none">
+<input id="pf-featured" type="checkbox" class="w-4 h-4 accent-primary rounded" />
+<span class="text-xs font-semibold text-on-surface">Feature on Home Page ("Customer Favourites")</span>
+</label>
+<div class="flex gap-3 pt-2">
+<button type="button" onclick="AdminApp.closeProductModal()" class="flex-1 h-11 rounded-xl bg-surface-container text-on-surface text-xs font-bold uppercase tracking-wider">Cancel</button>
+<button type="submit" class="flex-1 h-11 rounded-xl bg-primary hover:bg-on-primary-fixed-variant text-on-primary text-xs font-bold uppercase tracking-widest shadow-md">Save Product Live</button>
+</div>
+</form>
+</div>
+</div>
+<div id="manual-sale-modal" class="fixed inset-0 z-[80] bg-obsidian/70 backdrop-blur-sm hidden items-center justify-center p-4">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-3xl shadow-2xl overflow-hidden">
+<div class="bg-obsidian px-6 py-4 flex items-center justify-between text-white">
+<h3 class="text-lg font-headline font-semibold">Record In-Store / WhatsApp Sale</h3>
+<button type="button" onclick="AdminApp.closeManualSaleModal()" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">close</span></button>
+</div>
+<form id="manual-sale-form" class="p-6 space-y-3.5">
+<input id="ms-customer" type="text" required placeholder="Customer Full Name" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none" />
+<select id="ms-product" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs font-semibold focus:outline-none"></select>
+<div class="grid grid-cols-2 gap-3">
+<input id="ms-qty" type="number" min="1" value="1" required placeholder="Quantity" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs focus:outline-none" />
+<select id="ms-channel" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low text-xs font-semibold focus:outline-none">
+<option value="Boutique Walk-In">Boutique Walk-In</option>
+<option value="WhatsApp Concierge">WhatsApp Concierge</option>
+<option value="Zelle / CashApp">Zelle / CashApp</option>
+</select>
+</div>
+<button type="submit" class="w-full h-11 rounded-xl btn-gold text-xs font-extrabold uppercase tracking-wider">Record Sale &amp; Update Revenue</button>
+</form>
+</div>
+</div>
+<script src="js/data.min.js"></script>
+<script src="js/app.min.js"></script>
+<script src="js/admin.min.js"></script>
 </body>
 </html>
-
-

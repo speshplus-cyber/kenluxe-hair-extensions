@@ -177,6 +177,10 @@
     return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
   }
 
+  function openWhatsApp(message) {
+    window.open(getWhatsAppUrl(message || "Hello KenLuxe Hair Extensions!"), "_blank", "noopener,noreferrer");
+  }
+
   // --- Toast Notification ---
   let toastTimer = null;
   function showToast(text, icon = "check_circle") {
@@ -282,10 +286,10 @@
                 <span class="material-symbols-outlined text-[15px]">calendar_month</span>
                 <span>Book</span>
               </a>
-              <a href="${getWhatsAppUrl('Hello KenLuxe Hair Extensions! I would love assistance choosing my luxury hair.')}" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" class="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[#25D366]/12 hover:bg-[#25D366] text-[#128C7E] hover:text-white border border-[#25D366]/35 text-[11px] font-bold tracking-wide transition-all">
+              <button type="button" onclick="KenLuxe.openWhatsApp('Hello KenLuxe Hair Extensions! I would love assistance choosing my luxury hair.')" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" class="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[#25D366]/12 hover:bg-[#25D366] text-[#128C7E] hover:text-white border border-[#25D366]/35 text-[11px] font-bold tracking-wide transition-all">
                 <svg viewBox="0 0 32 32" class="w-4 h-4 fill-current shrink-0" aria-hidden="true"><path d="M16.002 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.1 28.9l6.67-1.75a12.75 12.75 0 0 0 6.23 1.62h.01c7.06 0 12.8-5.74 12.8-12.8 0-3.42-1.33-6.64-3.75-9.05A12.72 12.72 0 0 0 16.002 3.2zm0 23.4h-.01a10.6 10.6 0 0 1-5.41-1.48l-.39-.23-3.96 1.04 1.06-3.86-.25-.4a10.58 10.58 0 0 1-1.63-5.67c0-5.85 4.76-10.61 10.61-10.61 2.83 0 5.5 1.1 7.5 3.1a10.54 10.54 0 0 1 3.1 7.51c0 5.85-4.76 10.6-10.62 10.6zm5.82-7.95c-.32-.16-1.88-.93-2.18-1.03-.29-.11-.5-.16-.72.16-.21.32-.82 1.03-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.14 3.09 1.3 3.3.16.21 2.25 3.44 5.45 4.82.76.33 1.36.53 1.82.67.76.24 1.46.21 2.01.13.61-.09 1.88-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/></svg>
                 <span class="hidden xl:inline">WhatsApp</span>
-              </a>
+              </button>
               <button type="button" onclick="KenLuxe.openSearchModal()" aria-label="Search Products" class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container hover:text-primary transition-colors">
                 <span class="material-symbols-outlined text-[22px]">search</span>
               </button>
@@ -320,9 +324,9 @@
                     <span class="material-symbols-outlined text-[16px]">photo_camera</span>
                     <span>@kenluxe_hair</span>
                   </a>
-                  <a href="${getWhatsAppUrl('Hello KenLuxe Hair Extensions!')}" target="_blank" rel="noopener" aria-label="WhatsApp Concierge" class="w-9 h-9 rounded-full bg-white/10 hover:bg-tertiary-container hover:text-obsidian flex items-center justify-center transition-colors">
+                  <button type="button" onclick="KenLuxe.openWhatsApp('Hello KenLuxe Hair Extensions!')" aria-label="WhatsApp Concierge" class="w-9 h-9 rounded-full bg-white/10 hover:bg-tertiary-container hover:text-obsidian flex items-center justify-center transition-colors">
                     <span class="material-symbols-outlined text-[18px]">chat</span>
-                  </a>
+                  </button>
                 </div>
               </div>
 
@@ -365,10 +369,10 @@
                   <span class="material-symbols-outlined text-[16px] text-tertiary-fixed mt-0.5">location_on</span>
                   <span>${window.KENLUXE_BRAND.address || window.KENLUXE_BRAND.location}<br/>${window.KENLUXE_BRAND.hours}</span>
                 </div>
-                <a href="${getWhatsAppUrl('Hello KenLuxe Concierge, I would like assistance choosing my luxury hair.')}" target="_blank" rel="noopener" class="mt-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-tertiary-container text-on-tertiary-container font-bold text-[11px] uppercase tracking-wider hover:brightness-105 transition-all w-fit">
+                <button type="button" onclick="KenLuxe.openWhatsApp('Hello KenLuxe Concierge, I would like assistance choosing my luxury hair.')" class="mt-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-tertiary-container text-on-tertiary-container font-bold text-[11px] uppercase tracking-wider hover:brightness-105 transition-all w-fit">
                   <span class="material-symbols-outlined text-[16px]">chat</span>
                   <span>WhatsApp Stylist</span>
-                </a>
+                </button>
               </div>
             </div>
 
@@ -595,10 +599,10 @@
             </a>
           </nav>
           <div class="mt-auto p-5 bg-surface-container-low border-t border-outline-variant/30 space-y-3">
-            <a href="${getWhatsAppUrl('Hello KenLuxe, I need help picking my hair!')}" target="_blank" rel="noopener" class="w-full py-3 px-4 rounded-xl bg-primary text-on-primary text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm">
+            <button type="button" onclick="KenLuxe.openWhatsApp('Hello KenLuxe, I need help picking my hair!')" class="w-full py-3 px-4 rounded-xl bg-primary text-on-primary text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm">
               <span class="material-symbols-outlined text-[18px] text-tertiary-fixed">chat</span>
               <span>Chat With Stylist</span>
-            </a>
+            </button>
             <p class="text-[11px] text-center text-on-surface-variant">${window.KENLUXE_BRAND.phoneDisplay} • Owings Mills, MD 21117</p>
           </div>
         </aside>
@@ -667,13 +671,12 @@
       </div>
 
       <!-- Floating Global WhatsApp Quick Contact Button -->
-      <a
+      <button
         id="kl-whatsapp-float"
-        href="${getWhatsAppUrl("Hello KenLuxe Hair Extensions! I'm browsing your website and would love help choosing my hair.")}"
-        target="_blank"
-        rel="noopener noreferrer"
+        type="button"
+        onclick="KenLuxe.openWhatsApp('Hello KenLuxe Hair Extensions! I\'m browsing your website and would love help choosing my hair.')"
         aria-label="Chat with KenLuxe on WhatsApp"
-        class="fixed bottom-[74px] lg:bottom-5 right-4 lg:right-5 z-[60] group flex items-center gap-2.5 rounded-full bg-obsidian/95 backdrop-blur-md text-white pl-1.5 pr-1.5 lg:pr-4 py-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.28)] border border-tertiary-container/45 hover:border-tertiary-fixed hover:scale-105 active:scale-95 transition-all duration-300"
+        class="fixed bottom-[74px] lg:bottom-5 right-4 lg:right-5 z-[60] group flex items-center gap-2.5 rounded-full bg-obsidian/95 backdrop-blur-md text-white pl-1.5 pr-1.5 lg:pr-4 py-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.28)] border border-tertiary-container/45 hover:border-tertiary-fixed hover:scale-105 active:scale-95 transition-all duration-300 text-left"
       >
         <span class="relative flex items-center justify-center w-10 h-10 rounded-full bg-[#25D366] text-white shadow-md shrink-0">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#25D366] opacity-35"></span>
@@ -687,7 +690,7 @@
           </span>
           <span class="text-xs font-bold text-white">Chat on WhatsApp</span>
         </span>
-      </a>
+      </button>
     `;
     document.body.appendChild(container);
 
@@ -789,10 +792,10 @@
           <span class="material-symbols-outlined text-[17px]">lock</span>
           <span>Checkout — ${formatMoney(subtotal)}</span>
         </a>
-        <a href="${getWhatsAppUrl(`Hello KenLuxe! I'd like to order from my bag (${count} items, ${formatMoney(subtotal)}): ` + cart.map(i => `${i.qty}x ${i.name} (${i.length})`).join(', '))}" target="_blank" rel="noopener" class="w-full py-2.5 rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-high text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors">
+        <button type="button" onclick="KenLuxe.openWhatsApp('Hello KenLuxe! I would like to order from my bag (' + KenLuxe.getCartCount() + ' items, ' + KenLuxe.formatMoney(KenLuxe.getCartSubtotal()) + ').')" class="w-full py-2.5 rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-high text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors">
           <span class="material-symbols-outlined text-[16px] text-tertiary">chat</span>
           <span>Order via WhatsApp Concierge</span>
-        </a>
+        </button>
       </div>
     `;
   }
@@ -1007,6 +1010,7 @@
     getProductById,
     formatMoney,
     getWhatsAppUrl,
+    openWhatsApp,
     showToast,
     buildProductCard,
     refreshReveals,
