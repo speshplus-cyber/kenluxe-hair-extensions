@@ -14,7 +14,8 @@ window.KENLUXE_BRAND = {
   whatsappNumber: "14435444482",
   email: "kenluxehair@gmail.com",
   orderEmail: "kenluxehair@gmail.com",
-  instagram: "@KenLuxeHair",
+  instagram: "@kenluxe_hair",
+  instagramUrl: "https://www.instagram.com/kenluxe_hair/",
   location: "Owings Mills, MD 21117, USA",
   address: "4604 Runnymeade Rd, Owings Mills, MD 21117, USA",
   hours: "Mon – Sat: 9:00 AM – 8:00 PM EST",
@@ -1387,6 +1388,12 @@ window.KENLUXE_SEED_ORDERS = [
       }
       if (!parsedBrand.email || parsedBrand.email === "info@kenluxehair.com") {
         parsedBrand.email = "kenluxehair@gmail.com";
+      }
+      if (!parsedBrand.instagram || parsedBrand.instagram === "@KenLuxeHair") {
+        parsedBrand.instagram = "@kenluxe_hair";
+      }
+      if (!parsedBrand.instagramUrl || parsedBrand.instagramUrl.includes("KenLuxeHair")) {
+        parsedBrand.instagramUrl = "https://www.instagram.com/kenluxe_hair/";
       }
       if (!parsedBrand.location || parsedBrand.location.includes("Baltimore")) {
         parsedBrand.location = "Owings Mills, MD 21117, USA";

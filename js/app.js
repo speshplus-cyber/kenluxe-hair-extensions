@@ -316,7 +316,7 @@
                   Pure 100% cuticle-aligned virgin hair bundles, invisible Swiss HD lace frontals, and bespoke ready-to-wear boutique wig units crafted to make every woman look luxe and feel confident.
                 </p>
                 <div class="flex items-center gap-3 pt-1">
-                  <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 hover:bg-tertiary-container hover:text-obsidian flex items-center justify-center transition-colors">
+                  <a href="${window.KENLUXE_BRAND.instagramUrl || 'https://www.instagram.com/kenluxe_hair/'}" target="_blank" rel="noopener noreferrer" aria-label="Instagram @kenluxe_hair" title="Follow @kenluxe_hair on Instagram" class="w-9 h-9 rounded-full bg-white/10 hover:bg-tertiary-container hover:text-obsidian flex items-center justify-center transition-colors">
                     <span class="material-symbols-outlined text-[18px]">photo_camera</span>
                   </a>
                   <a href="${getWhatsAppUrl('Hello KenLuxe Hair Extensions!')}" target="_blank" rel="noopener" aria-label="WhatsApp Concierge" class="w-9 h-9 rounded-full bg-white/10 hover:bg-tertiary-container hover:text-obsidian flex items-center justify-center transition-colors">
