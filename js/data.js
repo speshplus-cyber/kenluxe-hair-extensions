@@ -12,10 +12,11 @@ window.KENLUXE_BRAND = {
   phoneDisplay: "+1 (443) 544-4482",
   phoneHref: "tel:+14435444482",
   whatsappNumber: "14435444482",
-  email: "info@kenluxehair.com",
+  email: "kenluxehair@gmail.com",
+  orderEmail: "kenluxehair@gmail.com",
   instagram: "@KenLuxeHair",
-  location: "Baltimore, MD, United States",
-  address: "742 Evergreen Terr, Suite 402, Baltimore, MD 21201",
+  location: "Owings Mills, MD 21117, USA",
+  address: "4604 Runnymeade Rd, Owings Mills, MD 21117, USA",
   hours: "Mon – Sat: 9:00 AM – 8:00 PM EST",
   freeShippingThreshold: 250,
   expressFreeThreshold: 440
@@ -1379,10 +1380,19 @@ window.KENLUXE_SEED_ORDERS = [
     const savedBrand = localStorage.getItem("kenluxe_admin_brand_v1");
     if (savedBrand) {
       const parsedBrand = JSON.parse(savedBrand);
-      // Upgrade old placeholder phone if unchanged by user
+      // Upgrade old placeholder phone / address / email if saved from an earlier build
       if (parsedBrand.phoneDisplay && parsedBrand.phoneDisplay.includes("985-1800")) {
         parsedBrand.phoneDisplay = "+1 (443) 544-4482";
         parsedBrand.whatsappNumber = "14435444482";
+      }
+      if (!parsedBrand.email || parsedBrand.email === "info@kenluxehair.com") {
+        parsedBrand.email = "kenluxehair@gmail.com";
+      }
+      if (!parsedBrand.location || parsedBrand.location.includes("Baltimore")) {
+        parsedBrand.location = "Owings Mills, MD 21117, USA";
+      }
+      if (!parsedBrand.address || parsedBrand.address.includes("742 Evergreen") || parsedBrand.address.includes("21201")) {
+        parsedBrand.address = "4604 Runnymeade Rd, Owings Mills, MD 21117, USA";
       }
       Object.assign(window.KENLUXE_BRAND, parsedBrand);
       if (window.KENLUXE_BRAND.phoneDisplay) {

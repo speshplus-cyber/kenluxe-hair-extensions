@@ -209,7 +209,7 @@
               <div>
                 <label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface mb-1">Appointment Mode</label>
                 <div class="grid grid-cols-2 gap-2">
-                  <button type="button" onclick="selectMode('In-Studio (Baltimore)', this)" class="bk-mode-btn h-11 rounded-xl bg-primary text-on-primary text-xs font-bold">In-Studio</button>
+                  <button type="button" onclick="selectMode('In-Studio (Owings Mills, MD)', this)" class="bk-mode-btn h-11 rounded-xl bg-primary text-on-primary text-xs font-bold">In-Studio</button>
                   <button type="button" onclick="selectMode('WhatsApp Video / Pickup', this)" class="bk-mode-btn h-11 rounded-xl bg-surface-container text-on-surface text-xs font-semibold">Video / Pickup</button>
                 </div>
               </div>
@@ -280,7 +280,7 @@
               </div>
               <div class="flex justify-between gap-2">
                 <span class="text-on-surface-variant">Mode</span>
-                <span id="sum-mode" class="font-semibold text-on-surface">In-Studio (Baltimore)</span>
+                <span id="sum-mode" class="font-semibold text-on-surface">In-Studio (Owings Mills, MD)</span>
               </div>
               <div class="h-px bg-outline-variant/40 my-1"></div>
               <div class="flex justify-between items-baseline">
@@ -350,7 +350,7 @@
       length: '18"',
       date: "",
       time: "10:00 AM",
-      mode: "In-Studio (Baltimore)"
+      mode: "In-Studio (Owings Mills, MD)"
     };
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -381,7 +381,7 @@
       updateHairPreview();
       syncBookingSummary();
 
-      document.getElementById("booking-form").addEventListener("submit", (e) => {
+      document.getElementById("booking-form").addEventListener("submit", async (e) => {
         e.preventDefault();
         const name = document.getElementById("bk-name").value.trim();
         const phone = document.getElementById("bk-phone").value.trim();
@@ -424,7 +424,18 @@
         const modal = document.getElementById("bookingSuccessModal");
         modal.classList.remove("hidden");
         modal.classList.add("flex");
-        KenLuxe.showToast("Appointment reserved!");
+        KenLuxe.showToast("Appointment reserved & emailed!");
+        await KenLuxe.sendEmailNotification(`New KenLuxe Appointment #${ref} — ${bkState.service}`, {
+          "Booking Ref": ref,
+          "Client Name": name,
+          "Phone / WhatsApp": phone,
+          "Client Email": email,
+          "Service": bkState.service,
+          "Hair / Length": `${bkState.hair} (${bkState.length})`,
+          "Appointment Date & Time": `${bkState.date} at ${bkState.time}`,
+          "Mode": bkState.mode,
+          "Notes": notes || "None"
+        });
       });
     });
 

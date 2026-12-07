@@ -365,7 +365,7 @@
                 </a>
                 <div class="flex items-start gap-2 text-white/65">
                   <span class="material-symbols-outlined text-[16px] text-tertiary-fixed mt-0.5">location_on</span>
-                  <span>${window.KENLUXE_BRAND.location}<br/>${window.KENLUXE_BRAND.hours}</span>
+                  <span>${window.KENLUXE_BRAND.address || window.KENLUXE_BRAND.location}<br/>${window.KENLUXE_BRAND.hours}</span>
                 </div>
                 <a href="${getWhatsAppUrl('Hello KenLuxe Concierge, I would like assistance choosing my luxury hair.')}" target="_blank" rel="noopener" class="mt-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-tertiary-container text-on-tertiary-container font-bold text-[11px] uppercase tracking-wider hover:brightness-105 transition-all w-fit">
                   <span class="material-symbols-outlined text-[16px]">chat</span>
@@ -506,6 +506,46 @@
     lb.classList.remove("flex");
   }
 
+  // --- Dispatch Client Orders, Bookings & Inquiries to Owner Gmail ---
+  async function sendEmailNotification(subject, fields = {}) {
+    const targetEmail = (window.KENLUXE_BRAND && (window.KENLUXE_BRAND.orderEmail || window.KENLUXE_BRAND.email)) || "kenluxehair@gmail.com";
+    const lines = Object.entries(fields).map(([k, v]) => `${k}: ${v}`).join("\n");
+    const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines)}`;
+
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          _subject: subject,
+          _template: "table",
+          _captcha: "false",
+          ...fields
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      const ok = res.ok && (data.success === "true" || data.success === true || !data.message || String(data.message).toLowerCase().includes("success") || String(data.message).toLowerCase().includes("activate"));
+      return {
+        ok,
+        targetEmail,
+        mailtoUrl,
+        needsActivation: Boolean(data.message && String(data.message).toLowerCase().includes("activate")),
+        serverMessage: data.message || ""
+      };
+    } catch (err) {
+      return {
+        ok: false,
+        targetEmail,
+        mailtoUrl,
+        needsActivation: false,
+        serverMessage: err?.message || "Network unavailable"
+      };
+    }
+  }
+
   function injectGlobalOverlays() {
     if (document.getElementById("kl-overlays")) return;
     const container = document.createElement("div");
@@ -559,7 +599,7 @@
               <span class="material-symbols-outlined text-[18px] text-tertiary-fixed">chat</span>
               <span>Chat With Stylist</span>
             </a>
-            <p class="text-[11px] text-center text-on-surface-variant">${window.KENLUXE_BRAND.phoneDisplay} • Baltimore, MD</p>
+            <p class="text-[11px] text-center text-on-surface-variant">${window.KENLUXE_BRAND.phoneDisplay} • Owings Mills, MD 21117</p>
           </div>
         </aside>
       </div>
@@ -972,6 +1012,7 @@
     refreshReveals,
     openImageLightbox,
     closeImageLightbox,
+    sendEmailNotification,
     openMobileMenu: () => document.getElementById("kl-mobile-menu")?.classList.remove("hidden"),
     closeMobileMenu: () => document.getElementById("kl-mobile-menu")?.classList.add("hidden"),
     openCartDrawer: () => {

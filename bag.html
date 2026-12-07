@@ -130,7 +130,7 @@
                     <span class="text-[10px] text-primary font-semibold">Concierge Linked</span>
                   </div>
                   <input id="chk-phone" type="tel" placeholder="+1 (443) 000-0000" class="w-full mt-1 bg-surface-container-high text-on-surface text-xs font-medium rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30" />
-                  <p class="text-[10px] text-on-surface-variant mt-1">Our Baltimore VIP Concierge confirms dispatch via SMS/WhatsApp for high-value orders.</p>
+                  <p class="text-[10px] text-on-surface-variant mt-1">Our Owings Mills VIP Concierge confirms dispatch via email, SMS &amp; WhatsApp.</p>
                 </div>
               </div>
             </details>
@@ -144,7 +144,7 @@
                   </div>
                   <div>
                     <h3 class="text-xs font-bold uppercase tracking-wider text-on-surface">2. Shipping Destination</h3>
-                    <p class="text-[11px] text-on-surface-variant">Worldwide Insured Delivery or Baltimore Studio Pickup</p>
+                    <p class="text-[11px] text-on-surface-variant">Worldwide Insured Delivery or Owings Mills Studio Pickup</p>
                   </div>
                 </div>
                 <span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform text-[20px]">expand_more</span>
@@ -157,7 +157,7 @@
                 <div class="grid grid-cols-3 gap-2.5">
                   <div>
                     <label class="text-[10px] uppercase font-bold text-on-surface-variant">City *</label>
-                    <input id="chk-city" required type="text" placeholder="Baltimore" class="w-full mt-1 bg-surface-container-high text-on-surface text-xs font-medium rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30" />
+                    <input id="chk-city" required type="text" placeholder="Owings Mills" class="w-full mt-1 bg-surface-container-high text-on-surface text-xs font-medium rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30" />
                   </div>
                   <div>
                     <label class="text-[10px] uppercase font-bold text-on-surface-variant">State</label>
@@ -165,7 +165,7 @@
                   </div>
                   <div>
                     <label class="text-[10px] uppercase font-bold text-on-surface-variant">ZIP Code</label>
-                    <input id="chk-zip" type="text" placeholder="21201" class="w-full mt-1 bg-surface-container-high text-on-surface text-xs font-medium rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30" />
+                    <input id="chk-zip" type="text" placeholder="21117" class="w-full mt-1 bg-surface-container-high text-on-surface text-xs font-medium rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30" />
                   </div>
                 </div>
               </div>
@@ -209,8 +209,8 @@
                   <div class="flex items-center gap-2.5">
                     <input type="radio" name="shipping-method" value="pickup" onchange="setShippingMethod('pickup')" class="w-4 h-4 accent-primary" />
                     <div>
-                      <p class="text-xs font-bold text-on-surface">Baltimore Boutique Studio Pickup</p>
-                      <p class="text-[11px] text-on-surface-variant">Ready same day • Inspect &amp; match in person</p>
+                      <p class="text-xs font-bold text-on-surface">Owings Mills Boutique Studio Pickup</p>
+                      <p class="text-[11px] text-on-surface-variant">4604 Runnymeade Rd, Owings Mills, MD 21117</p>
                     </div>
                   </div>
                   <span class="text-xs font-bold text-primary">FREE</span>
@@ -358,13 +358,21 @@
       </div>
       <div class="p-6 space-y-4">
         <p id="conf-message" class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-          Thank you for choosing KenLuxe Hair Extensions! Our Baltimore Atelier is preparing your luxury pieces with a complimentary satin dust bag.
+          Thank you for choosing KenLuxe Hair Extensions! Our Owings Mills Boutique is preparing your luxury pieces with a complimentary satin dust bag.
         </p>
         <div id="conf-summary" class="p-3.5 rounded-xl bg-surface-container-low text-xs text-left space-y-1"></div>
-        <div class="flex flex-col gap-2.5 pt-1">
+        <div id="conf-email-status" class="px-3.5 py-2.5 rounded-xl bg-secondary-container/50 text-[11px] font-semibold text-primary flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[16px]">mail</span>
+          <span id="conf-email-status-text">Dispatching order copy to kenluxehair@gmail.com...</span>
+        </div>
+        <div class="flex flex-col gap-2 pt-1">
           <a id="conf-whatsapp-link" href="#" target="_blank" rel="noopener" class="w-full py-3 rounded-xl btn-gold text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2">
             <span class="material-symbols-outlined text-[17px]">chat</span>
             <span>Send Confirmation to WhatsApp Stylist</span>
+          </a>
+          <a id="conf-mailto-link" href="mailto:kenluxehair@gmail.com" class="w-full py-2.5 rounded-xl bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors">
+            <span class="material-symbols-outlined text-[16px]">mail</span>
+            <span>Open Order Email Copy</span>
           </a>
           <a href="shop.html" class="w-full py-3 rounded-xl bg-surface-container text-on-surface text-xs font-bold uppercase tracking-wider">Continue Shopping</a>
         </div>
@@ -510,7 +518,7 @@
                 <div class="flex items-center justify-between pt-3">
                   <span class="text-sm font-black text-primary">${KenLuxe.formatMoney(item.price * item.qty)}</span>
                   <div class="flex items-center rounded-xl bg-surface-container px-1.5 py-1 gap-2.5 shadow-inner">
-                    <button type="button" onclick="KenLuxe.updateCartQty('${item.cartKey.replace(/'/g, "\\'")}', -1)" class="w-6 h-6 flex items-center justify-center font-bold text-on-surface hover:text-primary">âˆ’</button>
+                    <button type="button" onclick="KenLuxe.updateCartQty('${item.cartKey.replace(/'/g, "\\'")}', -1)" class="w-6 h-6 flex items-center justify-center font-bold text-on-surface hover:text-primary">−</button>
                     <span class="text-xs font-bold min-w-[16px] text-center">${item.qty}</span>
                     <button type="button" onclick="KenLuxe.updateCartQty('${item.cartKey.replace(/'/g, "\\'")}', 1)" class="w-6 h-6 flex items-center justify-center font-bold text-on-surface hover:text-primary">+</button>
                   </div>
@@ -560,7 +568,7 @@
       completeCheckout(selectedPaymentMethod);
     }
 
-    function completeCheckout(method) {
+    async function completeCheckout(method) {
       const cart = KenLuxe.getCart();
       if (cart.length === 0) return;
       const subtotal = KenLuxe.getCartSubtotal();
@@ -569,9 +577,17 @@
       const orderNumber = `KL-${Math.floor(100000 + Math.random() * 900000)}`;
       const fname = document.getElementById("chk-fname").value.trim() || "VIP";
       const lname = document.getElementById("chk-lname").value.trim() || "Client";
-      const email = document.getElementById("chk-email").value.trim() || "client@kenluxehair.com";
-      const phone = document.getElementById("chk-phone").value.trim() || "+1 (443) 544-4482";
+      const email = document.getElementById("chk-email").value.trim() || "Not provided";
+      const phone = document.getElementById("chk-phone").value.trim() || "Not provided";
+      const street = document.getElementById("chk-address").value.trim();
+      const city = document.getElementById("chk-city").value.trim();
+      const stateVal = document.getElementById("chk-state").value.trim();
+      const zip = document.getElementById("chk-zip").value.trim();
+      const fullShippingAddress = shippingMethod === "pickup"
+        ? "Boutique Studio Pickup (4604 Runnymeade Rd, Owings Mills, MD 21117, USA)"
+        : ([street, city, stateVal, zip].filter(Boolean).join(", ") || "Express Checkout / Address to be confirmed");
       const now = new Date();
+      const itemsText = cart.map((i) => `${i.qty}x ${i.name} (${i.length}, ${i.texture}) - ${KenLuxe.formatMoney(i.price * i.qty)}`).join(" | ");
 
       KenLuxe.saveOrder({
         orderNumber,
@@ -580,6 +596,7 @@
         customer: `${fname} ${lname}`.trim(),
         email,
         phone,
+        shippingAddress: fullShippingAddress,
         items: cart.map((i) => ({
           name: i.name,
           length: i.length,
@@ -594,20 +611,51 @@
       });
 
       document.getElementById("conf-order-num").textContent = `ORDER #${orderNumber}`;
-      document.getElementById("conf-message").textContent = `Thank you, ${fname}! Your KenLuxe order is confirmed and queued at our Baltimore Boutique for quality inspection and satin-bag packaging.`;
+      document.getElementById("conf-message").textContent = `Thank you, ${fname}! Your KenLuxe order is confirmed and queued at our Owings Mills Boutique (4604 Runnymeade Rd) for inspection and luxury satin-bag packaging.`;
       document.getElementById("conf-summary").innerHTML = `
         <div class="flex justify-between"><span class="text-on-surface-variant">Items</span><span class="font-bold">${count} Luxury Pieces</span></div>
         <div class="flex justify-between"><span class="text-on-surface-variant">Payment</span><span class="font-bold">${method}</span></div>
         <div class="flex justify-between"><span class="text-on-surface-variant">Total Paid</span><span class="font-black text-primary">${KenLuxe.formatMoney(totals.total)}</span></div>
       `;
       document.getElementById("conf-whatsapp-link").href = KenLuxe.getWhatsAppUrl(
-        `Hello KenLuxe! I just placed Order #${orderNumber} (${count} pieces, ${KenLuxe.formatMoney(totals.total)}) via ${method}.`
+        `Hello KenLuxe! I just placed Order #${orderNumber} (${count} pieces, ${KenLuxe.formatMoney(totals.total)}) via ${method}.\nItems: ${itemsText}\nDelivery: ${fullShippingAddress}`
       );
+
+      const statusBox = document.getElementById("conf-email-status");
+      const statusText = document.getElementById("conf-email-status-text");
+      const mailtoEl = document.getElementById("conf-mailto-link");
+      if (statusText) statusText.textContent = "Sending order details to kenluxehair@gmail.com...";
 
       KenLuxe.clearCart();
       const modal = document.getElementById("orderSuccessModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
+
+      const mailRes = await KenLuxe.sendEmailNotification(`New KenLuxe Order #${orderNumber} — ${KenLuxe.formatMoney(totals.total)}`, {
+        "Order Number": orderNumber,
+        "Customer Name": `${fname} ${lname}`.trim(),
+        "Customer Email": email,
+        "Customer Phone": phone,
+        "Shipping / Pickup": fullShippingAddress,
+        "Delivery Method": shippingMethod.toUpperCase(),
+        "Payment Method": method,
+        "Ordered Items": itemsText,
+        "Promo Applied": appliedPromo ? `${appliedPromo.code} (-${KenLuxe.formatMoney(totals.discount)})` : "None",
+        "Total Paid": KenLuxe.formatMoney(totals.total)
+      });
+
+      if (mailtoEl && mailRes.mailtoUrl) mailtoEl.href = mailRes.mailtoUrl;
+      if (statusText && statusBox) {
+        if (mailRes.ok) {
+          statusText.textContent = mailRes.needsActivation
+            ? "Activation notice sent to kenluxehair@gmail.com (confirm once to receive all orders)."
+            : "Order details automatically sent to kenluxehair@gmail.com!";
+          statusBox.className = "px-3.5 py-2.5 rounded-xl bg-emerald-100 text-[11px] font-semibold text-emerald-800 flex items-center justify-center gap-2";
+        } else {
+          statusText.textContent = "Order saved in Admin! Tap 'Open Order Email Copy' below to send via your mail app.";
+          statusBox.className = "px-3.5 py-2.5 rounded-xl bg-tertiary-fixed/60 text-[11px] font-semibold text-on-tertiary-fixed flex items-center justify-center gap-2";
+        }
+      }
     }
   </script>
 </body>
