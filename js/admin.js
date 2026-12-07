@@ -302,21 +302,21 @@
       <svg viewBox="0 0 ${W} ${H}" class="w-full h-56 select-none">
         <defs>
           <linearGradient id="klAreaGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#4f378a" stop-opacity="0.32" />
-            <stop offset="100%" stop-color="#4f378a" stop-opacity="0.02" />
+            <stop offset="0%" stop-color="#7c1d3a" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="#7c1d3a" stop-opacity="0.02" />
           </linearGradient>
         </defs>
         ${[0.25, 0.5, 0.75, 1].map((r) => {
           const gy = H - padY - r * (H - padY * 2);
-          return `<line x1="${padX}" y1="${gy}" x2="${W - padX}" y2="${gy}" stroke="#e6e0e9" stroke-dasharray="4 4" stroke-width="1" />`;
+          return `<line x1="${padX}" y1="${gy}" x2="${W - padX}" y2="${gy}" stroke="#dfceb9" stroke-dasharray="4 4" stroke-width="1" />`;
         }).join("")}
         <path d="${areaD}" fill="url(#klAreaGrad)" />
-        <path d="${lineD}" fill="none" stroke="#4f378a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="${lineD}" fill="none" stroke="#7c1d3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
         ${coords.map((c) => `
           <g>
-            <circle cx="${c.x}" cy="${c.y}" r="5.5" fill="#c9a74d" stroke="#ffffff" stroke-width="2.5" />
-            <text x="${c.x}" y="${c.y - 11}" text-anchor="middle" fill="#1d1b20" font-size="10" font-weight="700">$${c.val.toLocaleString()}</text>
-            <text x="${c.x}" y="${H - 6}" text-anchor="middle" fill="#7a7582" font-size="10" font-weight="600">${c.label}</text>
+            <circle cx="${c.x}" cy="${c.y}" r="5.5" fill="#d4af37" stroke="#ffffff" stroke-width="2.5" />
+            <text x="${c.x}" y="${c.y - 11}" text-anchor="middle" fill="#1e1614" font-size="10" font-weight="700">$${c.val.toLocaleString()}</text>
+            <text x="${c.x}" y="${H - 6}" text-anchor="middle" fill="#8a756b" font-size="10" font-weight="600">${c.label}</text>
           </g>
         `).join("")}
       </svg>

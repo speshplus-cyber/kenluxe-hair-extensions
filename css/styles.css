@@ -7,8 +7,8 @@
     overflow-x: hidden;
   }
   body {
-    background-color: #fdf7ff;
-    color: #1d1b20;
+    background-color: #fcf9f4;
+    color: #1e1614;
     font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
   }
@@ -45,8 +45,8 @@
 .btn-gold {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #c9a74d 0%, #e7c365 50%, #b89235 100%);
-  color: #241a00;
+  background: linear-gradient(135deg, #c99d2c 0%, #f0cf6b 50%, #b88a1e 100%);
+  color: #241700;
   transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
 }
 .btn-gold::after {
@@ -56,7 +56,7 @@
   left: -120%;
   width: 60%;
   height: 100%;
-  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.38), transparent);
   transform: skewX(-20deg);
   transition: left 0.65s ease;
   pointer-events: none;
@@ -66,7 +66,7 @@
 }
 .btn-gold:hover {
   filter: brightness(1.06);
-  box-shadow: 0 10px 28px -4px rgba(201, 167, 77, 0.48);
+  box-shadow: 0 10px 28px -4px rgba(212, 175, 55, 0.48);
 }
 
 /* Custom sleek scrollbar */
@@ -75,25 +75,25 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f2ecf4;
+  background: #f0e6d8;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #4f378a, #c9a74d);
+  background: linear-gradient(180deg, #7c1d3a, #d4af37);
   border-radius: 9999px;
 }
 
 /* Soft luxury gradient surface */
 .luxe-mesh {
   background-image:
-    radial-gradient(at 12% 18%, rgba(201, 167, 77, 0.14) 0px, transparent 50%),
-    radial-gradient(at 88% 82%, rgba(79, 55, 138, 0.12) 0px, transparent 52%);
+    radial-gradient(at 12% 18%, rgba(212, 175, 55, 0.16) 0px, transparent 50%),
+    radial-gradient(at 88% 82%, rgba(124, 29, 58, 0.10) 0px, transparent 52%);
 }
 
 /* Booking service card selection */
 .booking-card-active {
-  border-color: #4f378a !important;
-  background-color: #f8f2fa !important;
-  box-shadow: 0 10px 24px -8px rgba(79, 55, 138, 0.22);
+  border-color: #7c1d3a !important;
+  background-color: #f7f0e7 !important;
+  box-shadow: 0 10px 24px -8px rgba(124, 29, 58, 0.22);
 }
 
 /* Smooth drawer and modal transitions */
@@ -116,7 +116,7 @@
   }
   .luxe-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 18px 36px -10px rgba(79, 55, 138, 0.14);
+    box-shadow: 0 18px 36px -10px rgba(124, 29, 58, 0.15);
   }
 }
 
@@ -216,7 +216,7 @@ details > summary::-webkit-details-marker {
   height: 2.5px;
   width: 0%;
   z-index: 60;
-  background: linear-gradient(90deg, #c9a74d, #ffdf93, #6750a4);
+  background: linear-gradient(90deg, #d4af37, #ffe699, #7c1d3a);
   transition: width 0.08s linear;
   pointer-events: none;
 }
