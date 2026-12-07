@@ -1,69 +1,378 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://kenluxehair.com/</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/hero-editorial.jpg</image:loc>
+      <image:title>KenLuxe Hair Extensions - Raw Virgin Hair Extensions</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/kenluxe-crown-banner.jpg</image:loc>
+      <image:title>KenLuxe Hair Extensions Brand Poster</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/boutique-long-straight-wigs.jpg</image:loc>
+      <image:title>KenLuxe 30 Inch and 32 Inch Bone Straight HD Lace Wigs</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/straight-color-chart-24.jpg</image:loc>
+      <image:title>KenLuxe 26 Shade Straight Color Chart</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://kenluxehair.com/shop.html</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/prod-bodywave-hero.jpg</image:loc>
+      <image:title>KenLuxe Complete Virgin Hair Collection</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://kenluxehair.com/book.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://kenluxehair.com/shop.html?category=crochet</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/crochet-master.jpg</image:loc>
+      <image:title>Book Hair Extension Installation Owings Mills MD</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://kenluxehair.com/about.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/shop-boutique-2.jpg</image:loc>
+      <image:title>KenLuxe Boutique 4604 Runnymeade Rd Owings Mills MD</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://kenluxehair.com/contact.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/shop-boutique-3.jpg</image:loc>
+      <image:title>Contact KenLuxe Concierge Owings Mills MD</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/sitemap.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/shop.html?category=crochet</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/shop.html?category=bundles</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/shop.html?category=wigs</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/shop.html?category=hd-lace</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/shop.html?category=frontals</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/shop.html?category=tape-ins</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://kenluxehair.com/product.html?id=signature-body-wave-bundles</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/prod-bodywave-hero.jpg</image:loc>
+      <image:title>Signature Luxe Body Wave Virgin Hair Bundles</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://kenluxehair.com/product.html?id=raw-cambodian-straight</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/prod-cambodian-straight.jpg</image:loc>
+      <image:title>Raw Virgin Cambodian Natural Straight Bundles</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://kenluxehair.com/product.html?id=hd-swiss-frontal-13x4</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/prod-frontal-13x4.jpg</image:loc>
+      <image:title>High-Definition Swiss Lace Frontal (13x4)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://kenluxehair.com/product.html?id=glueless-deep-wave-wig</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/prod-deepwave-wig.jpg</image:loc>
+      <image:title>Glueless Deep Wave 5x5 Closure Wig</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/product.html?id=body-wave-3bundle-deal</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/bundles-3sets-chart.jpg</image:loc>
+      <image:title>Signature Luxe Body Wave 3-Bundle Deal</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/product.html?id=deep-wave-exotic-bundles</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/prod-deepwave.jpg</image:loc>
+      <image:title>Deep Wave Exotic Virgin Hair Bundles</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/product.html?id=ultra-hd-frontal-13x6</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/prod-frontal-13x6.jpg</image:loc>
+      <image:title>Ultra HD Swiss Lace Frontal (13x6)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/product.html?id=kinky-curly-bundles</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/prod-kinky-curly.jpg</image:loc>
+      <image:title>Kinky Curly Virgin Hair Bundles</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/product.html?id=water-wave-glueless-wig</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/prod-waterwave-wig.jpg</image:loc>
+      <image:title>Water Wave Glueless HD Lace Wig</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/product.html?id=seamless-skin-weft-tapeins</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/prod-tapeins.jpg</image:loc>
+      <image:title>Seamless Invisible Skin Weft Tape-Ins</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/product.html?id=hd-lace-closure-5x5</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/prod-closure-5x5.jpg</image:loc>
+      <image:title>5x5 HD Lace Closure (Body Wave)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://kenluxehair.com/product.html?id=boutique-sleek-blunt-bob-wig</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/bob-400-5x5-colors.jpg</image:loc>
+      <image:title>KenLuxe Boutique Sleek Blunt-Cut Bob Wig</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/product.html?id=boutique-headband-bob-wig</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/shop-boutique-1.jpg</image:loc>
+      <image:title>Throw-On Glueless Headband Bob Unit</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/product.html?id=boutique-fringe-pixie-wig</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/shop-boutique-3.jpg</image:loc>
+      <image:title>Atelier Feathered Fringe &amp; Pixie Cut Wig</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/product.html?id=raw-vietnamese-3bundle-straight</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/straight-8shades.jpg</image:loc>
+      <image:title>Raw Straight 3-Bundle + 5x5 HD Closure Set</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/product.html?id=hd-lace-closure-6x6-deep</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/col-hdlace.jpg</image:loc>
+      <image:title>6x6 HD Swiss Lace Closure (Deep Wave)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/product.html?id=bone-straight-30-32-wig</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/boutique-long-straight-wigs.jpg</image:loc>
+      <image:title>KenLuxe Bone Straight 30&quot; &amp; 32&quot; HD Lace Wig (Custom Color Collection)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/product.html?id=crochet-body-wave-nc</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/crochet-bw.jpg</image:loc>
+      <image:title>Crochet Human Hair BW #NC (Body Wave 16&quot;–24&quot;)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/product.html?id=crochet-deep-wave-nc</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/crochet-dw.jpg</image:loc>
+      <image:title>Crochet Human Hair DW #NC (Deep Wave 16&quot;–24&quot;)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/product.html?id=crochet-water-wave-nc</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/crochet-ww.jpg</image:loc>
+      <image:title>Crochet Human Hair WW #NC (Water Wave 16&quot;–24&quot;)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/product.html?id=crochet-silky-straight-nc</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/crochet-st.jpg</image:loc>
+      <image:title>Crochet Human Hair ST #NC (Silky Straight 16&quot;–24&quot;)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/product.html?id=crochet-yaki-straight-nc</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/crochet-yk.jpg</image:loc>
+      <image:title>Crochet Human Hair YK #NC (Yaki Straight 16&quot;–24&quot;)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/product.html?id=crochet-kinky-straight-nc</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/crochet-ks.jpg</image:loc>
+      <image:title>Crochet Human Hair KS #NC (Kinky Straight 16&quot;–24&quot;)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/product.html?id=crochet-loose-wave-nc</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/crochet-lw.jpg</image:loc>
+      <image:title>Crochet Human Hair LW #NC (Loose Wave 16&quot;–24&quot;)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/product.html?id=crochet-deep-curl-nc</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/crochet-dc.jpg</image:loc>
+      <image:title>Crochet Human Hair DC #NC (Deep Curl 16&quot;–24&quot;)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/product.html?id=crochet-natural-wave-nc</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/crochet-nw.jpg</image:loc>
+      <image:title>Crochet Human Hair NW #NC (Natural Wave 16&quot;–24&quot;)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kenluxehair.com/product.html?id=crochet-pixie-curl-nc</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kenluxehair.com/assets/images/crochet-pc.jpg</image:loc>
+      <image:title>Crochet Human Hair PC #NC (Pixie Curl 16&quot;–24&quot;)</image:title>
+    </image:image>
   </url>
 </urlset>

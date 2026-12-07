@@ -379,6 +379,38 @@
       });
 
       renderProducts();
+
+      // Inject ItemList + BreadcrumbList JSON-LD for Google Rich Results
+      try {
+        const prods = window.KENLUXE_PRODUCTS || [];
+        const ld = document.createElement("script");
+        ld.type = "application/ld+json";
+        ld.textContent = JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kenluxehair.com/" },
+                { "@type": "ListItem", "position": 2, "name": "Shop Collection", "item": "https://kenluxehair.com/shop.html" }
+              ]
+            },
+            {
+              "@type": "ItemList",
+              "name": "KenLuxe Hair Extensions Catalog",
+              "numberOfItems": prods.length,
+              "itemListElement": prods.slice(0, 27).map((p, i) => ({
+                "@type": "ListItem",
+                "position": i + 1,
+                "url": `https://kenluxehair.com/product.html?id=${encodeURIComponent(p.id)}`,
+                "name": p.name,
+                "image": `https://kenluxehair.com/${p.image}`
+              }))
+            }
+          ]
+        });
+        document.head.appendChild(ld);
+      } catch {}
     });
 
     function syncCategoryChips() {

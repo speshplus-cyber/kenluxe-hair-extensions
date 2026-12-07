@@ -383,6 +383,8 @@
                 <span>•</span>
                 <a href="about.html" class="hover:text-tertiary-fixed transition-colors">100% Virgin Guarantee</a>
                 <span>•</span>
+                <a href="sitemap.html" class="hover:text-tertiary-fixed transition-colors">Sitemap</a>
+                <span>•</span>
                 <a href="admin.html" class="inline-flex items-center gap-1 text-tertiary-fixed/80 hover:text-tertiary-fixed font-semibold transition-colors">
                   <span class="material-symbols-outlined text-[13px]">admin_panel_settings</span>
                   <span>Admin Portal</span>
