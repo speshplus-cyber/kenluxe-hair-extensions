@@ -100,6 +100,7 @@ module.exports = async function handler(req, res) {
 
       if (isValidEmail(booking.email)) {
         params.set("customer_email", booking.email.trim());
+        params.set("payment_intent_data[receipt_email]", booking.email.trim());
       }
 
       params.set("success_url", `${origin}/book?payment=success&session_id={CHECKOUT_SESSION_ID}`);
@@ -198,6 +199,7 @@ module.exports = async function handler(req, res) {
 
       if (isValidEmail(customer.email)) {
         params.set("customer_email", customer.email.trim());
+        params.set("payment_intent_data[receipt_email]", customer.email.trim());
       }
       if (shippingMethod !== "pickup") {
         params.set("shipping_address_collection[allowed_countries][0]", "US");

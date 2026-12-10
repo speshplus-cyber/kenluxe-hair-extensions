@@ -330,7 +330,9 @@ let shippingMethod = "standard";
       const customerName = draft.fname ? `${draft.fname} ${draft.lname || ""}`.trim() : (stripeData.customerName || stripeData.metadata?.customer_name || "VIP Client");
       const email = (draft.email && draft.email !== "Not provided") ? draft.email : (stripeData.customerEmail || "Not provided");
       const phone = (draft.phone && draft.phone !== "Not provided") ? draft.phone : (stripeData.customerPhone || stripeData.metadata?.customer_phone || "Not provided");
-      const fullShippingAddress = draft.fullShippingAddress || stripeData.metadata?.shipping_address || "Confirmed via Stripe Checkout";
+      const fullShippingAddress = (draft.fullShippingAddress && !draft.fullShippingAddress.includes("Collected at Stripe"))
+        ? draft.fullShippingAddress
+        : (stripeData.shippingAddress || draft.fullShippingAddress || stripeData.metadata?.shipping_address || "Confirmed via Stripe Checkout");
       const items = Array.isArray(draft.items) && draft.items.length > 0 ? draft.items : [];
       const count = draft.count || items.reduce((s, i) => s + (i.qty || 1), 0) || 1;
       const totalUsd = stripeData.amountTotal ? stripeData.amountTotal / 100 : (draft.total || 0);
@@ -383,27 +385,39 @@ let shippingMethod = "standard";
       modal.classList.remove("hidden");
       modal.classList.add("flex");
 
-      const mailRes = await KenLuxe.sendEmailNotification(`PAID KenLuxe Order #${orderNumber} — ${KenLuxe.formatMoney(totalUsd)}`, {
-        "Order Number": orderNumber,
-        "Stripe Status": "PAID VERIFIED",
-        "Stripe Payment ID": stripeData.paymentIntentId || stripeData.id,
-        "Customer Name": customerName,
-        "Customer Email": email,
-        "Customer Phone": phone,
-        "Shipping / Pickup": fullShippingAddress,
-        "Delivery Method": (draft.shippingMethod || stripeData.metadata?.shipping_method || "standard").toUpperCase(),
-        "Payment Method": method,
-        "Ordered Items": itemsText,
-        "Promo Applied": draft.promoCode ? `${draft.promoCode} (-${KenLuxe.formatMoney(draft.discount || 0)})` : (stripeData.metadata?.promo_code || "None"),
-        "Total Paid": KenLuxe.formatMoney(totalUsd)
+      const mailRes = await KenLuxe.dispatchOrderEmails({
+        kind: "order",
+        orderNumber,
+        customerName,
+        customerEmail: email,
+        stripeSessionId: stripeData.id,
+        subject: `PAID KenLuxe Order #${orderNumber} — ${KenLuxe.formatMoney(totalUsd)}`,
+        fields: {
+          "Order Number": orderNumber,
+          "Stripe Status": "PAID VERIFIED",
+          "Stripe Payment ID": stripeData.paymentIntentId || stripeData.id,
+          "Customer Name": customerName,
+          "Customer Email": email,
+          "Customer Phone": phone,
+          "Shipping / Pickup": fullShippingAddress,
+          "Delivery Method": (draft.shippingMethod || stripeData.metadata?.shipping_method || "standard").toUpperCase(),
+          "Payment Method": method,
+          "Ordered Items": itemsText,
+          "Promo Applied": draft.promoCode ? `${draft.promoCode} (-${KenLuxe.formatMoney(draft.discount || 0)})` : (stripeData.metadata?.promo_code || "None"),
+          "Total Paid": KenLuxe.formatMoney(totalUsd)
+        }
       });
 
       if (mailtoEl && mailRes.mailtoUrl) mailtoEl.href = mailRes.mailtoUrl;
       if (statusText && statusBox) {
         if (mailRes.ok) {
-          statusText.textContent = mailRes.needsActivation
-            ? "Activation notice sent to kenluxehair@gmail.com (confirm once to receive all orders)."
-            : "Paid order details automatically sent to kenluxehair@gmail.com!";
+          if (mailRes.needsActivation) {
+            statusText.textContent = "Activation notice sent to kenluxehair@gmail.com (confirm once to receive all orders).";
+          } else if (mailRes.customerSent && email && email !== "Not provided") {
+            statusText.textContent = `Confirmation receipt sent to ${email} & order details sent to kenluxehair@gmail.com!`;
+          } else {
+            statusText.textContent = "Paid order details automatically sent to kenluxehair@gmail.com!";
+          }
           statusBox.className = "px-3.5 py-2.5 rounded-xl bg-emerald-100 text-[11px] font-semibold text-emerald-800 flex items-center justify-center gap-2";
         } else {
           statusText.textContent = "Payment confirmed! Tap 'Open Order Email Copy' below to send receipt via your mail app.";

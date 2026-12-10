@@ -46,6 +46,10 @@ module.exports = async function handler(req, res) {
     }
 
     const paid = session.payment_status === "paid";
+    const shipAddr = session.shipping_details?.address || session.collected_information?.shipping_details?.address || null;
+    const formattedStripeShipping = shipAddr
+      ? [shipAddr.line1, shipAddr.line2, shipAddr.city, shipAddr.state, shipAddr.postal_code, shipAddr.country].filter(Boolean).join(", ")
+      : "";
     return sendJson(res, 200, {
       ok: true,
       id: session.id,
@@ -56,8 +60,9 @@ module.exports = async function handler(req, res) {
       currency: session.currency,
       paymentIntentId: typeof session.payment_intent === "string" ? session.payment_intent : "",
       customerEmail: session.customer_details?.email || session.customer_email || "",
-      customerName: session.customer_details?.name || "",
+      customerName: session.shipping_details?.name || session.customer_details?.name || "",
       customerPhone: session.customer_details?.phone || "",
+      shippingAddress: formattedStripeShipping,
       metadata: session.metadata || {}
     });
   } catch (err) {

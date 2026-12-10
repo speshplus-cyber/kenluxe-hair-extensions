@@ -510,25 +510,33 @@
     lb.classList.remove("flex");
   }
 
-  // --- Dispatch Client Orders, Bookings & Inquiries to Owner Gmail ---
-  async function sendEmailNotification(subject, fields = {}) {
+  // --- Dispatch Client Orders, Bookings & Inquiries to Owner Gmail & Customer ---
+  async function sendEmailNotification(subject, fields = {}, options = {}) {
     const targetEmail = (window.KENLUXE_BRAND && (window.KENLUXE_BRAND.orderEmail || window.KENLUXE_BRAND.email)) || "kenluxehair@gmail.com";
     const lines = Object.entries(fields).map(([k, v]) => `${k}: ${v}`).join("\n");
     const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines)}`;
+    const customerEmail = typeof options.customerEmail === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(options.customerEmail.trim())
+      ? options.customerEmail.trim()
+      : "";
 
     try {
+      const payload = {
+        _subject: subject,
+        _template: "table",
+        _captcha: "false",
+        ...fields
+      };
+      if (customerEmail) {
+        payload.email = customerEmail;
+        payload._replyto = customerEmail;
+      }
       const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           "Accept": "application/json"
         },
-        body: JSON.stringify({
-          _subject: subject,
-          _template: "table",
-          _captcha: "false",
-          ...fields
-        })
+        body: JSON.stringify(payload)
       });
       const data = await res.json().catch(() => ({}));
       const ok = res.ok && (data.success === "true" || data.success === true || !data.message || String(data.message).toLowerCase().includes("success") || String(data.message).toLowerCase().includes("activate"));
@@ -548,6 +556,50 @@
         serverMessage: err?.message || "Network unavailable"
       };
     }
+  }
+
+  async function dispatchOrderEmails({ kind = "order", orderNumber = "", customerName = "", customerEmail = "", subject = "", fields = {}, stripeSessionId = "" } = {}) {
+    const dedupeKey = stripeSessionId ? `kenluxe_emailed_${stripeSessionId}` : "";
+    try {
+      if (dedupeKey && sessionStorage.getItem(dedupeKey)) {
+        return { ok: true, alreadySent: true, customerSent: true, needsActivation: false };
+      }
+    } catch {}
+
+    const targetEmail = (window.KENLUXE_BRAND && (window.KENLUXE_BRAND.orderEmail || window.KENLUXE_BRAND.email)) || "kenluxehair@gmail.com";
+    const lines = Object.entries(fields).map(([k, v]) => `${k}: ${v}`).join("\n");
+    const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines)}`;
+
+    let apiData = null;
+    try {
+      const apiRes = await fetch("/api/send-order-emails", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ kind, orderNumber, customerName, customerEmail, fields })
+      });
+      if (apiRes.ok) apiData = await apiRes.json().catch(() => null);
+    } catch {}
+
+    if (apiData && apiData.configured && apiData.ownerSent) {
+      try { if (dedupeKey) sessionStorage.setItem(dedupeKey, "1"); } catch {}
+      return {
+        ok: true,
+        provider: "resend",
+        ownerSent: true,
+        customerSent: Boolean(apiData.customerSent),
+        needsActivation: false,
+        mailtoUrl
+      };
+    }
+
+    const fallback = await sendEmailNotification(subject, fields, { customerEmail });
+    try { if (dedupeKey && fallback.ok) sessionStorage.setItem(dedupeKey, "1"); } catch {}
+    return {
+      ...fallback,
+      provider: "formsubmit+stripe",
+      ownerSent: fallback.ok,
+      customerSent: Boolean(stripeSessionId && customerEmail && customerEmail !== "Not provided")
+    };
   }
 
   function injectGlobalOverlays() {
@@ -1017,6 +1069,7 @@
     openImageLightbox,
     closeImageLightbox,
     sendEmailNotification,
+    dispatchOrderEmails,
     openMobileMenu: () => document.getElementById("kl-mobile-menu")?.classList.remove("hidden"),
     closeMobileMenu: () => document.getElementById("kl-mobile-menu")?.classList.add("hidden"),
     openCartDrawer: () => {

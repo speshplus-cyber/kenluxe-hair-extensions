@@ -217,17 +217,25 @@ const bkState = {
       modal.classList.remove("hidden");
       modal.classList.add("flex");
       KenLuxe.showToast(b.depositPaid ? "Deposit paid & appointment reserved!" : "Appointment reserved & emailed!");
-      await KenLuxe.sendEmailNotification(`New KenLuxe Appointment #${b.ref} — ${b.service}${b.depositPaid ? " (STRIPE PAID)" : ""}`, {
-        "Booking Ref": b.ref,
-        "Client Name": b.name,
-        "Phone / WhatsApp": b.phone,
-        "Client Email": b.email,
-        "Service": b.service,
-        "Hair / Length": `${b.hair} (${b.length})`,
-        "Appointment Date & Time": `${b.date} at ${b.time}`,
-        "Mode": b.mode,
-        "Deposit Payment": b.depositPaid ? `$${b.amountPaid} Paid via Stripe (${b.stripePaymentIntent || b.stripeSessionId})` : "Complimentary ($0)",
-        "Notes": b.notes || "None"
+      await KenLuxe.dispatchOrderEmails({
+        kind: "booking",
+        orderNumber: b.ref,
+        customerName: b.name,
+        customerEmail: b.email,
+        stripeSessionId: b.stripeSessionId || "",
+        subject: `New KenLuxe Appointment #${b.ref} — ${b.service}${b.depositPaid ? " (STRIPE PAID)" : ""}`,
+        fields: {
+          "Booking Ref": b.ref,
+          "Client Name": b.name,
+          "Phone / WhatsApp": b.phone,
+          "Client Email": b.email,
+          "Service": b.service,
+          "Hair / Length": `${b.hair} (${b.length})`,
+          "Appointment Date & Time": `${b.date} at ${b.time}`,
+          "Mode": b.mode,
+          "Deposit Payment": b.depositPaid ? `$${b.amountPaid} Paid via Stripe (${b.stripePaymentIntent || b.stripeSessionId})` : "Complimentary ($0)",
+          "Notes": b.notes || "None"
+        }
       });
     }
 
