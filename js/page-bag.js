@@ -1,12 +1,13 @@
 let shippingMethod = "standard";
     let appliedPromo = null;
-    let selectedPaymentMethod = "Credit / Debit Card";
+    let selectedPaymentMethod = "Stripe Card / Apple Pay";
 
     document.addEventListener("DOMContentLoaded", () => {
       KenLuxe.renderSharedChrome("bag");
       renderBagPage();
       startReservationCountdown();
       window.addEventListener("kenluxe:cart-updated", renderBagPage);
+      handleStripeReturn();
     });
 
     function startReservationCountdown() {
@@ -176,88 +177,225 @@ let shippingMethod = "standard";
       }
     }
 
-    function submitCheckoutForm() {
-      const form = document.getElementById("checkout-form");
-      if (!form.reportValidity()) return;
-      completeCheckout(selectedPaymentMethod);
+    function setPaymentAlert(msg) {
+      const box = document.getElementById("bag-payment-alert");
+      if (!box) return;
+      if (!msg) {
+        box.classList.add("hidden");
+        box.textContent = "";
+      } else {
+        box.textContent = msg;
+        box.classList.remove("hidden");
+      }
     }
 
-    async function completeCheckout(method) {
+    async function submitCheckoutForm() {
+      setPaymentAlert("");
+      const form = document.getElementById("checkout-form");
+      if (!form.reportValidity()) return;
+      await startStripeCheckout(selectedPaymentMethod);
+    }
+
+    async function startStripeCheckout(method) {
       const cart = KenLuxe.getCart();
       if (cart.length === 0) return;
+
+      const btn = document.getElementById("bag-checkout-btn");
+      const lbl = document.getElementById("bag-checkout-label");
+      const prevLabel = lbl ? lbl.textContent : "Pay Securely via Stripe";
+      if (btn) btn.disabled = true;
+      if (lbl) lbl.textContent = "Connecting to Stripe...";
+
       const subtotal = KenLuxe.getCartSubtotal();
       const totals = calculateTotals(subtotal);
       const count = KenLuxe.getCartCount();
       const orderNumber = `KL-${Math.floor(100000 + Math.random() * 900000)}`;
       const fname = document.getElementById("chk-fname").value.trim() || "VIP";
       const lname = document.getElementById("chk-lname").value.trim() || "Client";
-      const email = document.getElementById("chk-email").value.trim() || "Not provided";
+      const email = document.getElementById("chk-email").value.trim() || "";
       const phone = document.getElementById("chk-phone").value.trim() || "Not provided";
-      const street = document.getElementById("chk-address").value.trim();
+      const address = document.getElementById("chk-address").value.trim();
       const city = document.getElementById("chk-city").value.trim();
-      const stateVal = document.getElementById("chk-state").value.trim();
+      const state = document.getElementById("chk-state").value.trim();
       const zip = document.getElementById("chk-zip").value.trim();
-      const fullShippingAddress = shippingMethod === "pickup"
-        ? "Boutique Studio Pickup (4604 Runnymeade Rd, Owings Mills, MD 21117, USA)"
-        : ([street, city, stateVal, zip].filter(Boolean).join(", ") || "Express Checkout / Address to be confirmed");
-      const now = new Date();
-      const itemsText = cart.map((i) => `${i.qty}x ${i.name} (${i.length}, ${i.texture}) - ${KenLuxe.formatMoney(i.price * i.qty)}`).join(" | ");
 
-      KenLuxe.saveOrder({
+      const pendingSnapshot = {
         orderNumber,
-        date: now.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
-        isoDate: now.toISOString().slice(0, 10),
-        customer: `${fname} ${lname}`.trim(),
-        email,
+        fname,
+        lname,
+        email: email || "Not provided",
         phone,
-        shippingAddress: fullShippingAddress,
+        shippingMethod,
+        fullShippingAddress:
+          shippingMethod === "pickup"
+            ? "Boutique Studio Pickup (4604 Runnymeade Rd, Owings Mills, MD 21117, USA)"
+            : [address, city, state, zip].filter(Boolean).join(", ") || "Collected at Stripe Checkout",
+        promoCode: appliedPromo ? appliedPromo.code : "",
+        discount: totals.discount,
+        total: totals.total,
+        count,
+        paymentMethod: method,
         items: cart.map((i) => ({
+          productId: i.productId,
           name: i.name,
           length: i.length,
+          texture: i.texture,
+          color: i.color,
           qty: i.qty,
           price: i.price,
-          category: (KenLuxe.getProductById(i.productId)?.category) || "bundles"
-        })),
-        itemCount: count,
-        total: totals.total,
-        paymentMethod: method,
-        status: "Preparing"
-      });
+          category: KenLuxe.getProductById(i.productId)?.category || "bundles"
+        }))
+      };
+
+      try {
+        localStorage.setItem("kenluxe_pending_order_v1", JSON.stringify(pendingSnapshot));
+      } catch {}
+
+      try {
+        const resp = await fetch("/api/create-checkout-session", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            mode: "cart",
+            orderNumber,
+            shippingMethod,
+            promoCode: appliedPromo ? appliedPromo.code : "",
+            paymentMethod: method,
+            customer: { fname, lname, email, phone, address, city, state, zip },
+            items: cart.map((i) => ({
+              productId: i.productId,
+              length: i.length,
+              texture: i.texture,
+              color: i.color,
+              qty: i.qty
+            }))
+          })
+        });
+
+        const data = await resp.json();
+        if (resp.ok && data.ok && data.url) {
+          window.location.href = data.url;
+          return;
+        }
+        const errMsg = data.error || "Unable to start Stripe Checkout. Please try again or order via WhatsApp.";
+        setPaymentAlert(errMsg);
+        KenLuxe.showToast(errMsg, "error");
+      } catch {
+        const offlineMsg = "Unable to reach Stripe payment server. Check your connection or complete via WhatsApp Stylist below.";
+        setPaymentAlert(offlineMsg);
+        KenLuxe.showToast(offlineMsg, "error");
+      } finally {
+        if (btn) btn.disabled = false;
+        if (lbl) lbl.textContent = prevLabel;
+      }
+    }
+
+    async function handleStripeReturn() {
+      const params = new URLSearchParams(window.location.search);
+      const payState = params.get("payment");
+      const sessionId = params.get("session_id");
+
+      if (payState === "cancelled") {
+        KenLuxe.showToast("Payment paused — your luxury bag items are still saved.", "info");
+        history.replaceState({}, "", "/bag");
+        return;
+      }
+      if (payState !== "success" || !sessionId) return;
+
+      KenLuxe.showToast("Verifying Stripe payment...", "hourglass_top");
+      try {
+        const resp = await fetch(`/api/verify-checkout-session?session_id=${encodeURIComponent(sessionId)}`);
+        const data = await resp.json();
+        if (!resp.ok || !data.ok || !data.paid) {
+          setPaymentAlert("Your payment could not be confirmed yet. Please wait a moment or message Concierge with your receipt.");
+          return;
+        }
+
+        let draft = {};
+        try {
+          draft = JSON.parse(localStorage.getItem("kenluxe_pending_order_v1") || "{}");
+          localStorage.removeItem("kenluxe_pending_order_v1");
+        } catch {}
+
+        await finalizePaidOrder(data, draft);
+        history.replaceState({}, "", "/bag");
+      } catch {
+        setPaymentAlert("Could not verify Stripe session right now. Please contact kenluxehair@gmail.com if your card was charged.");
+      }
+    }
+
+    async function finalizePaidOrder(stripeData, draft) {
+      const orderNumber = draft.orderNumber || stripeData.metadata?.order_number || `KL-${Math.floor(100000 + Math.random() * 900000)}`;
+      const fname = draft.fname || (stripeData.customerName ? stripeData.customerName.split(" ")[0] : "VIP");
+      const customerName = draft.fname ? `${draft.fname} ${draft.lname || ""}`.trim() : (stripeData.customerName || stripeData.metadata?.customer_name || "VIP Client");
+      const email = (draft.email && draft.email !== "Not provided") ? draft.email : (stripeData.customerEmail || "Not provided");
+      const phone = (draft.phone && draft.phone !== "Not provided") ? draft.phone : (stripeData.customerPhone || stripeData.metadata?.customer_phone || "Not provided");
+      const fullShippingAddress = draft.fullShippingAddress || stripeData.metadata?.shipping_address || "Confirmed via Stripe Checkout";
+      const items = Array.isArray(draft.items) && draft.items.length > 0 ? draft.items : [];
+      const count = draft.count || items.reduce((s, i) => s + (i.qty || 1), 0) || 1;
+      const totalUsd = stripeData.amountTotal ? stripeData.amountTotal / 100 : (draft.total || 0);
+      const method = draft.paymentMethod || "Stripe Checkout";
+      const now = new Date();
+      const itemsText = items.length > 0
+        ? items.map((i) => `${i.qty}x ${i.name} (${i.length}, ${i.texture}) - ${KenLuxe.formatMoney(i.price * i.qty)}`).join(" | ")
+        : (stripeData.metadata?.items_summary || "KenLuxe Order");
+
+      const existingOrders = KenLuxe.getOrders();
+      if (!existingOrders.some((o) => o.stripeSessionId === stripeData.id)) {
+        KenLuxe.saveOrder({
+          orderNumber,
+          date: now.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+          isoDate: now.toISOString().slice(0, 10),
+          customer: customerName,
+          email,
+          phone,
+          shippingAddress: fullShippingAddress,
+          items,
+          itemCount: count,
+          total: totalUsd,
+          paymentMethod: method,
+          status: "Paid via Stripe",
+          stripeSessionId: stripeData.id,
+          stripePaymentIntent: stripeData.paymentIntentId || ""
+        });
+      }
 
       document.getElementById("conf-order-num").textContent = `ORDER #${orderNumber}`;
-      document.getElementById("conf-message").textContent = `Thank you, ${fname}! Your KenLuxe order is confirmed and queued at our Owings Mills Boutique (4604 Runnymeade Rd) for inspection and luxury satin-bag packaging.`;
+      document.getElementById("conf-message").textContent = `Thank you, ${fname}! Your Stripe payment (${KenLuxe.formatMoney(totalUsd)}) is verified and your KenLuxe order is queued at our Owings Mills Boutique (4604 Runnymeade Rd).`;
       document.getElementById("conf-summary").innerHTML = `
         <div class="flex justify-between"><span class="text-on-surface-variant">Items</span><span class="font-bold">${count} Luxury Pieces</span></div>
-        <div class="flex justify-between"><span class="text-on-surface-variant">Payment</span><span class="font-bold">${method}</span></div>
-        <div class="flex justify-between"><span class="text-on-surface-variant">Total Paid</span><span class="font-black text-primary">${KenLuxe.formatMoney(totals.total)}</span></div>
+        <div class="flex justify-between"><span class="text-on-surface-variant">Payment Status</span><span class="font-bold text-emerald-700">Paid via Stripe (${stripeData.paymentIntentId || stripeData.id.slice(0, 18)})</span></div>
+        <div class="flex justify-between"><span class="text-on-surface-variant">Total Paid</span><span class="font-black text-primary">${KenLuxe.formatMoney(totalUsd)}</span></div>
       `;
       const confWaBtn = document.getElementById("conf-whatsapp-link");
       if (confWaBtn) {
-        const confMsg = `Hello KenLuxe! I just placed Order #${orderNumber} (${count} pieces, ${KenLuxe.formatMoney(totals.total)}) via ${method}.\nItems: ${itemsText}\nDelivery: ${fullShippingAddress}`;
+        const confMsg = `Hello KenLuxe! I just paid for Order #${orderNumber} via Stripe (${KenLuxe.formatMoney(totalUsd)}).\nItems: ${itemsText}\nDelivery: ${fullShippingAddress}\nStripe Ref: ${stripeData.paymentIntentId || stripeData.id}`;
         confWaBtn.onclick = () => KenLuxe.openWhatsApp(confMsg);
       }
 
       const statusBox = document.getElementById("conf-email-status");
       const statusText = document.getElementById("conf-email-status-text");
       const mailtoEl = document.getElementById("conf-mailto-link");
-      if (statusText) statusText.textContent = "Sending order details to kenluxehair@gmail.com...";
+      if (statusText) statusText.textContent = "Sending paid order details to kenluxehair@gmail.com...";
 
       KenLuxe.clearCart();
       const modal = document.getElementById("orderSuccessModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
 
-      const mailRes = await KenLuxe.sendEmailNotification(`New KenLuxe Order #${orderNumber} — ${KenLuxe.formatMoney(totals.total)}`, {
+      const mailRes = await KenLuxe.sendEmailNotification(`PAID KenLuxe Order #${orderNumber} — ${KenLuxe.formatMoney(totalUsd)}`, {
         "Order Number": orderNumber,
-        "Customer Name": `${fname} ${lname}`.trim(),
+        "Stripe Status": "PAID VERIFIED",
+        "Stripe Payment ID": stripeData.paymentIntentId || stripeData.id,
+        "Customer Name": customerName,
         "Customer Email": email,
         "Customer Phone": phone,
         "Shipping / Pickup": fullShippingAddress,
-        "Delivery Method": shippingMethod.toUpperCase(),
+        "Delivery Method": (draft.shippingMethod || stripeData.metadata?.shipping_method || "standard").toUpperCase(),
         "Payment Method": method,
         "Ordered Items": itemsText,
-        "Promo Applied": appliedPromo ? `${appliedPromo.code} (-${KenLuxe.formatMoney(totals.discount)})` : "None",
-        "Total Paid": KenLuxe.formatMoney(totals.total)
+        "Promo Applied": draft.promoCode ? `${draft.promoCode} (-${KenLuxe.formatMoney(draft.discount || 0)})` : (stripeData.metadata?.promo_code || "None"),
+        "Total Paid": KenLuxe.formatMoney(totalUsd)
       });
 
       if (mailtoEl && mailRes.mailtoUrl) mailtoEl.href = mailRes.mailtoUrl;
@@ -265,10 +403,10 @@ let shippingMethod = "standard";
         if (mailRes.ok) {
           statusText.textContent = mailRes.needsActivation
             ? "Activation notice sent to kenluxehair@gmail.com (confirm once to receive all orders)."
-            : "Order details automatically sent to kenluxehair@gmail.com!";
+            : "Paid order details automatically sent to kenluxehair@gmail.com!";
           statusBox.className = "px-3.5 py-2.5 rounded-xl bg-emerald-100 text-[11px] font-semibold text-emerald-800 flex items-center justify-center gap-2";
         } else {
-          statusText.textContent = "Order saved in Admin! Tap 'Open Order Email Copy' below to send via your mail app.";
+          statusText.textContent = "Payment confirmed! Tap 'Open Order Email Copy' below to send receipt via your mail app.";
           statusBox.className = "px-3.5 py-2.5 rounded-xl bg-tertiary-fixed/60 text-[11px] font-semibold text-on-tertiary-fixed flex items-center justify-center gap-2";
         }
       }

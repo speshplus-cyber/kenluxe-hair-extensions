@@ -4,5 +4,6 @@ Disallow: /admin
 Disallow: /admin.html
 Disallow: /bag
 Disallow: /bag.html
+Disallow: /api/
 
 Sitemap: https://www.kenluxehair.com/sitemap.xml
