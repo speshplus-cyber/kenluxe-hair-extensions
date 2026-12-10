@@ -102,22 +102,28 @@ let shippingMethod = "standard";
           ? `Add <strong class="text-tertiary underline underline-offset-2">${KenLuxe.formatMoney(remain)}</strong> more for Free Express Luxury Shipping!`
           : `<strong class="text-primary">VIP Tier Unlocked: Free Express Overnight Courier!</strong>`;
 
+      const headingEl = document.getElementById("bag-items-heading");
+      if (headingEl) headingEl.textContent = `Your Bag Items (${count})`;
+      const mobileTopTotal = document.getElementById("bag-mobile-top-total");
+      if (mobileTopTotal) mobileTopTotal.textContent = KenLuxe.formatMoney(totals.total);
+
       // Render items
       document.getElementById("bag-items-list").innerHTML = cart
         .map(
           (item) => `
-          <div class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-outline-variant/20 transition-all">
-            <div class="flex gap-4">
-              <a href="/product?id=${encodeURIComponent(item.productId)}" class="relative w-24 h-28 rounded-xl overflow-hidden shrink-0 bg-surface-container">
+          <div class="bg-surface-container-lowest rounded-2xl p-3.5 sm:p-4 shadow-sm border border-outline-variant/20 transition-all">
+            <div class="flex gap-3.5 sm:gap-4">
+              <a href="/product?id=${encodeURIComponent(item.productId)}" class="relative w-20 h-24 sm:w-24 sm:h-28 rounded-xl overflow-hidden shrink-0 bg-surface-container">
                 <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" />
                 <span class="absolute bottom-1 left-1 px-1.5 py-0.5 text-[9px] font-bold rounded bg-primary/90 text-on-primary">${item.tag || "Virgin"}</span>
               </a>
               <div class="flex flex-col justify-between flex-1 min-w-0">
                 <div>
                   <div class="flex items-start justify-between gap-2">
-                    <a href="/product?id=${encodeURIComponent(item.productId)}" class="text-sm font-bold text-on-surface hover:text-primary leading-snug">${item.name}</a>
-                    <button type="button" onclick="KenLuxe.removeCartItem('${item.cartKey.replace(/'/g, "\\'")}')" aria-label="Remove item" class="text-outline hover:text-error p-1 transition-colors">
-                      <span class="material-symbols-outlined text-[19px]">delete_outline</span>
+                    <a href="/product?id=${encodeURIComponent(item.productId)}" class="text-xs sm:text-sm font-bold text-on-surface hover:text-primary leading-snug line-clamp-2">${item.name}</a>
+                    <button type="button" onclick="KenLuxe.removeCartItem('${item.cartKey.replace(/'/g, "\\'")}')" aria-label="Remove item" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface-container hover:bg-error/10 text-on-surface-variant hover:text-error text-[11px] font-semibold shrink-0 transition-colors">
+                      <span class="material-symbols-outlined text-[16px]">delete_outline</span>
+                      <span>Remove</span>
                     </button>
                   </div>
                   <div class="flex flex-wrap gap-x-2 gap-y-0.5 mt-1 text-[11px] text-on-surface-variant">
@@ -128,12 +134,12 @@ let shippingMethod = "standard";
                     <span>Color: <strong class="text-on-surface">${item.color}</strong></span>
                   </div>
                 </div>
-                <div class="flex items-center justify-between pt-3">
+                <div class="flex items-center justify-between pt-3 gap-2">
                   <span class="text-sm font-black text-primary">${KenLuxe.formatMoney(item.price * item.qty)}</span>
-                  <div class="flex items-center rounded-xl bg-surface-container px-1.5 py-1 gap-2.5 shadow-inner">
-                    <button type="button" onclick="KenLuxe.updateCartQty('${item.cartKey.replace(/'/g, "\\'")}', -1)" class="w-6 h-6 flex items-center justify-center font-bold text-on-surface hover:text-primary">−</button>
-                    <span class="text-xs font-bold min-w-[16px] text-center">${item.qty}</span>
-                    <button type="button" onclick="KenLuxe.updateCartQty('${item.cartKey.replace(/'/g, "\\'")}', 1)" class="w-6 h-6 flex items-center justify-center font-bold text-on-surface hover:text-primary">+</button>
+                  <div class="flex items-center rounded-xl bg-surface-container px-1.5 py-1 gap-2 shadow-inner">
+                    <button type="button" onclick="KenLuxe.updateCartQty('${item.cartKey.replace(/'/g, "\\'")}', -1)" aria-label="${item.qty === 1 ? "Remove item" : "Decrease quantity"}" class="kl-touch-btn flex items-center justify-center font-bold text-on-surface hover:text-primary rounded-lg active:scale-90 transition-transform">${item.qty === 1 ? '<span class="material-symbols-outlined text-[16px] text-error">delete</span>' : "−"}</button>
+                    <span class="text-xs font-bold min-w-[20px] text-center">${item.qty}</span>
+                    <button type="button" onclick="KenLuxe.updateCartQty('${item.cartKey.replace(/'/g, "\\'")}', 1)" aria-label="Increase quantity" class="kl-touch-btn flex items-center justify-center font-bold text-on-surface hover:text-primary rounded-lg active:scale-90 transition-transform">+</button>
                   </div>
                 </div>
               </div>
@@ -187,6 +193,22 @@ let shippingMethod = "standard";
         box.textContent = msg;
         box.classList.remove("hidden");
       }
+    }
+
+    function handleClearBag() {
+      if (KenLuxe.getCartCount() === 0) return;
+      KenLuxe.clearCart(true);
+    }
+
+    function scrollToPaymentSection() {
+      const target = document.getElementById("bag-checkout-btn") || document.getElementById("checkout-form");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    async function expressStripeCheckout(methodLabel) {
+      setPaymentAlert("");
+      selectedPaymentMethod = methodLabel || "Stripe Express";
+      await startStripeCheckout(selectedPaymentMethod);
     }
 
     async function submitCheckoutForm() {

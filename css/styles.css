@@ -221,6 +221,55 @@ details > summary::-webkit-details-marker {
   pointer-events: none;
 }
 
+/* Prevent unexpected mobile Safari auto-zoom on <16px inputs */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Mobile-friendly tap handling & hit targets */
+button,
+a {
+  touch-action: manipulation;
+}
+
+.kl-touch-btn {
+  min-width: 38px;
+  min-height: 38px;
+}
+
+/* Full dynamic viewport height for slide-over bag drawer on mobile */
+.kl-drawer-panel {
+  height: 100dvh;
+  max-height: 100dvh;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Keep sticky PDP Add-to-Bag bar clean on bottom edge (no bottom nav on product page) */
+@media (max-width: 1023px) {
+  .kl-pdp-sticky-bar {
+    bottom: 0 !important;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 45 !important;
+  }
+  #kl-whatsapp-float {
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #kl-toast {
+    max-width: calc(100vw - 24px);
+  }
+  #kl-toast > div {
+    white-space: normal !important;
+    text-align: center;
+  }
+  .kl-mobile-footer-pad {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] {
     opacity: 1 !important;

@@ -31,6 +31,7 @@
     } catch {}
     updateAllCartBadges();
     renderCartDrawer();
+    syncCardCartButtons(cart);
     window.dispatchEvent(new CustomEvent("kenluxe:cart-updated", { detail: { cart } }));
   }
 
@@ -108,9 +109,16 @@
 
   function updateCartQty(cartKey, delta) {
     const cart = getCart();
-    const item = cart.find((i) => i.cartKey === cartKey);
-    if (!item) return;
-    item.qty = Math.max(1, item.qty + delta);
+    const idx = cart.findIndex((i) => i.cartKey === cartKey);
+    if (idx === -1) return;
+    const nextQty = cart[idx].qty + delta;
+    if (nextQty <= 0) {
+      cart.splice(idx, 1);
+      saveCart(cart);
+      showToast("Item removed from bag");
+      return;
+    }
+    cart[idx].qty = Math.min(20, nextQty);
     saveCart(cart);
   }
 
@@ -120,8 +128,71 @@
     showToast("Item removed from bag");
   }
 
-  function clearCart() {
+  function clearCart(notify = false) {
     saveCart([]);
+    if (notify) showToast("Shopping bag cleared");
+  }
+
+  function getProductCartQty(productId, cartList = getCart()) {
+    return cartList
+      .filter((i) => i.productId === productId)
+      .reduce((sum, i) => sum + (i.qty || 1), 0);
+  }
+
+  function stepProductCart(productId, delta) {
+    const cart = getCart();
+    const targetIdx = cart.findIndex((i) => i.productId === productId);
+    if (targetIdx === -1) {
+      if (delta > 0) addToCart(productId, { openDrawer: true });
+      return;
+    }
+    const nextQty = cart[targetIdx].qty + delta;
+    if (nextQty <= 0) {
+      cart.splice(targetIdx, 1);
+      saveCart(cart);
+      showToast("Item removed from bag");
+      return;
+    }
+    cart[targetIdx].qty = Math.min(20, nextQty);
+    saveCart(cart);
+  }
+
+  function buildCardActionHtml(pId, quickView = true, inBagQty = 0) {
+    if (inBagQty > 0) {
+      return `
+        <div class="flex items-center justify-between gap-1.5 rounded-xl bg-secondary-container/70 border border-primary/25 p-1">
+          <button type="button" onclick="KenLuxe.stepProductCart('${pId}', -1)" aria-label="${inBagQty === 1 ? "Remove from bag" : "Decrease quantity"}" class="kl-touch-btn rounded-lg bg-surface text-on-surface hover:text-error flex items-center justify-center font-bold shadow-sm active:scale-90 transition-transform">${inBagQty === 1 ? '<span class="material-symbols-outlined text-[16px] text-error">delete_outline</span>' : "−"}</button>
+          <a href="/bag" class="flex-1 text-center text-[11px] font-bold text-primary leading-tight">In Bag (${inBagQty})</a>
+          <button type="button" onclick="KenLuxe.stepProductCart('${pId}', 1)" aria-label="Add one more" class="kl-touch-btn rounded-lg bg-primary text-on-primary flex items-center justify-center font-bold shadow-sm active:scale-90 transition-transform">+</button>
+        </div>
+      `;
+    }
+    if (quickView) {
+      return `
+        <div class="grid grid-cols-2 gap-1.5">
+          <a href="/product?id=${encodeURIComponent(pId)}" class="kl-touch-btn py-2 px-2 bg-surface-container text-on-surface hover:bg-surface-container-high text-[10px] sm:text-[11px] font-semibold rounded-lg flex items-center justify-center transition-colors">Details</a>
+          <button type="button" onclick="KenLuxe.addToCart('${pId}', {openDrawer:true})" class="kl-touch-btn py-2 px-2 bg-primary hover:bg-on-primary-fixed-variant text-on-primary text-[10px] sm:text-[11px] font-semibold rounded-lg flex items-center justify-center gap-1 transition-colors active:scale-95">
+            <span class="material-symbols-outlined text-[14px]">add_shopping_cart</span>
+            <span>Add</span>
+          </button>
+        </div>
+      `;
+    }
+    return `
+      <button type="button" onclick="KenLuxe.addToCart('${pId}', {openDrawer:true})" class="kl-touch-btn w-full py-2.5 bg-surface-container text-on-surface hover:bg-obsidian hover:text-tertiary-fixed rounded-xl text-[11px] font-bold tracking-wider uppercase transition-colors flex items-center justify-center gap-1.5">
+        <span class="material-symbols-outlined text-[15px]">add</span>
+        <span>Add to Bag</span>
+      </button>
+    `;
+  }
+
+  function syncCardCartButtons(cartList = getCart()) {
+    document.querySelectorAll("[data-card-actions]").forEach((wrap) => {
+      const pId = wrap.getAttribute("data-card-actions");
+      const qv = wrap.getAttribute("data-quick-view") !== "false";
+      if (!pId) return;
+      wrap.innerHTML = buildCardActionHtml(pId, qv, getProductCartQty(pId, cartList));
+    });
   }
 
   function getCartCount() {
@@ -188,7 +259,7 @@
     if (!toast) {
       toast = document.createElement("div");
       toast.id = "kl-toast";
-      toast.className = "fixed bottom-20 lg:bottom-8 left-1/2 -translate-x-1/2 z-[90] pointer-events-none transition-all duration-300 opacity-0 translate-y-4";
+      toast.className = "fixed bottom-20 lg:bottom-8 left-1/2 -translate-x-1/2 z-[72] pointer-events-none transition-all duration-300 opacity-0 translate-y-4";
       toast.innerHTML = `
         <div class="px-5 py-2.5 rounded-full bg-obsidian text-surface text-xs font-medium shadow-luxe-lg flex items-center gap-2 border border-tertiary-container/30 whitespace-nowrap">
           <span id="kl-toast-icon" class="material-symbols-outlined text-[16px] text-tertiary-fixed">check_circle</span>
@@ -223,6 +294,9 @@
 
   // --- Shared Layout Injection (Header, Footer, Mobile Nav, Drawers, Modals) ---
   function renderSharedChrome(activePage) {
+    if (document.body) {
+      document.body.dataset.page = activePage || "";
+    }
     const headerSlot = document.getElementById("site-header");
     const footerSlot = document.getElementById("site-footer");
     const mobileNavSlot = document.getElementById("mobile-bottom-nav");
@@ -376,7 +450,7 @@
               </div>
             </div>
 
-            <div class="pt-6 pb-8 lg:pb-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-white/50">
+            <div class="kl-mobile-footer-pad pt-6 pb-8 lg:pb-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-white/50">
               <p>© 2026 ${window.KENLUXE_BRAND.name}. All Rights Reserved.</p>
               <div class="flex items-center gap-4">
                 <a href="/contact#faq" class="hover:text-tertiary-fixed transition-colors">Privacy Policy</a>
@@ -663,22 +737,25 @@
       <!-- Slide-Over Quick Shopping Bag Drawer -->
       <div id="kl-cart-drawer" class="fixed inset-0 z-[75] hidden">
         <div onclick="KenLuxe.closeCartDrawer()" class="absolute inset-0 bg-obsidian/60 backdrop-blur-sm"></div>
-        <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-surface flex flex-col shadow-2xl">
-          <div class="px-5 py-4 bg-surface-container-lowest border-b border-outline-variant/30 flex items-center justify-between">
+        <aside class="kl-drawer-panel absolute right-0 top-0 bottom-0 w-full max-w-md bg-surface flex flex-col shadow-2xl">
+          <div class="px-4 sm:px-5 py-3.5 bg-surface-container-lowest border-b border-outline-variant/30 flex items-center justify-between gap-2">
             <div>
               <h3 class="text-base font-bold text-on-surface">Your Luxury Bag</h3>
               <p id="kl-drawer-sub" class="text-[11px] text-on-surface-variant">0 Hand-Selected Pieces</p>
             </div>
-            <button type="button" onclick="KenLuxe.closeCartDrawer()" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high">
-              <span class="material-symbols-outlined text-[20px]">close</span>
-            </button>
+            <div class="flex items-center gap-2">
+              <button id="kl-drawer-clear-btn" type="button" onclick="KenLuxe.clearCart(true)" class="hidden px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-error bg-error/10 hover:bg-error/15 transition-colors">Clear All</button>
+              <button type="button" onclick="KenLuxe.closeCartDrawer()" aria-label="Close Bag" class="kl-touch-btn rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high">
+                <span class="material-symbols-outlined text-[20px]">close</span>
+              </button>
+            </div>
           </div>
           <!-- Free Shipping Bar -->
-          <div id="kl-drawer-shipping" class="px-5 py-3 bg-surface-container-high border-b border-outline-variant/20"></div>
+          <div id="kl-drawer-shipping" class="px-4 sm:px-5 py-2.5 bg-surface-container-high border-b border-outline-variant/20"></div>
           <!-- Cart Items -->
-          <div id="kl-drawer-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+          <div id="kl-drawer-items" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3"></div>
           <!-- Footer CTA -->
-          <div id="kl-drawer-footer" class="p-5 bg-surface-container-lowest border-t border-outline-variant/30 space-y-3"></div>
+          <div id="kl-drawer-footer" class="p-4 sm:p-5 bg-surface-container-lowest border-t border-outline-variant/30 space-y-2.5"></div>
         </aside>
       </div>
 
@@ -767,6 +844,11 @@
     const threshold = window.KENLUXE_BRAND.freeShippingThreshold;
     const remaining = Math.max(0, threshold - subtotal);
     const pct = Math.min(100, Math.round((subtotal / threshold) * 100));
+    const clearBtn = document.getElementById("kl-drawer-clear-btn");
+    if (clearBtn) {
+      if (cart.length > 0) clearBtn.classList.remove("hidden");
+      else clearBtn.classList.add("hidden");
+    }
 
     subEl.textContent = `${count} Hand-Selected Luxury ${count === 1 ? "Piece" : "Pieces"}`;
     shipEl.innerHTML = `
@@ -813,18 +895,19 @@
             <div>
               <div class="flex items-start justify-between gap-2">
                 <a href="/product?id=${encodeURIComponent(item.productId)}" class="text-xs font-bold text-on-surface hover:text-primary line-clamp-2 leading-snug">${item.name}</a>
-                <button type="button" onclick="KenLuxe.removeCartItem('${item.cartKey.replace(/'/g, "\\'")}')" class="text-outline hover:text-error p-0.5">
-                  <span class="material-symbols-outlined text-[17px]">delete_outline</span>
+                <button type="button" onclick="KenLuxe.removeCartItem('${item.cartKey.replace(/'/g, "\\'")}')" aria-label="Remove ${item.name}" class="inline-flex items-center gap-0.5 px-2 py-1 rounded-md bg-surface-container hover:bg-error/10 text-on-surface-variant hover:text-error text-[10px] font-bold shrink-0 transition-colors">
+                  <span class="material-symbols-outlined text-[14px]">delete_outline</span>
+                  <span>Remove</span>
                 </button>
               </div>
               <p class="text-[11px] text-on-surface-variant mt-1">${item.length} • ${item.texture}</p>
             </div>
             <div class="flex items-center justify-between pt-2">
               <span class="text-xs font-bold text-primary">${formatMoney(item.price * item.qty)}</span>
-              <div class="flex items-center rounded-lg bg-surface-container px-1 py-0.5 gap-2">
-                <button type="button" onclick="KenLuxe.updateCartQty('${item.cartKey.replace(/'/g, "\\'")}', -1)" class="w-6 h-6 flex items-center justify-center text-xs font-bold">−</button>
-                <span class="text-xs font-bold min-w-[16px] text-center">${item.qty}</span>
-                <button type="button" onclick="KenLuxe.updateCartQty('${item.cartKey.replace(/'/g, "\\'")}', 1)" class="w-6 h-6 flex items-center justify-center text-xs font-bold">+</button>
+              <div class="flex items-center rounded-xl bg-surface-container px-1 py-0.5 gap-1.5">
+                <button type="button" onclick="KenLuxe.updateCartQty('${item.cartKey.replace(/'/g, "\\'")}', -1)" aria-label="${item.qty === 1 ? "Remove item" : "Decrease quantity"}" class="kl-touch-btn flex items-center justify-center text-xs font-bold rounded-lg active:scale-90">${item.qty === 1 ? '<span class="material-symbols-outlined text-[15px] text-error">delete</span>' : "−"}</button>
+                <span class="text-xs font-bold min-w-[18px] text-center">${item.qty}</span>
+                <button type="button" onclick="KenLuxe.updateCartQty('${item.cartKey.replace(/'/g, "\\'")}', 1)" aria-label="Increase quantity" class="kl-touch-btn flex items-center justify-center text-xs font-bold rounded-lg active:scale-90">+</button>
               </div>
             </div>
           </div>
@@ -1024,20 +1107,9 @@
               ${p.compareAtPrice ? `<span class="text-[11px] line-through text-outline">${formatMoney(p.compareAtPrice)}</span>` : ""}
             </div>
           </div>
-          ${
-            showQuickView
-              ? `<div class="grid grid-cols-2 gap-1.5 pt-1">
-                  <a href="/product?id=${encodeURIComponent(p.id)}" class="py-2 px-2 bg-surface-container text-on-surface hover:bg-surface-container-high text-[10px] sm:text-[11px] font-semibold rounded-lg text-center transition-colors">Details</a>
-                  <button type="button" onclick="KenLuxe.addToCart('${p.id}', {openDrawer:true})" class="py-2 px-2 bg-primary hover:bg-on-primary-fixed-variant text-on-primary text-[10px] sm:text-[11px] font-semibold rounded-lg flex items-center justify-center gap-1 transition-colors active:scale-95">
-                    <span class="material-symbols-outlined text-[14px]">add_shopping_cart</span>
-                    <span>Add</span>
-                  </button>
-                </div>`
-              : `<button type="button" onclick="KenLuxe.addToCart('${p.id}', {openDrawer:true})" class="w-full py-2.5 bg-surface-container text-on-surface hover:bg-obsidian hover:text-tertiary-fixed rounded-xl text-[11px] font-bold tracking-wider uppercase transition-colors flex items-center justify-center gap-1.5">
-                  <span class="material-symbols-outlined text-[15px]">add</span>
-                  <span>Add to Bag</span>
-                </button>`
-          }
+          <div data-card-actions="${p.id}" data-quick-view="${showQuickView}" class="pt-1">
+            ${buildCardActionHtml(p.id, showQuickView, getProductCartQty(p.id))}
+          </div>
         </div>
       </article>
     `;
@@ -1052,6 +1124,7 @@
     updateCartQty,
     removeCartItem,
     clearCart,
+    stepProductCart,
     getCartCount,
     getCartSubtotal,
     getWishlist,
